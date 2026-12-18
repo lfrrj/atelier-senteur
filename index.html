@@ -192,9 +192,30 @@ footer .go{margin-top:8px}
 #infos .why-grid p{color:#ecd0d8}
 .side{display:flex;flex-direction:column;align-items:center;gap:8px}
 @media(prefers-reduced-motion:no-preference){.ring{transition:background .3s}}
+
+#gate{display:none}
+html.locked body>*:not(#gate){display:none!important}
+html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3b0d1f;color:#f5e8e8;align-items:center;justify-content:center;text-align:center;padding:32px}
+#gate .in{max-width:420px}
+#gate h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:#f0cc96;font-size:2.4rem;margin:0 0 14px}
+#gate p{font-family:Jost,system-ui,sans-serif;font-size:1.05rem;line-height:1.55;margin:0 0 10px}
+#gate .b{color:#c8aab4;font-size:.9rem;margin-top:22px}
 </style>
 </head>
 <body>
+<div id="gate" role="alert"><div class="in"><h1>À bientôt&nbsp;!</h1><p>Ton accès au site est terminé.</p><p>Pour revenir, scanne à nouveau le QR code.</p><p class="b">L'Atelier Senteurs · Distributeur indépendant</p></div></div>
+<script>
+(function(){
+  var DUREE=90*60*1000,K="as_acces",now=Date.now(),t=0;
+  try{
+    var u=new URL(location.href),a=u.searchParams.get("acces");
+    if(a==="qr"||a==="ami"){localStorage.setItem(K,String(now));u.searchParams.delete("acces");history.replaceState(null,"",u.pathname+u.search+u.hash);}
+    t=+localStorage.getItem(K)||0;
+  }catch(e){t=now}
+  function check(){if(!t||Date.now()-t>DUREE){document.documentElement.classList.add("locked");return true}return false}
+  if(!check()){var i=setInterval(function(){if(check())clearInterval(i)},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});}
+})();
+</script>
 <nav><b>L'Atelier <i>Senteurs</i></b><div><a href="#conseil">Conseil</a><a href="#quiz">Quiz &amp; cadeaux</a><a href="#infos">Infos</a><a href="#catalogue">Catalogue</a><a href="#favoris">Favoris <span id="nfav"></span></a><a href="https://wa.me/33630657043" class="cta" id="navwa">Commander</a></div></nav>
 <a class="fab" id="fab" href="https://wa.me/33630657043" aria-label="Commander sur WhatsApp">Commander</a>
 
@@ -410,7 +431,7 @@ const WA="33630657043";
 const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 const waHref=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const waOne=p=>waHref(`Bonjour ! Je voudrais commander le parfum ${num(p.n)} (${p.m==="Chogan"?p.i:"inspiré de "+p.i}, ${G[p.g]}). Quel format me conseilles-tu ?`);
-const SITE="https://lfrrj.github.io/atelier-senteur/";
+const SITE="https://lfrrj.github.io/atelier-senteur/?acces=ami";
 const shareTxt=p=>`J'ai trouvé ce parfum qui pourrait te plaire : ${num(p.n)}, ${p.m==="Chogan"?p.i:"inspiré de "+p.i+" ("+p.m+")"}. Notes : ${(p.t||[]).slice(0,5).join(", ")}. Découvre-le ici : ${SITE}`;
 const shareBtn=p=>`<a class="wa share" target="_blank" rel="noopener" href="${esc("https://wa.me/?text="+encodeURIComponent(shareTxt(p)))}" aria-label="Partager ce parfum sur WhatsApp">${WAI}Partager</a>`;
 const inspH=p=>p.m==="Chogan"?esc(p.i):`<span class="il">Inspiré de</span> ${esc(p.i)}`;
