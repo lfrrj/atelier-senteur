@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conseiller parfums</title>
+<meta name="claude:search" content="Site d'un distributeur indépendant de parfums d'inspiration olfactive, avec environ 140 références, leurs notes et leurs prix. Le visiteur cite un parfum qu'il aime, choisit des familles olfactives et des notes, et le site recommande les parfums les plus proches du catalogue avec un pourcentage de proximité. Style parfumerie de luxe, bordeaux profond et rose poudré, nature morte de flacons illustrée, catalogue filtrable en bas de page, replié sur une ligne avec un bouton « Voir plus ». Une section explique les atouts des parfums (concentration, prix, fabrication). Un quiz en 5 questions, des idées cadeaux par fête et un bouton de commande par WhatsApp complètent le site. Un assistant IA répond aux demandes écrites librement et chaque parfum peut être mis en favori. Aussi appelé conseiller olfactif, quiz parfum ou trouveur de parfum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--wine:#3b0d1f;--wine2:#56152f;--gold:#d9a46e;--gold2:#f1cfa6;
+--bg:light-dark(#fffaf8,#160a0f);--paper:light-dark(#ffffff,#21111a);--rose:light-dark(#f6e7e3,#2a1520);
+--ink:light-dark(#2a1018,#f7e9ec);--soft:light-dark(#7a5d66,#c8aeb6);--line:light-dark(#ecd8d3,#3d2531);
+--on:light-dark(#7a1d3f,#f0b9c8);--chip:light-dark(#fff,#1d0e15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+a{color:inherit}
+/* navigation */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--wine) 92%,transparent);backdrop-filter:blur(8px);color:#fbeef1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:24px;font-weight:600;letter-spacing:.01em}
+nav b i{color:var(--gold);font-style:normal}
+nav div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}nav div a{flex:none}
+@media(max-width:700px){nav{position:static;flex-direction:column;align-items:flex-start;gap:4px;padding-block:8px}nav div{width:100%;flex-wrap:wrap;overflow:visible}nav a{font-size:14px;padding:8px 10px;min-height:40px}nav a.cta{display:none}
+.fab{position:fixed;right:14px;bottom:14px;z-index:9;display:inline-flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;padding:12px 16px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);font-size:15px}
+.fab svg{width:20px;height:20px}body{padding-bottom:72px}}
+@media(min-width:701px){.fab{display:none}}
+nav a{text-decoration:none;gap:5px;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.cta{background:var(--gold);color:var(--wine);font-weight:600}
+/* hero */
+header{background:radial-gradient(120% 90% at 75% 40%,#7a2443 0%,var(--wine) 55%,#250612 100%);color:#fbeef1;overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center}
+header h1{font-size:clamp(40px,6.2vw,72px);font-weight:500}
+header h1 em{color:var(--gold2)}
+header p{font-size:18px;max-width:30em;color:#ecd0d8;margin:20px 0 28px}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--wine);font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;min-height:48px}
+.go:hover{background:var(--gold2)}
+.figs{display:flex;gap:clamp(20px,4vw,44px);margin-top:36px;flex-wrap:wrap}
+.figs div{font-size:14px;color:#dcbcc6}
+.figs b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600;color:#fff;line-height:1}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:760px){header .in{grid-template-columns:1fr}header svg{max-height:280px;margin-inline:auto}header .txt{order:2}}
+/* conseiller */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(32px,4.2vw,48px)}
+.lead{color:var(--soft);margin:8px 0 0;max-width:36em}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:880px){.tool{grid-template-columns:1fr}}
+form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 50px -30px rgba(59,13,31,.35)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,label.q{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:600;margin-bottom:4px;padding:0}
+.hint{color:var(--soft);margin:0 0 12px;font-size:15px}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 16px;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--chip);color:var(--ink)}
+input[type=search]:focus{border-color:var(--on);outline:none}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips,.seg,.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.seg button{font:inherit;font-size:15px;min-height:44px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button:hover,.seg button:hover{border-color:var(--on)}
+.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+:root[data-theme=dark] .chips button[aria-pressed=true],:root[data-theme=dark] .seg button[aria-pressed=true]{background:#8a2a4d;border-color:#8a2a4d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true],:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:#8a2a4d;border-color:#8a2a4d}}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sugg{margin-top:10px}
+.sugg button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--rose);color:var(--ink);cursor:pointer;text-align:left}
+.sugg button:hover{border-color:var(--on)}
+.ref{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--rose);font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ref b{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px}
+.ref button,.reset{font:inherit;font-weight:600;color:var(--on);background:none;cursor:pointer;min-height:44px}
+.ref button{border:0}
+.reset{border:1.5px solid var(--line);border-radius:999px;padding:8px 20px}
+.res{position:sticky;top:76px}
+@media(max-width:880px){.res{position:static}}
+.res h3{font-size:26px;margin-bottom:4px}
+.card{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;margin-top:14px;align-content:start}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -30px rgba(59,13,31,.45)}.wa,.go,.chips button,.seg button,.fav{transition:background .2s,border-color .2s,color .2s}}
+.card.top{border:2px solid var(--gold);box-shadow:0 18px 40px -26px rgba(122,29,63,.6)}
+.card svg{width:56px;height:78px}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.num{font-size:13px;font-weight:500;color:var(--on)}
+.insp{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;line-height:1.1;margin:2px 0 0}
+.meta{color:var(--soft);font-size:14px;margin:4px 0 0}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--on) calc(var(--p)*1%),var(--line) 0)}
+.ring span{width:52px;height:52px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:600;font-size:16px}
+.lab{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.why{font-size:15px;margin:10px 0 0}
+.why b{color:var(--on);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--rose)}
+.notes{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:18px;line-height:1.4;margin:12px 0 0;color:var(--ink)}
+.notes em{font-style:normal;font-family:Jost,sans-serif;font-size:13px;color:var(--soft)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.fams{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:13px;color:var(--soft)}
+.fams span{display:inline-flex;align-items:center;gap:5px}
+.price{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft)}
+.price span{white-space:nowrap}
+.price b{color:var(--ink)}
+.price b{font-weight:600}
+.ok{font-size:13px;color:var(--soft);margin-top:4px}
+.ok::before{content:"✓ ";color:var(--on)}
+.empty{color:var(--soft);padding:20px;border:1.5px dashed var(--line);border-radius:20px;margin-top:14px}
+/* catalogue */
+.cat{background:var(--rose)}
+.filters{display:grid;gap:12px;margin-bottom:22px}
+.filters input{max-width:420px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.grid .card{margin:0}
+.count{color:var(--soft);font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+/* pied de page */
+footer{background:var(--wine);color:#ecd0d8;font-size:15px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px}
+footer h2{color:#fff;font-size:36px;margin-bottom:10px}
+footer p{margin:8px 0}
+footer .go{margin-top:8px}
+.ai{background:linear-gradient(135deg,var(--wine) 0%,#5e1934 100%);color:#fbeef1;border-radius:24px;padding:clamp(20px,3.4vw,36px);margin-bottom:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,40px);align-items:start}
+.ai[hidden]{display:none}
+@media(max-width:880px){.ai{grid-template-columns:1fr}}
+.ai h3{font-size:clamp(28px,3.2vw,38px);font-weight:500}
+.ai h3 em{color:var(--gold2)}
+.ai p{color:#ecd0d8;margin:10px 0 16px}
+.ai textarea{width:100%;font:inherit;font-size:16px;min-height:96px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;resize:vertical}
+.ai textarea::placeholder{color:#d9b6c1}
+.ai textarea:focus{outline:none;border-color:var(--gold)}
+.ai .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.ai .go{border:0;cursor:pointer;font:inherit;font-weight:600}
+.ai .go[disabled]{opacity:.6;cursor:wait}
+.ai .qp{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fbeef1;cursor:pointer}
+.ai .qp:hover{border-color:var(--gold)}
+.aiout{color:var(--ink)}
+.aiout .say{background:rgba(255,255,255,.1);color:#fff;border-radius:16px;padding:16px 18px;font-size:16px;margin:0}
+.aiout .card{margin-top:12px}
+.ai .card p{color:var(--ink)}
+.ai .card .insp{margin:2px 0 0}
+.ai .card .why{margin:10px 0 0;color:var(--ink)}
+.ai .card .notes{margin:8px 0 0}
+.aiout .wait{color:#ecd0d8}
+.fav{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--on);cursor:pointer;display:grid;place-items:center;flex:none}
+.fav svg{width:20px;height:20px}
+.fav[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
+.favbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.copy{font:inherit;font-weight:600;min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--on);background:none;color:var(--on);cursor:pointer}
+.wa{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--on);background:transparent;color:var(--on);text-decoration:none;font-weight:600;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.share{border-color:var(--line);color:var(--ink)}.share:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:inherit}
+.insp .il{display:block;font-size:.62em;letter-spacing:.06em;text-transform:uppercase;opacity:.7;font-family:inherit}
+.wa:hover{background:var(--on);color:#fff}
+#favwa{background:var(--wine);color:#fff;border-color:var(--wine)}
+.wa svg{width:18px;height:18px}
+
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.4vw,40px);box-shadow:0 20px 50px -30px rgba(59,13,31,.35)}
+.qprog{display:flex;gap:6px;margin-bottom:22px}
+.qprog i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.qprog i.on{background:var(--gold)}
+.qq{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:600;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opts button{font:inherit;text-align:left;min-height:84px;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--rose);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.opts button:hover{border-color:var(--on)}
+.opts b{font-size:17px;font-weight:600}
+.opts span{font-size:14px;color:var(--soft)}
+.qnav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.qres .grid{margin-top:16px}
+.gsel{margin-top:clamp(36px,5vw,60px)}
+.gsel-h{font-size:clamp(24px,2.6vw,30px);margin:0 0 14px}
+.qmode{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.qmode button{min-height:130px;justify-content:center}
+.qmode b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px!important}
+.gwhy{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--rose);font-size:14px;line-height:1.45;color:var(--ink)}
+.gwhy b{color:var(--on)}
+.fmt{font-size:14px;color:var(--soft);margin:0 0 10px}
+.fmt b{color:var(--ink)}
+.gift-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--rose);border-radius:20px;padding:18px 22px;margin:18px 0}
+.gift-intro h3{font-size:28px}
+.gift-intro p{margin:6px 0 0;color:var(--soft)}
+.gift-intro .when{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:var(--on);text-align:right}
+@media(max-width:600px){.gift-intro{grid-template-columns:1fr}.gift-intro .when{text-align:left}}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.why-grid div{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
+.why-grid b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:42px;font-weight:600;line-height:1;color:var(--on)}
+.why-grid h3{font-size:24px;margin:12px 0 6px}
+.why-grid p{margin:0;color:var(--soft);font-size:15px}
+#infos{background:var(--wine);color:#fbeef1}
+#infos .lead{color:#ecd0d8}
+#infos .why-grid div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+#infos .why-grid b{color:var(--gold2)}
+#infos .why-grid p{color:#ecd0d8}
+.side{display:flex;flex-direction:column;align-items:center;gap:8px}
+@media(prefers-reduced-motion:no-preference){.ring{transition:background .3s}}
+</style>
+</head>
+<body>
+<nav><b>L'Atelier <i>Senteurs</i></b><div><a href="#conseil">Conseil</a><a href="#quiz">Quiz &amp; cadeaux</a><a href="#infos">Infos</a><a href="#catalogue">Catalogue</a><a href="#favoris">Favoris <span id="nfav"></span></a><a href="https://wa.me/33630657043" class="cta" id="navwa">Commander</a></div></nav>
+<a class="fab" id="fab" href="https://wa.me/33630657043" aria-label="Commander sur WhatsApp">Commander</a>
+
+<header class="band">
+ <div class="in">
+  <div class="txt">
+   <h1>Le parfum qui te ressemble, <em>sans hésiter</em></h1>
+   <p>Cite un parfum que tu adores, ou dis-moi les notes que tu aimes. Je te montre les créations de mon catalogue qui s'en rapprochent le plus.</p>
+   <a class="go" href="#conseil">Trouver mon parfum</a> <a class="go" href="#quiz" data-qmode="gift" style="background:none;color:#fbeef1;border:1.5px solid rgba(255,255,255,.4);margin-left:6px">Trouver un cadeau</a>
+   <div class="figs"><div><b>11,90 €</b>à partir de</div></div>
+  </div>
+  <svg viewBox="0 0 560 440" role="img" aria-label="Nature morte : trois flacons de parfum, une rose, une tranche d'agrume et une gousse de vanille">
+   <defs>
+    <radialGradient id="glow" cx=".55" cy=".45" r=".5"><stop offset="0" stop-color="#f1cfa6" stop-opacity=".45"/><stop offset="1" stop-color="#f1cfa6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#f6c8d4"/><stop offset=".55" stop-color="#d77c98"/><stop offset="1" stop-color="#9c3a5c"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f7dcb6"/><stop offset=".6" stop-color="#d9a46e"/><stop offset="1" stop-color="#9a6334"/></linearGradient>
+    <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#5d1a33"/><stop offset=".5" stop-color="#3b0d1f"/><stop offset="1" stop-color="#1e050f"/></linearGradient>
+    <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#fbe3bf"/><stop offset=".5" stop-color="#d9a46e"/><stop offset="1" stop-color="#8a5629"/></linearGradient>
+    <linearGradient id="ledge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e2dd"/><stop offset="1" stop-color="#d8bdb6"/></linearGradient>
+   </defs>
+   <circle cx="300" cy="215" r="195" fill="url(#glow)"/>
+   <!-- tablette de marbre -->
+   <path d="M20 360h520v80H20z" fill="url(#ledge)"/>
+   <path d="M20 360h520v8H20z" fill="#fff" opacity=".6"/>
+   <path d="M60 400c60-10 120 12 190 0s150-14 240 4" stroke="#c9a9a2" stroke-width="2" fill="none" opacity=".6"/>
+   <!-- ombres -->
+   <ellipse cx="200" cy="362" rx="80" ry="9" fill="#3b0d1f" opacity=".35"/>
+   <ellipse cx="340" cy="362" rx="70" ry="8" fill="#3b0d1f" opacity=".35"/>
+   <ellipse cx="455" cy="362" rx="48" ry="6" fill="#3b0d1f" opacity=".3"/>
+   <!-- grand flacon facetté rose -->
+   <rect x="180" y="60" width="40" height="52" rx="6" fill="url(#cap)"/>
+   <rect x="186" y="64" width="8" height="44" rx="3" fill="#fff" opacity=".45"/>
+   <rect x="188" y="110" width="24" height="16" fill="#b88550"/>
+   <path d="M140 126h120l18 40v170q0 24-24 24H146q-24 0-24-24V166z" fill="url(#g1)"/>
+   <path d="M140 126h40v234h-34q-24 0-24-24V166z" fill="#fff" opacity=".22"/>
+   <path d="M122 166h156" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+   <path d="M122 250h156v86q0 24-24 24H146q-24 0-24-24z" fill="#7a2443" opacity=".35"/>
+   <rect x="160" y="200" width="80" height="54" rx="3" fill="#fff8f6"/>
+   <text x="200" y="224" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="18" fill="#3b0d1f">N° 42</text>
+   <text x="200" y="242" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" letter-spacing="1" fill="#7a2443">EAU DE PARFUM</text>
+   <!-- flacon rond doré -->
+   <rect x="322" y="170" width="36" height="34" rx="17" fill="url(#g3)"/>
+   <rect x="330" y="202" width="20" height="12" fill="#b88550"/>
+   <circle cx="340" cy="290" r="76" fill="url(#g2)"/>
+   <path d="M282 252a76 76 0 0 1 60-38" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".5"/>
+   <path d="M264 300a76 76 0 0 0 152 0z" fill="#9a6334" opacity=".3"/>
+   <ellipse cx="340" cy="292" rx="30" ry="18" fill="#fffaf2" opacity=".9"/>
+   <text x="340" y="297" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="15" fill="#3b0d1f">N° 118</text>
+   <!-- petit flacon carré sombre -->
+   <rect x="440" y="238" width="30" height="26" rx="4" fill="url(#cap)"/>
+   <path d="M420 262h70q8 0 8 8v82q0 8-8 8h-70q-8 0-8-8v-82q0-8 8-8z" fill="url(#g3)"/>
+   <path d="M420 262h18v98h-18q-8 0-8-8v-82q0-8 8-8z" fill="#fff" opacity=".18"/>
+   <rect x="428" y="296" width="54" height="28" rx="2" fill="#d9a46e"/>
+   <text x="455" y="315" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="13" fill="#3b0d1f">N° 127</text>
+   <!-- rose -->
+   <g transform="translate(78 330)">
+    <path d="M0 30c-4-20 8-40 30-46" stroke="#5f7d4e" stroke-width="4" fill="none"/>
+    <path d="M10 6c-14-4-22 4-24 14 12 2 20-4 24-14z" fill="#6f9e6a"/>
+    <circle cx="0" cy="0" r="26" fill="#b8325a"/>
+    <path d="M-20-6a22 22 0 0 1 40 0c-8-8-30-8-40 0z" fill="#e0607f"/>
+    <path d="M-12 4c6-14 26-14 26 0-8-6-18-6-26 0z" fill="#8f1f43"/>
+    <circle cx="0" cy="-2" r="7" fill="#e0607f"/>
+   </g>
+   <!-- tranche d'agrume -->
+   <g transform="translate(520 380)">
+    <circle r="26" fill="#f1c84a"/><circle r="21" fill="#fbe48a"/>
+    <path d="M0 0L0-21M0 0L18-10M0 0L18 10M0 0L0 21M0 0L-18 10M0 0L-18-10" stroke="#f1c84a" stroke-width="3"/>
+   </g>
+   <!-- gousse de vanille -->
+   <path d="M250 392c40-6 90-4 130 6" stroke="#3a1f12" stroke-width="6" stroke-linecap="round" fill="none"/>
+   <path d="M258 390c30-4 70-3 100 3" stroke="#6b4429" stroke-width="2" fill="none"/>
+   <!-- pétales qui flottent -->
+   <path d="M90 90c10-14 30-12 30 4-12 6-22 6-30-4z" fill="#f6c8d4" opacity=".8"/>
+   <path d="M470 120c6-12 24-12 26 2-10 6-18 6-26-2z" fill="#f6c8d4" opacity=".6"/>
+   <path d="M420 60c4-8 16-8 18 2-6 4-12 4-18-2z" fill="#f1cfa6" opacity=".7"/>
+   <circle cx="110" cy="200" r="3" fill="#f1cfa6"/><circle cx="500" cy="200" r="4" fill="#f1cfa6" opacity=".7"/><circle cx="290" cy="40" r="3" fill="#fff" opacity=".6"/>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="conseil">
+ <div class="in">
+  <div class="sec-h"><div><h2>Ton conseil sur mesure</h2><p class="lead">Un seul critère suffit. Plus tu en donnes, plus la suggestion est fine.</p></div></div>
+  <div class="ai" id="ai">
+   <div>
+    <h3>Dis-le avec <em>tes mots</em></h3>
+    <p>Décris ce que tu cherches comme à une vendeuse : une saison, une occasion, une personne, un parfum que tu portes. Le conseiller choisit dans mon catalogue et t'explique pourquoi.</p>
+    <label for="aq" class="hint" style="color:#ecd0d8">Ta demande</label>
+    <textarea id="aq" placeholder="Un parfum frais pour l'été, pas trop sucré, pour aller au travail…"></textarea>
+    <div class="row"><button type="button" class="go" id="ask">Me conseiller</button></div>
+    <div class="row" id="qps"></div>
+   </div>
+   <div class="aiout" id="aiout" aria-live="polite"></div>
+  </div>
+  <div class="tool">
+   <form id="f" autocomplete="off">
+    <fieldset>
+     <label class="q" for="perf">Un parfum que tu aimes</label>
+     <p class="hint">Même s'il n'est pas dans mon catalogue : je trouve son équivalent.</p>
+     <input type="search" id="perf" placeholder="Libre, Sauvage, Baccarat Rouge…">
+     <div class="sugg" id="sugg"></div>
+     <div id="refbox"></div>
+    </fieldset>
+    <fieldset>
+     <legend>Pour qui ?</legend>
+     <div class="seg" id="genre"></div>
+    </fieldset>
+    <fieldset>
+     <legend>Les familles qui te plaisent</legend>
+     <div class="chips" id="fams"></div>
+    </fieldset>
+    <fieldset>
+     <label class="q" for="nq">Tes notes préférées</label>
+     <input type="search" id="nq" placeholder="Vanille, rose, café, oud…">
+     <div class="chips" id="notes" style="margin-top:12px"></div>
+    </fieldset>
+    <button type="button" class="reset" id="reset">Tout effacer</button>
+   </form>
+
+   <div class="res" aria-live="polite">
+    <h3>Mes suggestions</h3>
+    <p class="hint" id="rhint"></p>
+    <div id="out"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quiz">
+ <div class="in">
+  <div class="sec-h"><div><h2>Quiz parfum &amp; cadeau</h2><p class="lead">Pour toi ou pour offrir, même sans rien y connaître : réponds à quelques questions simples, je te propose les parfums qui correspondent.</p></div></div>
+  <div class="quiz" id="qz"></div>
+  <div class="gsel" id="cadeaux">
+   <h3 class="gsel-h">Ou pioche dans les sélections par occasion</h3>
+   <div class="seg" id="gtabs"></div>
+   <div id="gbody"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="infos">
+ <div class="in">
+  <div class="sec-h"><div><h2>Pourquoi ces parfums ?</h2><p class="lead">L'essentiel en trois points.</p></div></div>
+  <div class="why-grid">
+   <div><b>30 %</b><h3>Concentrés</h3><p>Des extraits à environ 30 % d'essences. Ils tiennent longtemps.</p></div>
+   <div><b>11,90 €</b><h3>Prix juste</h3><p>Ni égérie ni pub : tu paies le parfum.</p></div>
+   <div><b>Fabrication</b><h3>Made in Italy</h3><p>Des parfums produits avec soin.</p></div>
+           </div>
+ </div>
+</section>
+
+<section class="band cat" id="catalogue">
+ <div class="in">
+  <div class="sec-h"><div><h2>Le catalogue</h2><p class="lead">Chaque parfum s'inspire d'un grand nom de la parfumerie. Filtre, cherche, compare.</p></div><span class="count" id="count"></span></div>
+  <div class="filters">
+   <input type="search" id="cq" placeholder="Un numéro, un parfum, une note…">
+   <div class="seg" id="cg"></div>
+   <div class="chips" id="cf"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div style="text-align:center;margin-top:22px"><button type="button" class="go" id="more" style="border:0;cursor:pointer;font:inherit;font-weight:600"></button></div>
+  <p class="note"><b>Parfums d'inspiration :</b> chaque parfum du catalogue est une création originale qui s'inspire de l'univers olfactif d'un parfum connu. Ce n'est ni ce parfum ni une copie, et il n'est pas fabriqué ni vendu par sa marque. Les noms et marques cités appartiennent à leurs propriétaires et servent seulement de repère pour décrire l'odeur.</p>
+  <p class="note">Les notes marquées « vérifiées » viennent de la fiche du parfum et ont été recoupées ; les autres sont celles du parfum d'inspiration, à titre indicatif. Prix en euros ; le format 15 ml est une recharge qui nécessite un étui (13 € ou 15 €).</p>
+ </div>
+</section>
+
+<section class="band" id="favoris">
+ <div class="in">
+  <div class="sec-h"><div><h2>Mes favoris</h2><p class="lead">Touche le cœur d'un parfum pour le garder ici. Ta liste reste enregistrée pour ta prochaine visite.</p></div></div>
+  <div class="favbar"><a class="wa" id="favwa" href="https://wa.me/33630657043" style="margin:0">Commander mes favoris sur WhatsApp</a><button type="button" class="copy" id="copyfav">Copier ma liste</button><span class="hint" id="copied" style="margin:0"></span></div>
+  <div class="grid" id="favgrid"></div>
+ </div>
+</section>
+
+<footer class="band" id="contact">
+ <div class="in">
+  <div>
+   <h2>Commander</h2>
+   <p>Un parfum t'a tapé dans l'œil ? Écris-moi sur WhatsApp avec son numéro et le format voulu, je m'occupe du reste.</p>
+   <a class="go" href="https://wa.me/33630657043?text=Bonjour%20!%20Je%20voudrais%20des%20conseils%20pour%20choisir%20un%20parfum.">Écrire sur WhatsApp</a>
+   <p>WhatsApp : 06 30 65 70 43</p>
+  </div>
+  <div>
+   <p>Distributeur indépendant de parfums d'inspiration olfactive. Ce site est personnel et n'est pas le site officiel de la marque.</p>
+   <p>Les parfums proposés sont des parfums d'inspiration : ils ne sont ni fabriqués, ni vendus, ni approuvés par les marques citées. Les noms de parfums et de marques cités appartiennent à leurs propriétaires et servent uniquement de repère olfactif.</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const FAM={floral:"Floral",fruite:"Fruité",boise:"Boisé",ambre:"Ambré / oriental",frais:"Frais / agrumes",aquatique:"Aquatique",aromatique:"Aromatique",epice:"Épicé",gourmand:"Gourmand",musque:"Musqué",poudre:"Poudré",cuir:"Cuiré"};
+const G={F:"Femme",H:"Homme",U:"Mixte",E:"Enfant"};
+const COL={floral:"#e48aa6",fruite:"#f08a5d",boise:"#8a5a3c",ambre:"#c8742c",frais:"#e8c547",aquatique:"#4fa3c7",aromatique:"#6f9e6a",epice:"#b8432f",gourmand:"#e0b07a",musque:"#c9b8d9",poudre:"#f0c9d3",cuir:"#4a2c22"};
+const dot=k=>`<i class="dot" style="background:${COL[k]}"></i>`;
+const SHAPES=[
+ 'M14 26h36l6 12v52q0 8-8 8H16q-8 0-8-8V38z',
+ 'M8 34q0-8 8-8h32q8 0 8 8v56q0 8-8 8H16q-8 0-8-8z',
+ 'M32 26c16 0 26 16 26 36s-10 36-26 36S6 82 6 62s10-36 26-36z'];
+function bottle(p){
+ const c1=COL[p.f[0]]||"#d9a46e",c2=COL[p.f[1]]||c1,id="b"+String(p.n).replace(/\W/g,"")+p.g;
+ const sh=SHAPES[(parseInt(p.n,10)||p.i.length)%3];
+ return `<svg viewBox="0 0 64 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect x="22" y="4" width="20" height="16" rx="3" fill="#d9a46e"/><rect x="26" y="18" width="12" height="8" fill="#b88550"/><path d="${sh}" fill="url(#${id})"/><rect x="13" y="40" width="5" height="44" rx="2.5" fill="#fff" opacity=".35"/><rect x="16" y="54" width="32" height="18" rx="2" fill="#fffaf6" opacity=".92"/><text x="32" y="67" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="10" fill="#3b0d1f">${esc(/^\d/.test(p.n)?p.n:p.n.slice(0,4))}</text></svg>`;
+}
+const notesHTML=p=>p.t.length?`<p class="notes">${p.t.slice(0,7).map(esc).join(" · ")}${p.t.length>7?` <em>+${p.t.length-7}</em>`:""}</p>`:"";
+const priceHTML=p=>`<div class="price">${Object.entries(p.p).map(([k,v])=>`<span>${k} ml <b>${eur(v)}</b></span>`).join("")}</div>`;
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const key=p=>p.n+"|"+p.g;
+let FAVS=new Set();
+try{JSON.parse(localStorage.getItem("favs")||"[]").forEach(k=>FAVS.add(k))}catch(e){}
+const favBtn=p=>`<button type="button" class="fav" data-fav="${esc(key(p))}" aria-pressed="${FAVS.has(key(p))}" aria-label="${FAVS.has(key(p))?"Retirer des favoris":"Ajouter aux favoris"} : ${esc(p.i)}">${HEART}</button>`;
+const WA="33630657043";
+const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+const waHref=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const waOne=p=>waHref(`Bonjour ! Je voudrais commander le parfum ${num(p.n)} (${p.m==="Chogan"?p.i:"inspiré de "+p.i}, ${G[p.g]}). Quel format me conseilles-tu ?`);
+const SITE="https://lfrrj.github.io/atelier-senteur/";
+const shareTxt=p=>`J'ai trouvé ce parfum qui pourrait te plaire : ${num(p.n)}, ${p.m==="Chogan"?p.i:"inspiré de "+p.i+" ("+p.m+")"}. Notes : ${(p.t||[]).slice(0,5).join(", ")}. Découvre-le ici : ${SITE}`;
+const shareBtn=p=>`<a class="wa share" target="_blank" rel="noopener" href="${esc("https://wa.me/?text="+encodeURIComponent(shareTxt(p)))}" aria-label="Partager ce parfum sur WhatsApp">${WAI}Partager</a>`;
+const inspH=p=>p.m==="Chogan"?esc(p.i):`<span class="il">Inspiré de</span> ${esc(p.i)}`;
+const waBtn=p=>`<a class="wa" href="${esc(waOne(p))}">${WAI}Commander</a>`;
+const famHTML=p=>p.f.length?`<div class="fams">${p.f.map(x=>`<span>${dot(x)}${FAM[x]}</span>`).join("")}</div>`:"";
+const num=n=>/^\d/.test(n)?"N° "+n:n;
+const eur=v=>v.toFixed(2).replace(".",",").replace(",00","")+" €";
+const prix=p=>Object.entries(p.p).map(([k,v])=>`${k} ml : ${eur(v)}`).join(" · ");
+
+// Catalogue de Lylian (photos du 14/12/2026).
+// Ligne : numéro|parfum d'inspiration|maison|genre F/H/U/E|familles|notes|code prix|1 si notes vérifiées sur la fiche Chogan
+// Codes prix : prix par format (15 ml recharge, 30, 50, 70 ml), en euros.
+const PRIX={A:{15:11.9,30:18,70:35},B:{15:13.9,30:23.5,70:45},C:{15:14.9,30:25.5,70:48},D:{15:17.9,30:29.5,70:57},E:{15:19.9,50:52},F:{15:22.9,50:65},G:{15:20.9,50:60},K:{30:29},L:{25:19.9},M:{25:24.9}};
+const SRC=`
+155|CK One|Calvin Klein|U|frais musque|bergamote,citron,mandarine,ananas,cardamome,papaye;freesia,jasmin,muguet,rose,violette,musc;thé,santal,cèdre,ambre|A|1
+44|Silver Mountain Water|Creed|U|frais aquatique|bergamote,mandarine;cassis,thé;santal,galbanum,musc,petit-grain|C|1
+73|Himalaya|Creed|U|boise frais|bergamote,citron,pamplemousse;santal;ambre gris,cèdre,musc|C|1
+135|Bois d'Argent|Dior|U|boise cuir ambre|genévrier,cyprès,iris;myrrhe,patchouli;ambre,cuir,miel,musc,bois,vanille|D|1
+101|Velvet Amber Skin|Dolce & Gabbana|U|ambre floral epice|bergamote,lavande;ciste,cuir,iris,jasmin,rose;ambre,miel,myrrhe,cannelle,vanille|E|1
+102|Velvet Amber Sun|Dolce & Gabbana|U|ambre epice boise|bergamote,ylang-ylang;santal,coriandre,poivre;encens,ambre,benjoin,tonka,patchouli,cannelle|E|1
+144|Bianco Latte|Giardini di Toscana|U|gourmand musque|caramel,miel,coumarine,vanille,musc|E|1
+114|Ombre Nomade|Louis Vuitton|U|boise ambre epice|bergamote,citron,framboise;cannelle,géranium,jasmin,rose,safran;ambre,santal,oud,musc,vanille|C|1
+139|Les Sables Roses|Louis Vuitton|U|floral boise ambre|rose,oud,ambre gris|F|1
+118|Baccarat Rouge 540|Maison Francis Kurkdjian|U|ambre boise|jasmin,safran;ambre gris;cèdre,sapin,mousse de chêne|E|1
+143|Vanilla Powder|Matière Première|U|gourmand poudre|vanille,noix de coco,musc|E|1
+100|White Aoud|Montale|U|boise floral|oud,cardamome,rose,safran;santal,jasmin,patchouli;ambre,vanille,vétiver|A|1
+105|Intense Café|Montale|U|gourmand floral|fleurs;café,rose;ambre,musc,vanille|A|1
+124|Zeta|Morph|U|gourmand ambre|cacao;ambre gris;amande|E|1
+138|Wood Whisper|Ojar|U|boise ambre fruite|prune,violette;ambre,bois de cachemire,santal,ambre gris;musc,vanille|E|1
+130|Megamare|Orto Parisi|U|aquatique ambre|bergamote,citron;notes marines,rose,safran;ambre,santal,musc,patchouli|F|1
+146|Rouge|Pierre Balmain|U|floral poudre|fleurs blanches;iris,lys,magnolia,osmanthus,ylang-ylang;|E|1
+72|Patchouli|Reminiscence|U|boise ambre|cèdre;santal,patchouli,vétiver;baume de tolu,ciste,tonka,musc,vanille|A|1
+141|Turath|The Spirit of Dubai|U|ambre boise epice|rose,oud,safran,fruits confits,café,encens,cuir,vanille,ambre gris,santal,patchouli|F|1
+110|Kirke|Tiziana Terenzi|U|fruite musque|cassis,framboise,fruit de la passion,pêche,poire;muguet;santal,héliotrope,musc,patchouli,vanille|C|1
+54|Black Orchid|Tom Ford|U|ambre floral epice|truffe,cassis,bergamote,ylang-ylang,gardénia,jasmin;orchidée,épices;chocolat,encens,patchouli,vanille|A|1
+99|Mandarino di Amalfi|Tom Ford|U|frais aromatique|citron,pamplemousse,cassis,basilic,menthe,estragon;coriandre,fleur d'oranger,jasmin,sauge;ambre,vétiver,musc|B|1
+106|Fucking Fabulous|Tom Ford|U|cuir poudre gourmand|lavande,sauge;amande,cuir,iris,vanille;ambre,bois de cachemire,tonka|E|1
+111|Lost Cherry|Tom Ford|U|gourmand fruite|cerise,amande,liqueur;jasmin,prune,rose;cannelle,tonka,santal,patchouli,vanille|E|1
+112|Neroli Portofino|Tom Ford|U|frais floral|bergamote,citron,mandarine,lavande,romarin;néroli,fleur d'oranger,jasmin;ambre,ambrette|E|1
+117|Tobacco Vanille|Tom Ford|U|ambre epice gourmand|tabac,épices;cacao,tonka,vanille;fruits secs,bois|E|1
+125|Sole di Positano Acqua|Tom Ford|U|frais floral|mandarine,petit-grain;fleur d'oranger,jasmin,muguet,shiso,ylang-ylang;santal,mousse de chêne,musc|E|1
+126|Soleil Blanc|Tom Ford|U|floral ambre|bergamote,cardamome,pistache,poivre rose;jasmin,tubéreuse,ylang-ylang,noix de coco;ambre,benjoin,tonka|E|1
+127|Oud Wood|Tom Ford|U|boise ambre epice|cardamome,poivre du sichuan;santal,oud,bois de rose,vétiver;ambre,tonka,vanille|E|1
+128|Vanille Fatale|Tom Ford|U|gourmand ambre epice|citron vert,orange,coriandre,safran,rhum,encens;café,prune,rose,narcisse;daim,tabac,patchouli,vanille|E|1
+134|Bitter Peach|Tom Ford|U|fruite gourmand ambre|pêche,orange sanguine,cardamome,héliotrope;cognac,rhum,davana,jasmin;benjoin,santal,tonka,patchouli,vanille,vétiver|E|1
+142|Ombré Leather|Tom Ford|U|cuir floral|cuir,cardamome,jasmin,patchouli,mousse de chêne,ambre|D|1
+129|Erba Pura|Xerjoff|U|fruite musque|bergamote,citron,orange;fruits;ambre,musc,vanille|E|1
+137|XJ 1861 Naxos|Xerjoff|U|ambre gourmand|bergamote,citron,lavande;bois de cachemire,cannelle,jasmin,miel;tonka,tabac,vanille|E|1
+2|Acqua di Giò|Armani|H|aquatique frais aromatique|bergamote,citron,mandarine,néroli,jasmin;notes marines,romarin;cèdre,mousse de chêne,musc,patchouli|A|1
+33|Black Code|Armani|H|ambre aromatique|bergamote,citron;anis,fleur d'olivier,gaïac;cuir,tonka,tabac|A|1
+87|Wanted|Azzaro|H|epice aromatique gourmand|citron,gingembre,lavande,menthe;cardamome,géranium,genévrier,pomme;ambre,tonka,vétiver|A|1
+91|Chrome|Azzaro|H|frais aquatique aromatique|ananas,bergamote,citron,néroli,romarin;cyclamen,coriandre,jasmin,mousse de chêne;santal,cèdre,tonka,musc|A|1
+37|Man|Bvlgari|H|boise ambre|bergamote,poire,violette,lotus;ambre,bois de cachemire,santal,vétiver;benjoin,tonka,miel,musc|A|1
+88|Man in Black|Bvlgari|H|ambre epice cuir|rhum,épices,tabac;cuir,iris,tubéreuse;benjoin,tonka,gaïac|A|1
+160|Burberry for Men|Burberry|H|aromatique boise|bergamote,lavande,menthe,thym,mousse de chêne,géranium,santal,ambre,cèdre|A|1
+18|Déclaration|Cartier|H|epice boise|bergamote,mandarine,néroli,bouleau;cannelle,cardamome,gingembre,iris,poivre;cèdre,cuir,vétiver,thé|A|1
+52|Pasha|Cartier|H|aromatique frais|lavande,menthe,mandarine,anis;coriandre,bois de rose;santal,mousse de chêne,patchouli|A|1
+38|Bleu de Chanel|Chanel|H|boise frais aromatique|citron,menthe,pamplemousse,poivre rose;gingembre,jasmin,muscade,musc;santal,cèdre,encens,patchouli,vétiver|A|1
+48|Allure Homme|Chanel|H|ambre boise epice|bergamote,mandarine,pêche;poivre,cèdre,jasmin,vétiver;tonka,vanille,cuir,ambre|A|1
+75|X for Men|Clive Christian|H|ambre epice boise|ananas,bergamote,rhubarbe;iris,jasmin,piment;cannelle,cèdre,ambre,vanille,vétiver,mousse de chêne|E|1
+68|Aventus|Creed|H|fruite boise|ananas,bergamote,cassis,pomme;bouleau,jasmin,patchouli,rose;ambre gris,mousse de chêne,musc,vanille|D|1
+3|Fahrenheit|Dior|H|cuir boise floral|bergamote,lavande,muscade;violette,chèvrefeuille,cèdre,santal;cuir,vétiver,tonka|A|1
+12|Eau Sauvage|Dior|H|frais aromatique|citron,bergamote,basilic,romarin;jasmin,iris,rose,patchouli;vétiver,mousse de chêne,musc|A|1
+94|Sauvage|Dior|H|aromatique frais epice|bergamote,poivre,poivre du sichuan;lavande,géranium,patchouli,vétiver,ambre gris;cèdre,ciste|C|1
+136|Dior Homme Intense|Dior|H|poudre boise|lavande;iris,ambrette,poire;cèdre,vétiver|B|1
+4|The One|Dolce & Gabbana|H|ambre epice|pamplemousse,basilic,coriandre;cardamome,gingembre,fleur d'oranger;ambre,cèdre,tabac|A|1
+21|Light Blue pour Homme|Dolce & Gabbana|H|frais aquatique aromatique|bergamote,pamplemousse,mandarine,genévrier,mousse de chêne;poivre,romarin,bois de rose;encens,musc|A|1
+62|Intenso|Dolce & Gabbana|H|aromatique boise|basilic,lavande,géranium,notes marines;foin,sauge,tabac;ambre,santal,cyprès,musc|A|1
+152|Guilty pour Homme|Gucci|H|aromatique boise|lavande,citron,fleur d'oranger,cèdre,patchouli|A|1
+22|Terre d'Hermès|Hermès|H|boise epice frais|orange,pamplemousse;poivre,géranium,pierre à fusil;benjoin,cèdre,patchouli,vétiver|A|1
+147|Bottled Absolu|Hugo Boss|H|cuir boise|cuir,encens,patchouli,myrrhe,cèdre,davana|A|1
+150|Hugo|Hugo Boss|H|aromatique frais|pomme,menthe,lavande,basilic,pamplemousse;géranium,jasmin,sauge,œillet;cèdre,patchouli,sapin|A|1
+157|The Scent|Hugo Boss|H|epice cuir|bergamote,gingembre,mandarine;lavande,maninka;cuir,bois|A|1
+16|Le Mâle|Jean Paul Gaultier|H|ambre aromatique gourmand|lavande,menthe,cardamome,bergamote;cannelle,fleur d'oranger;santal,cèdre,tonka,vanille|A|1
+15|Roma Uomo|Laura Biagiotti|H|aromatique boise frais|bergamote,pamplemousse,basilic;galbanum,genévrier,héliotrope,jasmin,pin;benjoin,santal,cèdre,patchouli|A|1
+113|Sur la Route|Louis Vuitton|H|frais boise epice|bergamote,citron,agrumes,poivre rose;cardamome,muscade;cèdre,cuir,patchouli,baume du pérou|D|1
+86|Legend|Montblanc|H|aromatique frais|bergamote,lavande,ananas,verveine;géranium,pomme,rose,mousse de chêne;santal,tonka|A|1
+74|Black Afgano|Nasomatto|H|boise ambre|cannabis,notes vertes;café,résines,tabac,bois;oud,encens|E|1
+1|1 Million|Paco Rabanne|H|epice ambre cuir|pamplemousse,menthe,mandarine;cannelle,épices,rose;cuir,ambre,patchouli|A|1
+30|Black XS|Paco Rabanne|H|ambre epice|citron,sauge;cannelle,cardamome,praliné,baume de tolu;ambre gris,bois de rose,patchouli|A|1
+61|Invictus|Paco Rabanne|H|aquatique frais boise|mandarine,pamplemousse,mousse de chêne;notes marines,laurier,jasmin;ambre gris,gaïac,patchouli|A|1
+164|Paradigme|Prada|H|ambre boise|bergamote,musc;géranium;baume du pérou,benjoin,gaïac|B|1
+69|Acqua di Sale|Profumum Roma|H|aquatique aromatique|myrte,sel;algues;cèdre|A|1
+162|Born in Roma Intense (Uomo)|Valentino|H|aromatique gourmand boise|mandarine,gingembre,bergamote,muscade,sel,lavande,vétiver,vanille|A|1
+84|Dylan Blue|Versace|H|aquatique aromatique|bergamote,pamplemousse,notes marines;figue,ambre gris,violette,papyrus,patchouli,poivre;encens,tonka,musc,safran|A|1
+140|Eros|Versace|H|aromatique gourmand frais|menthe,citron,pomme,tonka,géranium,ambre gris,vanille,vétiver,cèdre,mousse de chêne|A|1
+32|Spicebomb|Viktor & Rolf|H|epice ambre|bergamote,pamplemousse,poivre rose,élémi;cannelle,piment,safran;cuir,tabac,vétiver|A|1
+20|La Nuit de l'Homme|YSL|H|epice aromatique boise|cardamome;bergamote,lavande,cèdre;vétiver,carvi|A|1
+79|MYSLF|YSL|H|floral ambre|bergamote;fleur d'oranger,ambre;patchouli|A|1
+76|Acqua di Gioia|Armani|F|frais aquatique|citron,menthe;jasmin;cassonade,cèdre,ciste|A|1
+80|Sì|Armani|F|fruite boise ambre|cassis;freesia,rose,ambre gris;bois,patchouli,vanille|A|1
+132|My Way|Armani|F|floral|bergamote,fleur d'oranger;jasmin,tubéreuse;cèdre,musc,vanille|B|1
+57|Omnia Amethyste|Bvlgari|F|floral poudre|pamplemousse,notes vertes;iris,rose;héliotrope,bois|A|1
+64|Omnia Indian Garnet|Bvlgari|F|ambre floral|mandarine,orange,safran;osmanthus,tubéreuse;ambre,bois|A|1
+159|Burberry Women|Burberry|F|fruite floral|abricot,cassis,pêche,poire,pomme;santal,jasmin,mousse de chêne;cèdre,musc,vanille|A|1
+148|Goddess|Burberry|F|aromatique gourmand|lavande,vanille,cacao,gingembre|A|1
+116|Yes I Am|Cacharel|F|gourmand floral|framboise,mandarine,bergamote;gingembre,fleur d'oranger,gardénia,jasmin;caramel,lait,cardamome,santal,vanille|A|1
+131|Good Girl|Carolina Herrera|F|ambre floral gourmand|amande,café,tubéreuse,jasmin,cacao,tonka,vanille,santal|C|1
+24|N°5|Chanel|F|floral poudre|aldéhydes,bergamote,néroli,ylang-ylang;iris,jasmin,muguet,rose;santal,patchouli,vanille,vétiver|A|1
+51|Coco Mademoiselle|Chanel|F|floral boise ambre|orange,bergamote,mandarine,fleur d'oranger;jasmin,mimosa,rose,ylang-ylang;patchouli,vétiver,vanille,musc|A|1
+71|Allure|Chanel|F|floral fruite|bergamote,citron,mandarine,pêche;fleur d'oranger,jasmin,magnolia,rose;santal,patchouli,vanille,vétiver|A|1
+85|Chance|Chanel|F|floral fruite|ananas,iris,jacinthe,poivre rose,rose,patchouli;citron,jasmin;musc,vanille,vétiver|A|1
+96|Gabrielle|Chanel|F|floral|mandarine,pamplemousse,cassis;fleur d'oranger,jasmin,tubéreuse,ylang-ylang,poire;santal,iris,musc|A|1
+153|Chloé|Chloé|F|floral poudre|freesia,litchi,pivoine;magnolia,muguet,rose;ambre,cèdre|A|1
+154|Love Chloé|Chloé|F|floral poudre|fleur d'oranger,poivre rose;glycine,héliotrope,iris,jacinthe,lilas;musc,riz|A|1
+93|Aventus for Her|Creed|F|fruite floral|pomme,bergamote,citron,poivre rose,violette,rose;santal,musc,styrax;cassis,pêche,ylang-ylang,ambre|D|1
+7|J'adore|Dior|F|floral fruite|poire,melon,mandarine,magnolia;jasmin,rose,tubéreuse,prune;musc,vanille,cèdre|A|1
+23|Hypnotic Poison|Dior|F|gourmand ambre|abricot,noix de coco,prune;jasmin,muguet,rose,tubéreuse;amande,santal,musc,vanille|A|1
+39|Miss Dior Chérie|Dior|F|floral fruite boise|fraise,mandarine,jasmin,rose,ambre,santal,mousse de chêne,patchouli,vétiver|A|1
+90|Poison Girl|Dior|F|gourmand ambre|citron;orange,fleur d'oranger,rose;amande,baume de tolu,santal,tonka,héliotrope,vanille|A|1
+98|Joy|Dior|F|floral frais|bergamote,mandarine;cassis,jasmin,pêche,rose;benjoin,santal,cèdre,musc,patchouli|A|1
+109|J'adore L'Or|Dior|F|floral ambre|jasmin,rose;tonka,vanille;ambre,ciste,patchouli|E|1
+11|Light Blue|Dolce & Gabbana|F|frais fruite floral|citron,pomme,cèdre;bambou,jasmin,rose;ambre,musc|A|1
+49|Dolce|Dolce & Gabbana|F|floral musque|papaye,néroli;amaryllis,narcisse,nénuphar;bois de cachemire,musc|A|1
+70|The One|Dolce & Gabbana|F|floral ambre gourmand|bergamote,litchi,mandarine,pêche;jasmin,lys,muguet,prune;ambre,musc,vanille,vétiver|A|1
+145|Devotion|Dolce & Gabbana|F|gourmand floral|citron;fleur d'oranger,panna cotta,rhum;vanille|A|1
+82|Signorina|Ferragamo|F|floral fruite|groseille,poivre rose,rose;jasmin,pivoine;musc,patchouli|A|1
+97|Amo|Ferragamo|F|floral fruite gourmand|cassis,romarin;jasmin,maté,rhubarbe,ambre gris;santal,vanille|A|1
+56|Ange ou Démon|Givenchy|F|ambre floral|mandarine,safran,thym;lys,orchidée,ylang-ylang;tonka,bois de rose,vanille|A|1
+121|L'Interdit|Givenchy|F|floral boise|bergamote,gingembre;fleur d'oranger,jasmin,tubéreuse;patchouli,vétiver|A|1
+120|La Petite Robe Noire Édition Velours|Guerlain|F|gourmand fruite|amande,fruits rouges,bergamote;cerise,rose,réglisse,thé;anis,tonka,iris,patchouli,vanille|A|1
+151|Guilty|Gucci|F|floral ambre|bergamote,mandarine,poivre rose;cassis,géranium,jasmin,lilas,pêche;ambre,musc,patchouli,vanille|A|1
+158|Flora|Gucci|F|floral|agrumes,mandarine,pivoine;osmanthus,rose;santal,patchouli,poivre rose|A|1
+156|Hugo Woman|Hugo Boss|F|fruite floral|pomme,cassis,melon,pêche,cyclamen;jacinthe,jasmin,lys,iris;santal,cèdre,vanille,ambre|A|1
+29|L'Eau d'Issey|Issey Miyake|F|floral aquatique|lotus,melon,cyclamen,freesia;lys,muguet,pivoine;musc,santal,cèdre|A|1
+81|Classique Essence|Jean Paul Gaultier|F|floral gourmand|aldéhydes,gingembre;mandarine,fleur d'oranger,jasmin;benjoin,bois de cachemire,crème,vanille|A|1
+119|Scandal|Jean Paul Gaultier|F|gourmand floral|mandarine,orange sanguine;fleur d'oranger,gardénia,jasmin,miel,pêche;caramel,cire d'abeille,patchouli|A|1
+26|Flower|Kenzo|F|floral poudre|cassis,mandarine,rose,aubépine;jasmin,violette,opoponax;encens,musc,vanille|A|1
+123|Good Girl Gone Bad|Kilian|F|floral|jasmin,osmanthus,rose;narcisse,tubéreuse;ambre,cèdre|E|1
+27|Trésor|Lancôme|F|floral poudre fruite|pêche,abricot,ananas,bergamote,lilas,rose;héliotrope,iris,jasmin;santal,musc,vanille|A|1
+40|Hypnôse|Lancôme|F|ambre floral|passiflore;gardénia,jasmin;vanille,vétiver|A|1
+42|La Vie est Belle|Lancôme|F|gourmand floral fruite|cassis,poire;fleur d'oranger,iris,jasmin;tonka,patchouli,praliné,vanille|A|1
+115|Idôle|Lancôme|F|floral musque|bergamote,poire,poivre rose,rose;jasmin;cèdre,musc,patchouli,vanille|A|1
+163|Miutine|Miu Miu|F|fruite floral gourmand|fraise,gardénia;jasmin,rose;cassonade,patchouli,vanille,ambre|B|1
+25|For Her|Narciso Rodriguez|F|musque floral|bergamote,fleur d'oranger,osmanthus;ambre,musc;patchouli,vanille,vétiver|A|1
+53|Narciso|Narciso Rodriguez|F|musque poudre boise|gardénia,rose;musc;cèdre,vétiver|A|1
+19|Lady Million|Paco Rabanne|F|floral gourmand fruite|framboise,citron,néroli;fleur d'oranger,gardénia,jasmin;miel,patchouli,ambre|A|1
+67|Olympéa|Paco Rabanne|F|floral gourmand|gingembre,mandarine,jasmin;sel,vanille;ambre gris,bois de cachemire,santal|A|1
+133|Paradoxe|Prada|F|floral ambre musque|bergamote,néroli,poire;jasmin,mousse de chêne,musc;ambre,vanille|A|1
+10|Alien|Mugler|F|floral boise ambre|jasmin;bois;ambre|A|1
+28|Angel|Mugler|F|gourmand ambre fruite|bergamote,melon,noix de coco;miel,fruits rouges,pêche,prune;caramel,chocolat,patchouli,vanille,tonka|A|1
+161|Born in Roma Donna Intense|Valentino|F|floral gourmand fruite|mandarine,bergamote,cassis,jasmin,benjoin,vanille|A|1
+47|Crystal Noir|Versace|F|ambre floral epice|cardamome,gingembre,poivre;fleur d'oranger,gardénia,noix de coco,pivoine;ambre,santal,musc|A|1
+6|Opium|YSL|F|ambre epice floral|bergamote,mandarine;jasmin,myrrhe;opoponax,patchouli,vanille,ambre|A|1
+14|Manifesto|YSL|F|floral gourmand|bergamote,cassis,notes vertes;jasmin,muguet;santal,cèdre,tonka,vanille|A|1
+55|Black Opium|YSL|F|gourmand ambre floral|poivre rose,poire,fleur d'oranger;café,amande,jasmin,réglisse;cèdre,patchouli,vanille|A|1
+89|Mon Paris|YSL|F|fruite floral|fraise,framboise,poire,orange,bergamote;datura,fleur d'oranger,jasmin,pivoine;patchouli,musc,vanille,cèdre|A|1
+122|Libre|YSL|F|floral ambre aromatique|lavande,mandarine,cassis,petit-grain;fleur d'oranger,jasmin;ambre gris,cèdre,musc,vanille|C|1
+IMPERATRIX|Création Imperatrix|Chogan|F|gourmand floral fruite|cassis,citron,mûre,orange;caramel,jasmin,lait,muguet,noix de coco,rose,violette;ambre,tonka,musc,vanille|G|1
+NADIR|Création Nadir|Chogan|H|epice frais ambre|bergamote,coriandre;fleur d'oranger,jasmin;ambre,tonka,vanille|G|1
+045|Parfum enfant Garçon|Chogan|E|frais aquatique musque|herbes;notes marines,fleurs;musc,bois|K|1
+058|Parfum enfant Fille|Chogan|E|floral fruite||K|1
+059|Parfum enfant Bébé|Chogan|E|floral frais||K|1
+LOVE22|Édition Love 22|Chogan|F|ambre gourmand fruite|amande,anis étoilé,bergamote,cerise;pêche,réglisse,rose;anis,cèdre,tonka,musc,vanille|L|1
+LOVE24|Édition Love 24|Chogan|F|fruite floral gourmand|bergamote,framboise,mandarine,osmanthus;gingembre,jasmin,rose,tubéreuse;ambre,santal,caramel,cèdre,patchouli,réglisse,vanille|M|1
+LOVE25|Édition Love 25|Chogan|F|floral fruite gourmand|abricot,bigarade,citron,noix de coco,prune;fleur d'oranger,jasmin,muguet,rose,tubéreuse;amande,santal,tonka,musc,vanille|M|1
+`;
+const LW=[.8,1,1.25];
+const CAT=SRC.trim().split("\n").map(l=>{const[n,i,m,g,f,t,p,v]=l.split("|");const L=t?t.split(";").map(z=>z?z.split(","):[]):[];const w={};
+ L.forEach((z,j)=>z.forEach(x=>w[x]=L.length===3?LW[j]:1));return{n,i,m,g,f:f?f.split(" "):[],t:L.flat(),L:L.length===3?L:null,w,p:PRIX[p]||{},v:!!v}});
+
+// Parfums connus absents du catalogue : servent de repère pour trouver le plus proche
+const REF=[
+{i:"Flowerbomb",m:"Viktor & Rolf",g:"F",f:["floral","ambre"],t:["bergamote", "thé", "rose", "orchidée", "freesia", "jasmin", "patchouli", "musc"],v:1},
+{i:"Miss Dior",m:"Dior",g:"F",f:["floral","fruite"],t:["rose", "muguet", "pivoine", "iris", "vanille", "tonka", "santal", "patchouli", "bois de rose"],v:1},
+{i:"Coco Noir",m:"Chanel",g:"F",f:["ambre","floral"],t:["bergamote", "pamplemousse", "orange", "jasmin", "rose", "géranium", "patchouli", "tonka", "vanille", "santal", "encens", "musc blanc"],v:1},
+{i:"Nomade",m:"Chloé",g:"F",f:["fruite","boise"],t:["mirabelle", "prune", "bergamote", "orange", "freesia", "pêche", "jasmin", "rose", "mousse de chêne", "patchouli", "ambre", "musc", "santal"],v:1},
+{i:"Amor Amor",m:"Cacharel",g:"F",f:["fruite","floral"],t:["cassis", "orange", "mandarine", "pamplemousse", "bergamote", "rose", "abricot", "jasmin", "lys", "muguet", "vanille", "tonka", "musc", "ambre", "cèdre"],v:1},
+{i:"Vanilla 28",m:"Kayali",g:"F",f:["gourmand","ambre"],t:["orchidée", "vanille", "tonka", "cassonade", "ambre", "musc"],v:1},
+{i:"Cheirosa 62",m:"Sol de Janeiro",g:"F",f:["gourmand"],t:["pistache", "amande", "héliotrope", "jasmin", "vanille", "caramel", "santal"],v:1},
+{i:"Born in Roma Donna",m:"Valentino",g:"F",f:["floral","gourmand"],t:["cassis", "bergamote", "poivre rose", "jasmin", "vanille", "bois de cachemire", "gaïac"],v:1},
+{i:"Alien Goddess",m:"Mugler",g:"F",f:["floral","ambre"],t:["bergamote", "noix de coco", "jasmin", "benjoin", "vanille", "bois de cachemire"],v:1},
+{i:"Delina",m:"Parfums de Marly",g:"F",f:["floral","fruite"],t:["bergamote", "litchi", "rhubarbe", "rose", "muscade", "bois de cachemire", "musc", "vétiver"],v:1},
+{i:"Stronger With You",m:"Armani",g:"H",f:["epice","gourmand"],t:["cardamome", "poivre rose", "violette", "sauge", "vanille", "châtaigne", "musc"],v:1},
+{i:"Y",m:"YSL",g:"H",f:["aromatique","frais","boise"],t:["bergamote", "gingembre", "pomme", "sauge", "géranium", "sapin baumier", "cèdre", "ambre gris"],v:1},
+{i:"Dior Homme",m:"Dior",g:"H",f:["poudre","boise","cuir"],t:["cèdre", "patchouli", "bois de cachemire", "vétiver"],v:1},
+{i:"Allure Homme Sport",m:"Chanel",g:"H",f:["frais","aquatique","musque"],t:["orange", "notes marines", "aldéhydes", "mandarine", "poivre", "néroli", "cèdre", "vanille", "tonka", "musc", "ambre", "vétiver", "élémi"],v:1},
+{i:"Le Beau",m:"Jean Paul Gaultier",g:"H",f:["frais","gourmand","boise"],t:["bergamote", "noix de coco", "tonka"],v:1},
+{i:"Le Mâle Elixir",m:"Jean Paul Gaultier",g:"H",f:["ambre","gourmand","aromatique"],t:["menthe", "bergamote", "lavande", "miel", "tabac", "vanille", "benjoin", "tonka"],v:1},
+{i:"Phantom",m:"Paco Rabanne",g:"H",f:["aromatique","frais"],t:["lavande", "citron", "pomme", "patchouli", "vanille", "vétiver"],v:1},
+{i:"Luna Rossa Carbon",m:"Prada",g:"H",f:["aromatique","frais"],t:["bergamote", "piment", "lavande", "notes marines", "ambre gris", "patchouli"],v:1},
+{i:"Gentleman",m:"Givenchy",g:"H",f:["boise","floral","poudre"],t:["poire", "feuille de violette", "iris", "lavande", "cardamome", "cuir", "patchouli"],v:1},
+{i:"Wanted by Night",m:"Azzaro",g:"H",f:["epice","ambre"],t:["cannelle", "mandarine", "cumin", "encens", "cèdre", "tabac"],v:1},
+{i:"Born in Roma Uomo",m:"Valentino",g:"H",f:["aromatique","boise"],t:["violette", "sel", "gingembre", "sauge", "bois", "vétiver"],v:1},
+{i:"Khamrah",m:"Lattafa",g:"U",f:["gourmand","epice","ambre"],t:["bergamote", "cannelle", "muscade", "datte", "muguet", "praliné", "tubéreuse", "tonka", "benjoin", "myrrhe", "akigalawood", "vanille", "ambre"],v:1},
+{i:"Santal 33",m:"Le Labo",g:"U",f:["boise","cuir"],t:["cardamome", "iris", "violette", "santal", "cèdre", "cuir", "musc"],v:1},
+{i:"Molecule 01",m:"Escentric Molecules",g:"U",f:["boise","musque"],t:["bois", "ambre"],v:1},
+{i:"Jazz Club",m:"Maison Margiela",g:"H",f:["ambre","gourmand"],t:["poivre rose", "citron", "néroli", "rhum", "sauge", "vétiver", "styrax", "tabac", "vanille"],v:1},
+{i:"By the Fireplace",m:"Maison Margiela",g:"U",f:["boise","gourmand","epice"],t:["poivre rose", "fleur d'oranger", "clou de girofle", "châtaigne", "gaïac", "cade", "vanille", "baume du Pérou", "bois de cachemire"],v:1},
+{i:"Gypsy Water",m:"Byredo",g:"U",f:["boise","aromatique"],t:["bergamote", "genévrier", "citron", "poivre", "encens", "iris", "pin", "ambre", "santal", "vanille"],v:1},
+{i:"Hacivat",m:"Nishane",g:"U",f:["fruite","boise"],t:["bergamote", "ananas", "pamplemousse", "jasmin", "patchouli", "cèdre", "bois", "mousse de chêne"],v:1}
+,
+{i:"Libre Intense",m:"YSL",g:"F",f:["floral", "ambre"],t:["lavande", "mandarine", "bergamote", "fleur d'oranger", "jasmin", "orchidée", "vanille", "tonka", "vétiver", "ambre gris"],v:1},
+{i:"Libre Le Parfum",m:"YSL",g:"F",f:["floral", "ambre"],t:["mandarine", "gingembre", "bergamote", "safran", "lavande", "fleur d'oranger", "miel", "vanille", "tonka", "vétiver"],v:1},
+{i:"Black Opium Le Parfum",m:"YSL",g:"F",f:["gourmand", "ambre"],t:["poire", "cannelle", "mandarine", "fleur d'oranger", "jasmin", "vanille", "café", "patchouli"],v:1},
+{i:"Mon Paris Couture",m:"YSL",g:"F",f:["fruite", "floral"],t:["litchi", "framboise", "bergamote", "mandarine", "pamplemousse", "pivoine", "rose", "fleur d'oranger", "patchouli", "ambre gris", "musc", "bois de cachemire"],v:1},
+{i:"Y Eau de Parfum",m:"YSL",g:"H",f:["aromatique", "boise"],t:["bergamote", "gingembre", "pomme", "sauge", "genévrier", "géranium", "encens", "tonka", "cèdre", "vétiver"],v:1},
+{i:"Y Le Parfum",m:"YSL",g:"H",f:["aromatique", "boise"],t:["gingembre", "bergamote", "lavande", "géranium", "sapin baumier", "cèdre", "encens", "ambre", "patchouli"],v:1},
+{i:"L'Homme",m:"YSL",g:"H",f:["boise", "epice"],t:["bergamote", "gingembre", "violette", "basilic", "poivre", "santal", "cèdre", "vétiver"],v:1},
+{i:"Kouros",m:"YSL",g:"H",f:["aromatique", "cuir"],t:["aldéhydes", "coriandre", "sauge", "armoise", "bergamote", "patchouli", "œillet", "vétiver", "jasmin", "géranium", "iris", "cannelle", "lavande", "civette", "musc", "miel", "cuir", "mousse de chêne", "ambre", "tonka", "vanille"],v:1},
+{i:"La Nuit de l'Homme Bleu Électrique",m:"YSL",g:"H",f:["aromatique", "boise"],t:["bergamote", "cardamome", "gingembre", "géranium", "lavande", "vétiver", "cèdre"],v:1},
+{i:"Paris",m:"YSL",g:"F",f:["floral", "poudre"],t:["bergamote", "aubépine", "violette", "mimosa", "rose", "iris", "muguet", "santal", "cèdre", "vétiver", "ambre"],v:1},
+{i:"Cinéma",m:"YSL",g:"F",f:["floral", "ambre"],t:["cyclamen", "clémentine", "amande", "pivoine", "amaryllis", "jasmin", "ambre gris", "benjoin", "musc blanc", "vanille"],v:1},
+{i:"Rive Gauche",m:"YSL",g:"F",f:["floral", "poudre"],t:["bergamote", "citron", "notes vertes", "aldéhydes", "jasmin", "rose", "chèvrefeuille", "gardénia", "santal", "vétiver", "mousse de chêne", "tonka"],v:1},
+{i:"J'adore Infinissime",m:"Dior",g:"F",f:["floral"],t:["bergamote", "orange sanguine", "rose", "jasmin", "ylang-ylang", "tubéreuse", "santal"],v:1},
+{i:"Miss Dior Blooming Bouquet",m:"Dior",g:"F",f:["floral", "fruite"],t:["bergamote", "pois de senteur", "rose", "pivoine", "musc", "cèdre"],v:1},
+{i:"Miss Dior Parfum",m:"Dior",g:"F",f:["floral", "fruite"],t:["mandarine", "jasmin", "fraise", "pêche", "abricot", "patchouli", "cèdre", "ambre", "bois"],v:1},
+{i:"Miss Dior Absolutely Blooming",m:"Dior",g:"F",f:["fruite", "floral"],t:["fruits rouges", "pivoine", "rose", "musc"],v:1},
+{i:"Hypnotic Poison Eau de Parfum",m:"Dior",g:"F",f:["gourmand", "ambre"],t:["amande", "jasmin", "tonka", "vanille", "musc"],v:1},
+{i:"Poison",m:"Dior",g:"F",f:["epice", "fruite"],t:["fleur d'oranger", "coriandre", "prune", "épices", "baies", "œillet", "rose", "tubéreuse", "cannelle", "opoponax", "santal", "musc", "ambre"],v:1},
+{i:"Addict",m:"Dior",g:"F",f:["gourmand", "floral"],t:["mandarine", "fleur d'oranger", "jasmin", "rose", "vanille", "santal", "tonka"],v:1},
+{i:"Dior Homme Parfum",m:"Dior",g:"H",f:["cuir", "poudre"],t:["iris", "ambre", "patchouli", "vétiver", "tonka", "foin"],v:1},
+{i:"Sauvage Elixir",m:"Dior",g:"H",f:["epice", "aromatique"],t:["pamplemousse", "cannelle", "muscade", "cardamome", "lavande", "tonka", "vanille", "ambre", "réglisse", "vétiver", "patchouli"],v:1},
+{i:"Sauvage Eau de Parfum",m:"Dior",g:"H",f:["aromatique", "frais"],t:["bergamote", "poivre du sichuan", "lavande", "anis étoilé", "muscade", "vanille", "ambre gris"],v:1},
+{i:"Fahrenheit Le Parfum",m:"Dior",g:"H",f:["cuir", "boise"],t:["mandarine", "violette", "cuir", "vanille"],v:1},
+{i:"Dune",m:"Dior",g:"F",f:["boise", "floral"],t:["bois de rose", "bergamote", "mandarine", "aldéhydes", "genêt", "jasmin", "rose", "ylang-ylang", "benjoin", "vanille", "patchouli", "santal"],v:1},
+{i:"Ambre Nuit",m:"Dior",g:"U",f:["ambre", "floral"],t:["poivre rose", "bergamote", "rose", "épices", "ambre gris", "cèdre", "gaïac", "patchouli", "ambre"],v:1},
+{i:"Oud Ispahan",m:"Dior",g:"U",f:["boise", "floral"],t:["rose", "oud", "patchouli", "santal", "cèdre", "labdanum", "safran"],v:1},
+{i:"Chance Eau Tendre",m:"Chanel",g:"F",f:["fruite", "floral"],t:["coing", "pamplemousse", "jacinthe", "jasmin", "musc", "iris", "cèdre", "ambre"],v:1},
+{i:"Chance Eau Fraîche",m:"Chanel",g:"F",f:["frais", "floral"],t:["cédrat", "cèdre", "jacinthe", "poivre rose", "jasmin", "musc", "patchouli", "vétiver", "teck", "iris", "ambre"],v:1},
+{i:"Coco Mademoiselle Intense",m:"Chanel",g:"F",f:["ambre", "floral"],t:["bergamote", "citron", "orange", "mandarine", "fleur d'oranger", "jasmin", "rose", "pêche", "mimosa", "ylang-ylang", "patchouli", "vanille", "ambre", "musc", "tonka", "vétiver", "opoponax"],v:1},
+{i:"N°5 L'Eau",m:"Chanel",g:"F",f:["floral", "poudre"],t:["aldéhydes", "citron", "néroli", "bergamote", "mandarine", "citron vert", "orange", "ylang-ylang", "jasmin", "rose", "musc", "iris", "cèdre", "vanille"],v:1},
+{i:"N°19",m:"Chanel",g:"F",f:["floral", "aromatique"],t:["bergamote", "galbanum", "jacinthe", "néroli", "jasmin", "rose", "muguet", "iris", "santal", "vétiver", "musc", "cuir"],v:1},
+{i:"Coco",m:"Chanel",g:"F",f:["ambre", "epice"],t:["pêche", "mandarine", "coriandre", "jasmin", "mimosa", "fleur d'oranger", "rose", "clou de girofle", "labdanum", "santal", "tonka", "cuir", "opoponax", "vanille", "ambre"],v:1},
+{i:"Bleu de Chanel Parfum",m:"Chanel",g:"H",f:["boise", "aromatique"],t:["citron", "bergamote", "lavande", "géranium", "santal", "cèdre", "tonka"],v:1},
+{i:"Allure Homme Édition Blanche",m:"Chanel",g:"H",f:["frais", "boise"],t:["bergamote", "citron", "cèdre", "gingembre", "laurier", "vanille", "santal", "musc", "tonka"],v:1},
+{i:"Égoïste",m:"Chanel",g:"H",f:["boise", "epice"],t:["bois de rose", "coriandre", "mandarine", "œillet", "rose", "cannelle", "ambrette", "vanille", "santal", "tabac"],v:1},
+{i:"Antaeus",m:"Chanel",g:"H",f:["cuir", "boise"],t:["citron", "sauge sclarée", "coriandre", "pin", "jasmin", "rose", "thym", "labdanum", "castoréum", "patchouli", "mousse de chêne", "cèdre", "santal", "cuir"],v:1},
+{i:"Coromandel",m:"Chanel",g:"U",f:["ambre", "boise"],t:["encens", "patchouli", "bois", "ambre gris", "benjoin", "vanille"],v:1},
+{i:"Sycomore",m:"Chanel",g:"U",f:["boise"],t:["vétiver", "notes fumées", "cèdre", "vanille"],v:1},
+{i:"La Vie est Belle L'Éveil",m:"Lancôme",g:"F",f:["fruite", "floral"],t:["iris", "fleur d'oranger", "jasmin", "vanille", "patchouli", "praliné"],v:1},
+{i:"La Vie est Belle Intensément",m:"Lancôme",g:"F",f:["gourmand", "floral"],t:["bergamote", "poivre rose", "framboise", "jasmin", "fleur d'oranger", "héliotrope", "patchouli", "iris", "benjoin", "vanille"],v:1},
+{i:"Idôle Now",m:"Lancôme",g:"F",f:["floral"],t:["rose", "orchidée", "vanille", "jasmin", "patchouli"],v:1},
+{i:"Miracle",m:"Lancôme",g:"F",f:["floral", "epice"],t:["litchi", "freesia", "magnolia", "poivre", "gingembre", "mandarine", "jasmin", "musc", "ambre"],v:1},
+{i:"Poême",m:"Lancôme",g:"F",f:["floral", "ambre"],t:["freesia", "bergamote", "pavot", "fleur d'oranger", "narcisse", "rose", "mimosa", "ambre gris", "vanille", "ambre"],v:1},
+{i:"Ô de Lancôme",m:"Lancôme",g:"F",f:["frais"],t:["bergamote", "citron", "mandarine", "petitgrain", "jasmin", "muguet", "chèvrefeuille", "romarin", "basilic", "coriandre", "ambre gris", "vétiver", "mousse de chêne", "santal", "musc blanc"],v:1},
+{i:"Hypnôse Homme",m:"Lancôme",g:"H",f:["boise", "aromatique"],t:["cardamome", "menthe", "bergamote", "mandarine", "lavande", "patchouli", "musc", "ambre"],v:1},
+{i:"Shalimar",m:"Guerlain",g:"F",f:["ambre", "poudre"],t:["cédrat", "bergamote", "citron", "mandarine", "orange", "jasmin", "rose", "iris", "patchouli", "vanille", "baume du pérou", "benjoin", "cuir", "encens", "tonka", "ambre"],v:1},
+{i:"Mon Guerlain",m:"Guerlain",g:"F",f:["ambre", "floral"],t:["lavande", "bergamote", "jasmin", "iris", "santal", "tonka", "vanille"],v:1},
+{i:"La Petite Robe Noire",m:"Guerlain",g:"F",f:["fruite", "gourmand"],t:["amande", "cerise", "bergamote", "fruits rouges", "rose", "réglisse", "thé noir", "vanille", "patchouli", "iris", "tonka"],v:1},
+{i:"Aqua Allegoria Pera Granita",m:"Guerlain",g:"U",f:["fruite", "frais"],t:["poire", "bergamote", "citron", "pamplemousse", "osmanthus", "mousse de chêne", "musc blanc"],v:1},
+{i:"Aqua Allegoria Mandarine Basilic",m:"Guerlain",g:"U",f:["frais", "aromatique"],t:["mandarine", "clémentine", "orange sanguine", "fleur d'oranger", "thé vert", "lierre", "basilic", "pivoine", "camomille", "santal", "ambre"],v:1},
+{i:"L'Homme Idéal",m:"Guerlain",g:"H",f:["boise", "gourmand"],t:["agrumes", "bergamote", "fleur d'oranger", "romarin", "amande", "tonka", "vanille", "cèdre", "vétiver", "cuir"],v:1},
+{i:"L'Homme Idéal Extrême",m:"Guerlain",g:"H",f:["boise", "gourmand"],t:["bergamote", "poivre rose", "cannelle", "prune", "héliotrope", "patchouli", "cèdre", "tabac", "cuir", "amande"],v:1},
+{i:"Habit Rouge",m:"Guerlain",g:"H",f:["ambre", "cuir"],t:["citron", "bergamote", "orange", "citron vert", "mandarine", "basilic", "rose", "œillet", "santal", "patchouli", "cèdre", "cannelle", "jasmin", "vanille", "cuir", "benjoin", "ambre", "labdanum", "mousse de chêne", "oud"],v:1},
+{i:"Vétiver",m:"Guerlain",g:"H",f:["boise", "aromatique"],t:["bergamote", "citron", "orange", "mandarine", "néroli", "coriandre", "muscade", "poivre", "sauge sclarée", "œillet", "vétiver", "tabac", "tonka", "mousse de chêne"],v:1},
+{i:"Angélique Noire",m:"Guerlain",g:"U",f:["gourmand", "aromatique"],t:["poire", "angélique", "poivre rose", "carvi", "jasmin", "vanille", "cèdre"],v:1},
+{i:"Alien Goddess Intense",m:"Mugler",g:"F",f:["ambre", "floral"],t:["bergamote", "noix de coco", "jasmin", "vanille", "benjoin"],v:1},
+{i:"Angel Nova",m:"Mugler",g:"F",f:["fruite", "floral"],t:["framboise", "litchi", "rose", "bois", "benjoin"],v:1},
+{i:"Angel Muse",m:"Mugler",g:"F",f:["gourmand"],t:["pamplemousse", "poivre rose", "noisette", "vanille", "vétiver", "patchouli"],v:1},
+{i:"A*Men",m:"Mugler",g:"H",f:["gourmand", "ambre"],t:["lavande", "coriandre", "menthe", "bergamote", "patchouli", "cèdre", "styrax", "café", "musc", "tonka"],v:1},
+{i:"Aura",m:"Mugler",g:"F",f:["floral", "aromatique"],t:["rhubarbe", "feuilles vertes", "herbe coupée", "fleur d'oranger", "liane du tigre", "amande", "vanille", "bois"],v:1},
+{i:"Le Beau Le Parfum",m:"Jean Paul Gaultier",g:"H",f:["boise", "aromatique"],t:["ananas", "iris", "gingembre", "cyprès", "noix de coco", "bois", "tonka", "santal", "ambre"],v:1},
+{i:"Le Mâle Le Parfum",m:"Jean Paul Gaultier",g:"H",f:["ambre", "aromatique"],t:["cardamome", "lavande", "iris", "vanille", "bois"],v:1},
+{i:"Ultra Mâle",m:"Jean Paul Gaultier",g:"H",f:["gourmand", "ambre"],t:["poire", "lavande", "menthe", "bergamote", "citron", "cannelle", "sauge", "carvi", "vanille", "ambre", "patchouli", "cèdre"],v:1},
+{i:"Scandal Pour Homme",m:"Jean Paul Gaultier",g:"H",f:["ambre", "aromatique"],t:["sauge", "tonka", "vétiver"],v:1},
+{i:"La Belle",m:"Jean Paul Gaultier",g:"F",f:["gourmand", "ambre"],t:["bergamote", "poire", "vanille"],v:1},
+{i:"Gaultier Divine",m:"Jean Paul Gaultier",g:"F",f:["floral"],t:["notes marines", "bergamote", "fruits rouges", "lys", "ylang-ylang", "jasmin", "meringue", "musc", "patchouli"],v:1},
+{i:"Classique",m:"Jean Paul Gaultier",g:"F",f:["ambre", "floral"],t:["fleur d'oranger", "anis", "rose", "mandarine", "poire", "bergamote", "ylang-ylang", "gingembre", "orchidée", "tubéreuse", "iris", "prune", "vanille", "ambre", "musc", "cannelle", "santal"],v:1},
+{i:"Good Girl Blush",m:"Carolina Herrera",g:"F",f:["floral", "poudre"],t:["bergamote", "amande", "pivoine", "ylang-ylang", "vanille", "tonka"],v:1},
+{i:"Very Good Girl",m:"Carolina Herrera",g:"F",f:["fruite", "floral"],t:["groseille", "litchi", "rose", "lys", "vanille", "vétiver"],v:1},
+{i:"Good Girl Supreme",m:"Carolina Herrera",g:"F",f:["gourmand", "floral"],t:["baies", "jasmin", "fleur d'oranger", "tonka", "vétiver"],v:1},
+{i:"212 VIP",m:"Carolina Herrera",g:"F",f:["gourmand"],t:["fruit de la passion", "rhum", "gardénia", "vanille", "musc blanc", "tonka", "bois"],v:1},
+{i:"212 VIP Men",m:"Carolina Herrera",g:"H",f:["epice", "frais"],t:["citron vert", "menthe", "poivre", "gingembre", "pomme", "vodka", "tonka", "ambre", "bois"],v:1},
+{i:"Bad Boy",m:"Carolina Herrera",g:"H",f:["ambre", "epice"],t:["bergamote", "poivre rose", "poivre blanc", "sauge sclarée", "cèdre", "tonka", "cacao"],v:1},
+{i:"CH Men",m:"Carolina Herrera",g:"H",f:["cuir"],t:["pamplemousse", "agrumes", "violette", "herbe coupée", "jasmin", "vétiver", "muscade", "safran", "vanille", "santal", "daim", "cuir"],v:1},
+{i:"Paco Rabanne Phantom Parfum",m:"Paco Rabanne",g:"H",f:["aromatique"],t:["bergamote", "citron", "rhubarbe", "cardamome", "lavande", "géranium", "patchouli", "cèdre", "vanille", "baume de tolu", "vétiver"],v:1},
+{i:"1 Million Elixir",m:"Paco Rabanne",g:"H",f:["ambre", "boise"],t:["pomme", "davana", "rose", "cèdre", "osmanthus", "vanille", "tonka", "patchouli"],v:1},
+{i:"1 Million Parfum",m:"Paco Rabanne",g:"H",f:["ambre", "cuir"],t:["tubéreuse", "ambre gris", "bois de cachemire", "cuir", "ciste", "pin", "ambre"],v:1},
+{i:"Invictus Victory Elixir",m:"Paco Rabanne",g:"H",f:["ambre"],t:["lavande", "cardamome", "poivre", "encens", "patchouli", "ambre", "vanille", "tonka"],v:1},
+{i:"Invictus Platinum",m:"Paco Rabanne",g:"H",f:["aromatique", "frais"],t:["menthe", "lavande", "pamplemousse", "absinthe", "patchouli", "cyprès"],v:1},
+{i:"Fame",m:"Paco Rabanne",g:"F",f:["floral", "fruite"],t:["mangue", "bergamote", "jasmin", "encens", "vanille", "santal"],v:1},
+{i:"Million Gold for Her",m:"Paco Rabanne",g:"F",f:["floral"],t:["rose", "lavande", "poire", "jasmin", "ylang-ylang", "musc", "mousse de chêne", "vanille"],v:1},
+{i:"Olympéa Blossom",m:"Paco Rabanne",g:"F",f:["floral"],t:["rose", "poivre rose", "poire", "cassis", "vanille", "bois de cachemire", "musc"],v:1},
+{i:"Pure XS",m:"Paco Rabanne",g:"H",f:["ambre", "epice"],t:["notes vertes", "thym", "gingembre", "cardamome", "vanille", "myrrhe"],v:1},
+{i:"Pure XS for Her",m:"Paco Rabanne",g:"F",f:["gourmand"],t:["ylang-ylang", "vanille", "popcorn", "ambrette", "santal"],v:1},
+{i:"Stronger With You Intensely",m:"Armani",g:"H",f:["gourmand", "ambre"],t:["poivre rose", "genévrier", "violette", "cannelle", "lavande", "sauge", "caramel", "marron glacé", "vanille", "ambre", "tonka", "daim", "vétiver"],v:1},
+{i:"Stronger With You Absolutely",m:"Armani",g:"H",f:["gourmand"],t:["châtaigne", "rhum", "bergamote", "élémi", "lavande", "cèdre", "vanille"],v:1},
+{i:"Acqua di Giò Profondo",m:"Armani",g:"H",f:["aquatique", "aromatique"],t:["notes marines", "bergamote", "mandarine", "romarin", "lavande", "cyprès", "patchouli", "musc"],v:1},
+{i:"Acqua di Giò Profumo",m:"Armani",g:"H",f:["aquatique", "boise"],t:["bergamote", "gingembre", "notes marines", "géranium", "romarin", "sauge", "bois", "patchouli", "encens"],v:1},
+{i:"Code Absolu",m:"Armani",g:"H",f:["gourmand", "ambre"],t:["mandarine", "pomme", "fleur d'oranger", "muscade", "graine de carotte", "tonka", "vanille"],v:1},
+{i:"Armani Code",m:"Armani",g:"H",f:["aromatique", "ambre"],t:["citron", "bergamote", "anis", "notes aromatiques", "fleur d'olivier", "gaïac", "tonka", "tabac"],v:1},
+{i:"Sì Passione",m:"Armani",g:"F",f:["fruite", "floral"],t:["poire", "poivre rose", "pamplemousse", "cassis", "ananas", "rose", "jasmin", "héliotrope", "vanille", "cèdre", "patchouli", "bois"],v:1},
+{i:"My Way Intense",m:"Armani",g:"F",f:["floral", "ambre"],t:["fleur d'oranger", "bigarade", "tubéreuse", "vanille", "santal"],v:1},
+{i:"Because It's You",m:"Armani",g:"F",f:["fruite", "floral"],t:["framboise", "néroli", "rose", "vanille", "musc"],v:1},
+{i:"Prada Candy",m:"Prada",g:"F",f:["gourmand"],t:["notes poudrées", "notes florales", "benjoin", "musc blanc", "caramel"],v:1},
+{i:"Luna Rossa Ocean",m:"Prada",g:"H",f:["aromatique", "frais"],t:["bergamote", "poivre rose", "iris", "sauge", "vétiver", "tonka"],v:1},
+{i:"Luna Rossa Black",m:"Prada",g:"H",f:["ambre", "boise"],t:["bergamote", "angélique", "patchouli", "tonka", "ambre gris", "musc"],v:1},
+{i:"L'Homme Prada",m:"Prada",g:"H",f:["poudre", "boise"],t:["néroli", "violette", "géranium", "iris", "poivre", "ambre", "cèdre", "patchouli", "bois"],v:1},
+{i:"Paradoxe Intense",m:"Prada",g:"F",f:["ambre", "floral"],t:["bergamote", "néroli", "poire", "jasmin", "mousse de chêne", "ambre", "vanille", "musc"],v:1},
+{i:"Prada Infusion d'Iris",m:"Prada",g:"F",f:["poudre", "floral"],t:["néroli", "mandarine", "galbanum", "lentisque", "iris", "cèdre", "vétiver", "benjoin", "encens"],v:1},
+{i:"Gucci Bloom",m:"Gucci",g:"F",f:["floral"],t:["jasmin", "tubéreuse", "iris", "liane de rangoon"],v:1},
+{i:"Gucci Rush",m:"Gucci",g:"F",f:["floral"],t:["pêche", "gardénia", "freesia", "coriandre", "rose", "jasmin", "patchouli", "vanille", "vétiver"],v:1},
+{i:"Flora Gorgeous Gardenia",m:"Gucci",g:"F",f:["floral", "fruite"],t:["poire", "fruits rouges", "mandarine", "gardénia", "jasmin", "frangipanier", "cassonade", "patchouli"],v:1},
+{i:"Gucci Guilty Elixir",m:"Gucci",g:"F",f:["ambre", "floral"],t:["bergamote", "rose", "osmanthus", "violette", "vanille", "tonka", "patchouli", "mandarine", "glycine"],v:1},
+{i:"Gucci Pour Homme II",m:"Gucci",g:"H",f:["epice", "boise"],t:["violette", "bergamote", "poivre", "cannelle", "bois d'olivier", "thé", "myrrhe", "musc", "tabac"],v:1},
+{i:"Bvlgari Aqva",m:"Bvlgari",g:"H",f:["aquatique"],t:["mandarine", "petit-grain", "santoline", "algue", "sauge sclarée", "ambre"],v:1},
+{i:"Bvlgari Man Wood Essence",m:"Bvlgari",g:"H",f:["boise"],t:["coriandre", "agrumes", "cyprès", "vétiver", "benjoin", "cèdre", "ambre gris"],v:1},
+{i:"Bvlgari Omnia Crystalline",m:"Bvlgari",g:"F",f:["floral", "frais"],t:["bambou", "poire", "lotus", "bois de balsa", "musc"],v:1},
+{i:"Goldea",m:"Bvlgari",g:"F",f:["floral", "ambre"],t:["musc", "fleur d'oranger", "framboise", "bergamote", "ylang-ylang", "jasmin", "ambre", "patchouli", "papyrus"],v:1},
+{i:"Versace Pour Homme",m:"Versace",g:"H",f:["aromatique", "frais"],t:["cédrat", "bergamote", "néroli", "rose", "jacinthe", "cèdre", "sauge", "géranium", "musc", "tonka", "ambre"],v:1},
+{i:"Eros Flame",m:"Versace",g:"H",f:["epice", "boise"],t:["citron", "mandarine", "chinotto", "poivre noir", "romarin", "géranium", "rose", "cèdre", "patchouli", "vétiver", "mousse de chêne", "tonka", "santal", "vanille"],v:1},
+{i:"Eros Pour Femme",m:"Versace",g:"F",f:["floral"],t:["citron", "grenade", "bergamote", "jasmin", "pivoine", "musc", "ambre gris", "bois", "santal"],v:1},
+{i:"Bright Crystal",m:"Versace",g:"F",f:["fruite", "floral"],t:["yuzu", "grenade", "pivoine", "lotus", "magnolia", "musc", "acajou", "ambre"],v:1},
+{i:"Versace Pour Femme Dylan Blue",m:"Versace",g:"F",f:["fruite", "floral"],t:["cassis", "pomme", "trèfle", "myosotis", "rose", "jasmin", "pêche", "styrax", "bois", "musc", "patchouli"],v:1},
+{i:"Yellow Diamond",m:"Versace",g:"F",f:["floral", "frais"],t:["citron", "poire", "bergamote", "néroli", "mimosa", "freesia", "nénuphar", "fleur d'oranger", "musc", "gaïac", "ambre"],v:1},
+{i:"Valentino Donna Born in Roma Coral Fantasy",m:"Valentino",g:"F",f:["fruite", "floral"],t:["orange", "jasmin", "rose", "ambrette", "musc"],v:1},
+{i:"Valentino Uomo",m:"Valentino",g:"H",f:["gourmand", "cuir"],t:["bergamote", "myrte", "noisette", "chocolat", "café", "cuir", "cèdre"],v:1},
+{i:"Voce Viva",m:"Valentino",g:"F",f:["floral"],t:["bergamote", "mandarine", "gingembre", "fleur d'oranger", "gardénia", "vanille", "mousse de chêne", "tonka", "musc", "santal"],v:1},
+{i:"Boss Bottled",m:"Hugo Boss",g:"H",f:["boise", "epice"],t:["pomme", "prune", "bergamote", "citron", "géranium", "clou de girofle", "œillet", "cannelle", "acajou", "santal", "bois d'olivier", "vanille", "vétiver", "cèdre", "mousse de chêne"],v:1},
+{i:"Boss Bottled Parfum",m:"Hugo Boss",g:"H",f:["boise", "ambre"],t:["mandarine", "encens", "iris", "figue", "cèdre", "cuir"],v:1},
+{i:"Boss The Scent for Her",m:"Hugo Boss",g:"F",f:["gourmand", "floral"],t:["pêche", "miel", "freesia", "cacao", "osmanthus"],v:1},
+{i:"Boss Alive",m:"Hugo Boss",g:"F",f:["fruite", "gourmand"],t:["framboise", "pomme", "cassis", "prune", "cannelle", "vanille", "jasmin", "thym", "vétiver", "benjoin", "bois"],v:1},
+{i:"Dolce&Gabbana K",m:"Dolce & Gabbana",g:"H",f:["aromatique", "frais"],t:["orange sanguine", "citron", "genévrier", "piment", "sauge sclarée", "géranium", "lavande", "cèdre", "vétiver", "patchouli"],v:1},
+{i:"The One for Men Eau de Parfum",m:"Dolce & Gabbana",g:"H",f:["ambre", "epice"],t:["pamplemousse", "coriandre", "basilic", "gingembre", "cardamome", "fleur d'oranger", "tabac", "ambre", "cèdre"],v:1},
+{i:"Light Blue Eau Intense",m:"Dolce & Gabbana",g:"F",f:["frais", "fruite"],t:["citron", "pomme", "jasmin", "souci", "notes marines", "musc", "bois", "ambre"],v:1},
+{i:"Dolce Garden",m:"Dolce & Gabbana",g:"F",f:["gourmand", "floral"],t:["mandarine", "néroli", "magnolia", "frangipanier", "noix de coco", "lait d'amande", "vanille", "santal"],v:1},
+{i:"Q",m:"Dolce & Gabbana",g:"F",f:["fruite", "floral"],t:["cerise", "citron", "orange sanguine", "bois", "musc"],v:1},
+{i:"Pour Femme",m:"Dolce & Gabbana",g:"F",f:["floral"],t:["néroli", "framboise", "mandarine", "jasmin", "fleur d'oranger", "guimauve", "vanille", "héliotrope", "santal"],v:1},
+{i:"Narciso Rodriguez for Him Bleu Noir",m:"Narciso Rodriguez",g:"H",f:["boise", "musque"],t:["muscade", "cardamome", "musc", "cèdre", "ébène", "vétiver", "ambre"],v:1},
+{i:"Narciso Poudrée",m:"Narciso Rodriguez",g:"F",f:["poudre", "musque"],t:["jasmin", "rose", "musc", "cèdre", "vétiver"],v:1},
+{i:"Musc Noir",m:"Narciso Rodriguez",g:"F",f:["musque", "floral"],t:["prune", "héliotrope", "musc", "daim"],v:1},
+{i:"Pure Musc",m:"Narciso Rodriguez",g:"F",f:["musque"],t:["fleurs blanches", "jasmin", "fleur d'oranger", "musc", "bois de cachemire", "ambre", "patchouli"],v:1},
+{i:"Twilly d'Hermès",m:"Hermès",g:"F",f:["epice", "floral"],t:["gingembre", "orange amère", "bergamote", "petitgrain", "tubéreuse", "fleur d'oranger", "jasmin", "santal", "vanille", "benjoin", "tonka"],v:1},
+{i:"Un Jardin sur le Nil",m:"Hermès",g:"U",f:["frais", "fruite"],t:["pamplemousse", "mangue", "lotus", "calamus", "sycomore", "encens"],v:1},
+{i:"H24",m:"Hermès",g:"H",f:["aromatique"],t:["sauge", "narcisse", "bois de rose", "sclarène"],v:1},
+{i:"Terre d'Hermès Eau Givrée",m:"Hermès",g:"H",f:["frais", "aromatique"],t:["cédrat", "genévrier", "poivre", "notes minérales", "bois"],v:1},
+{i:"Eau des Merveilles",m:"Hermès",g:"F",f:["boise", "ambre"],t:["baume du pérou", "chêne", "vétiver", "cèdre", "ambre gris", "élémi", "laurier", "citron", "bigarade"],v:1},
+{i:"Kenzo Homme",m:"Kenzo",g:"H",f:["aquatique", "boise"],t:["muscade", "pin", "patchouli", "santal", "cèdre", "notes marines"],v:1},
+{i:"Flower by Kenzo Poppy Bouquet",m:"Kenzo",g:"F",f:["floral"],t:["poire", "rose", "gardénia", "amande", "bois"],v:1},
+{i:"Jeu d'Amour",m:"Kenzo",g:"F",f:["fruite", "floral"],t:["grenade", "thé", "tubéreuse", "freesia", "santal", "musc", "mandarine", "jasmin", "vanille"],v:1},
+{i:"L'Eau d'Issey pour Homme",m:"Issey Miyake",g:"H",f:["aquatique", "boise"],t:["coriandre", "mandarine", "yuzu", "géranium", "cannelle", "muscade", "ambre gris", "santal", "tabac"],v:1},
+{i:"Le Sel d'Issey",m:"Issey Miyake",g:"H",f:["aquatique", "boise"],t:["algue", "mousse de chêne", "sel", "gingembre", "cèdre", "vétiver"],v:1},
+{i:"Euphoria",m:"Calvin Klein",g:"F",f:["ambre", "fruite"],t:["grenade", "notes vertes", "kaki", "champaca", "lotus", "orchidée", "acajou", "musc", "ambre", "violette"],v:1},
+{i:"Eternity",m:"Calvin Klein",g:"F",f:["floral"],t:["bergamote", "lys", "notes vertes", "rose", "violette", "œillet", "muguet", "héliotrope", "santal", "musc", "ambre"],v:1},
+{i:"Obsession",m:"Calvin Klein",g:"F",f:["ambre", "epice"],t:["mandarine", "bergamote", "notes vertes", "basilic", "fleur d'oranger", "jasmin", "rose", "coriandre", "santal", "vanille", "vétiver", "encens", "ambre", "mousse de chêne"],v:1},
+{i:"CK Be",m:"Calvin Klein",g:"U",f:["frais", "musque"],t:["bergamote", "genévrier", "mandarine", "menthe", "lavande", "notes vertes", "magnolia", "pêche", "jasmin", "orchidée", "freesia", "santal", "cèdre", "opoponax", "tonka", "vanille", "ambre", "musc"],v:1},
+{i:"Eternity for Men",m:"Calvin Klein",g:"H",f:["aromatique", "frais"],t:["lavande", "bergamote", "citron", "mandarine", "petit-grain", "sauge", "fleur d'oranger", "muguet", "coriandre", "genévrier", "géranium", "basilic", "bois de rose", "santal", "cèdre", "musc blanc", "ambre"],v:1},
+{i:"Gentleman Réserve Privée",m:"Givenchy",g:"H",f:["boise", "ambre"],t:["bergamote", "whisky", "châtaigne", "iris", "benjoin", "cèdre", "vétiver", "bois", "ambre"],v:1},
+{i:"Gentleman Eau de Parfum Boisée",m:"Givenchy",g:"H",f:["boise"],t:["poivre", "coriandre", "géranium", "iris", "cèdre", "cacao", "baume du pérou", "santal", "notes fumées", "patchouli"],v:1},
+{i:"Irresistible",m:"Givenchy",g:"F",f:["fruite", "floral"],t:["poire", "ambrette", "rose", "iris", "musc", "cèdre"],v:1},
+{i:"L'Interdit Rouge",m:"Givenchy",g:"F",f:["floral", "epice"],t:["orange sanguine", "gingembre", "tubéreuse", "jasmin", "fleur d'oranger", "piment", "patchouli", "santal", "vétiver"],v:1},
+{i:"Very Irrésistible",m:"Givenchy",g:"F",f:["floral"],t:["pomme", "poire", "anis étoilé", "rose", "pivoine", "vanille", "patchouli"],v:1},
+{i:"Kilian Love Don't Be Shy",m:"Kilian",g:"F",f:["gourmand", "floral"],t:["néroli", "bergamote", "poivre rose", "coriandre", "fleur d'oranger", "chèvrefeuille", "jasmin", "rose", "iris", "guimauve", "caramel", "vanille", "labdanum", "musc"],v:1},
+{i:"Angels' Share",m:"Kilian",g:"U",f:["gourmand", "ambre"],t:["cognac", "bois", "cannelle", "tonka", "santal", "praliné", "vanille"],v:1},
+{i:"Black Phantom",m:"Kilian",g:"U",f:["gourmand"],t:["rhum", "caramel", "café", "santal", "amande", "sucre", "tonka", "vanille", "vétiver"],v:1},
+{i:"Rolling in Love",m:"Kilian",g:"U",f:["poudre", "floral"],t:["lait d'amande", "ambrette", "iris", "freesia", "musc", "tonka", "tubéreuse"],v:1},
+{i:"Grand Soir",m:"Maison Francis Kurkdjian",g:"U",f:["ambre"],t:["lavande", "cannelle", "labdanum", "benjoin", "ambre", "vanille"],v:1},
+{i:"Gentle Fluidity Gold",m:"Maison Francis Kurkdjian",g:"U",f:["gourmand", "musque"],t:["genévrier", "muscade", "coriandre", "musc", "bois", "ambre", "vanille"],v:1},
+{i:"Oud Satin Mood",m:"Maison Francis Kurkdjian",g:"U",f:["ambre", "floral"],t:["violette", "oud", "rose", "vanille", "ambre", "benjoin"],v:1},
+{i:"Baccarat Rouge 540 Extrait",m:"Maison Francis Kurkdjian",g:"U",f:["ambre", "boise"],t:["jasmin", "amande", "caramel", "ambre gris", "bois", "ambre", "musc"],v:1},
+{i:"À la Rose",m:"Maison Francis Kurkdjian",g:"F",f:["floral"],t:["pois de senteur", "rose", "violette", "magnolia", "musc"],v:1},
+{i:"Aqua Universalis",m:"Maison Francis Kurkdjian",g:"U",f:["frais", "musque"],t:["bergamote", "cédrat", "fleurs blanches", "musc", "bois"],v:1},
+{i:"Lost Cherry Eau de Parfum",m:"Tom Ford",g:"U",f:["gourmand", "fruite"],t:["cerise", "liqueur", "amande", "griotte", "rose", "jasmin", "baume du pérou", "tonka", "santal", "vétiver", "cèdre"],v:1},
+{i:"Tuscan Leather",m:"Tom Ford",g:"U",f:["cuir"],t:["thym", "framboise", "safran", "jasmin", "encens", "cuir", "daim", "ambre", "bois"],v:1},
+{i:"Noir Extreme",m:"Tom Ford",g:"H",f:["gourmand", "ambre"],t:["cardamome", "muscade", "safran", "mandarine", "néroli", "kulfi", "rose", "jasmin", "fleur d'oranger", "vanille", "ambre", "santal"],v:1},
+{i:"Rose Prick",m:"Tom Ford",g:"U",f:["floral", "epice"],t:["rose", "poivre du sichuan", "curcuma", "patchouli", "tonka", "baume de tolu"],v:1},
+{i:"Ébène Fumé",m:"Tom Ford",g:"U",f:["boise", "cuir"],t:["poivre", "palo santo", "violette", "encens", "cuir", "cade", "labdanum", "rose", "papyrus", "gaïac", "ébène", "résines"],v:1},
+{i:"Oud Minérale",m:"Tom Ford",g:"U",f:["aquatique", "boise"],t:["notes marines", "poivre rose", "oud", "styrax", "sapin baumier", "ambre gris"],v:1},
+{i:"Santal Blush",m:"Tom Ford",g:"F",f:["boise", "epice"],t:["cannelle", "cumin", "thé", "jasmin", "rose", "ylang-ylang", "benjoin", "santal", "oud", "musc"],v:1},
+{i:"Another 13",m:"Le Labo",g:"U",f:["musque"],t:["ambre gris", "jasmin", "mousse de chêne", "ambrette", "musc"],v:1},
+{i:"Rose 31",m:"Le Labo",g:"U",f:["floral", "epice"],t:["rose", "cumin", "encens", "cèdre", "ambre", "gaïac", "ciste", "musc"],v:1},
+{i:"Thé Noir 29",m:"Le Labo",g:"U",f:["aromatique", "boise"],t:["thé", "bergamote", "figue", "laurier", "cèdre", "vétiver", "musc"],v:1},
+{i:"Bergamote 22",m:"Le Labo",g:"U",f:["frais", "musque"],t:["bergamote", "petit-grain", "pamplemousse", "muscade", "fleur d'oranger", "lavande", "cèdre", "ambre", "musc", "vétiver"],v:1},
+{i:"Fleur de Peau",m:"Diptyque",g:"U",f:["musque", "poudre"],t:["musc", "iris", "ambrette", "poivre rose"],v:1},
+{i:"Tam Dao",m:"Diptyque",g:"U",f:["boise"],t:["santal", "cèdre", "cyprès", "coriandre", "myrte"],v:1},
+{i:"Philosykos",m:"Diptyque",g:"U",f:["fruite", "boise"],t:["figue", "poivre", "bois"],v:1},
+{i:"Orphéon",m:"Diptyque",g:"U",f:["boise", "poudre"],t:["genévrier", "cèdre", "tonka", "jasmin"],v:1},
+{i:"Do Son",m:"Diptyque",g:"F",f:["floral"],t:["tubéreuse", "fleur d'oranger", "feuilles d'oranger", "jasmin", "rose", "notes marines", "benjoin", "iris", "musc blanc"],v:1},
+{i:"Eau Rose",m:"Diptyque",g:"F",f:["floral"],t:["litchi", "bergamote", "cassis", "rose", "miel", "cèdre", "musc blanc"],v:1},
+{i:"Wood Sage & Sea Salt",m:"Jo Malone",g:"U",f:["aquatique", "aromatique"],t:["ambrette", "sel", "sauge"],v:1},
+{i:"English Pear & Freesia",m:"Jo Malone",g:"U",f:["fruite", "floral"],t:["poire", "freesia", "rose", "patchouli"],v:1},
+{i:"Lime Basil & Mandarin",m:"Jo Malone",g:"U",f:["frais", "aromatique"],t:["citron vert", "mandarine", "basilic", "thym", "bois"],v:1},
+{i:"Peony & Blush Suede",m:"Jo Malone",g:"F",f:["floral"],t:["pomme", "pivoine", "rose", "jasmin", "œillet", "daim", "musc"],v:1},
+{i:"Myrrh & Tonka",m:"Jo Malone",g:"U",f:["ambre", "gourmand"],t:["lavande", "myrrhe", "tonka"],v:1},
+{i:"Oud & Bergamot",m:"Jo Malone",g:"U",f:["boise"],t:["bergamote", "cèdre", "oud"],v:1},
+{i:"Mojave Ghost",m:"Byredo",g:"U",f:["boise", "musque"],t:["ambrette", "sapotille", "magnolia", "santal", "violette", "ambre", "cèdre", "musc"],v:1},
+{i:"Bal d'Afrique",m:"Byredo",g:"U",f:["frais", "boise"],t:["bergamote", "citron", "tagète", "buchu", "cyclamen", "violette", "jasmin", "cèdre", "vétiver", "musc"],v:1},
+{i:"Blanche",m:"Byredo",g:"F",f:["musque"],t:["aldéhydes", "rose", "poivre rose", "violette", "néroli", "pivoine", "bois", "santal", "musc"],v:1},
+{i:"Rose of No Man's Land",m:"Byredo",g:"U",f:["floral", "epice"],t:["poivre rose", "rose", "framboise", "papyrus", "ambre"],v:1},
+{i:"Lil Fleur",m:"Byredo",g:"U",f:["floral", "fruite"],t:["cassis", "mandarine", "agrumes", "safran", "rose", "cuir", "bois", "ambre", "vanille"],v:1},
+{i:"Delina Exclusif",m:"Parfums de Marly",g:"F",f:["floral", "ambre"],t:["bergamote", "poire", "litchi", "rose", "encens", "vanille", "musc", "mousse de chêne", "tonka"],v:1},
+{i:"Valaya",m:"Parfums de Marly",g:"F",f:["musque", "floral"],t:["bergamote", "mandarine", "pêche", "fleur d'oranger", "vétiver", "akigalawood", "ambre gris", "musc"],v:1},
+{i:"Layton",m:"Parfums de Marly",g:"H",f:["ambre", "epice"],t:["pomme", "bergamote", "cardamome", "lavande", "violette", "géranium", "patchouli", "vanille", "gaïac", "praliné"],v:1},
+{i:"Pegasus",m:"Parfums de Marly",g:"H",f:["ambre", "gourmand"],t:["anis", "bergamote", "amande", "cyprès", "violette", "fleur d'oranger", "ambre gris", "vanille", "santal"],v:1},
+{i:"Herod",m:"Parfums de Marly",g:"H",f:["epice", "gourmand"],t:["cannelle", "poivre", "tabac", "encens", "ciste", "osmanthus", "vanille", "musc", "cèdre"],v:1},
+{i:"Percival",m:"Parfums de Marly",g:"H",f:["aromatique", "frais"],t:["bergamote", "mandarine", "poivre rose", "lavande", "iris", "cardamome", "sapin", "tonka", "ambre gris", "musc"],v:1},
+{i:"Greenley",m:"Parfums de Marly",g:"H",f:["frais"],t:["bergamote", "mandarine", "pomme", "petit-grain", "ambre gris", "bois", "cèdre"],v:1},
+{i:"Oriana",m:"Parfums de Marly",g:"F",f:["gourmand", "fruite"],t:["mandarine", "citron", "pamplemousse", "fleur d'oranger", "jasmin", "crème", "guimauve", "ambre gris", "praliné", "musc"],v:1},
+{i:"Green Irish Tweed",m:"Creed",g:"H",f:["aromatique", "frais"],t:["menthe", "verveine", "citron", "bergamote", "galbanum", "géranium", "lavande", "violette", "santal", "cèdre", "ambre gris", "mousse de chêne"],v:1},
+{i:"Viking",m:"Creed",g:"H",f:["epice", "aromatique"],t:["bergamote", "citron", "orange", "menthe", "poivre rose", "absinthe", "piment", "clou de girofle", "jasmin", "lavande", "iris", "rose", "cèdre", "tonka", "vétiver", "musc blanc"],v:1},
+{i:"Love in White",m:"Creed",g:"F",f:["floral", "frais"],t:["orange", "pomme", "abricot", "narcisse", "iris", "jasmin", "magnolia", "riz", "rose", "musc", "cèdre"],v:1},
+{i:"Royal Oud",m:"Creed",g:"U",f:["boise", "epice"],t:["pamplemousse", "cardamome", "angélique", "géranium", "oud", "encens", "benjoin", "cèdre"],v:1},
+{i:"Alexandria II",m:"Xerjoff",g:"U",f:["boise", "ambre"],t:["pomme", "cannelle", "lavande", "bois de rose", "cèdre", "muguet", "rose", "ambre", "oud", "musc", "santal", "vanille"],v:1},
+{i:"Naxos",m:"Xerjoff",g:"H",f:["gourmand", "aromatique"],t:["citron", "bergamote", "lavande", "encens", "jasmin", "miel", "cannelle", "bois de cachemire", "vanille", "tabac", "tonka"],v:1},
+{i:"Accento",m:"Xerjoff",g:"U",f:["fruite", "floral"],t:["ananas", "jacinthe", "jasmin", "iris", "poivre rose", "patchouli", "musc", "vanille", "ambre", "vétiver"],v:1},
+{i:"Interlude Man",m:"Amouage",g:"H",f:["ambre", "epice"],t:["bergamote", "origan", "piment", "ambre", "encens", "ciste", "opoponax", "cuir", "oud", "patchouli", "santal"],v:1},
+{i:"Reflection Man",m:"Amouage",g:"H",f:["floral", "boise"],t:["romarin", "poivre rose", "petit-grain", "néroli", "iris", "jasmin", "ylang-ylang", "vétiver", "patchouli", "santal", "cèdre"],v:1},
+{i:"Guidance",m:"Amouage",g:"U",f:["ambre", "floral"],t:["poire", "encens", "noisette", "safran", "rose", "jasmin", "osmanthus", "ciste", "santal", "akigalawood", "ambre gris", "vanille"],v:1},
+{i:"Sospiro Erba Pura",m:"Xerjoff",g:"U",f:["fruite", "musque"],t:["citron", "bergamote", "orange", "fruits", "ambre", "vanille", "musc"],v:1},
+{i:"Ani",m:"Nishane",g:"U",f:["gourmand", "epice"],t:["bergamote", "notes vertes", "poivre rose", "gingembre", "cassis", "rose", "cardamome", "patchouli", "cèdre", "vanille", "benjoin", "ambre gris", "musc", "santal"],v:1},
+{i:"Wulong Chá",m:"Nishane",g:"U",f:["frais"],t:["bergamote", "litsea", "mandarine", "muscade", "thé", "figue", "musc blanc"],v:1},
+{i:"Ganymede",m:"Marc-Antoine Barrois",g:"U",f:["boise", "cuir"],t:["mandarine", "osmanthus", "cuir", "akigalawood", "immortelle"],v:1},
+{i:"Musc Ravageur",m:"Frédéric Malle",g:"U",f:["ambre", "musque"],t:["bergamote", "mandarine", "cannelle", "vanille", "santal", "musc"],v:1},
+{i:"Portrait of a Lady",m:"Frédéric Malle",g:"F",f:["floral", "epice"],t:["framboise", "cassis", "rose", "clou de girofle", "cannelle", "encens", "ambre gris", "patchouli", "santal", "musc"],v:1},
+{i:"Carnal Flower",m:"Frédéric Malle",g:"F",f:["floral"],t:["melon", "tubéreuse", "musc", "lait"],v:1},
+{i:"L'Air du Temps",m:"Nina Ricci",g:"F",f:["floral", "epice"],t:["œillet", "bois de rose", "bergamote", "violette", "jasmin", "rose", "iris", "cèdre", "santal", "musc", "ambre"],v:1},
+{i:"Nina",m:"Nina Ricci",g:"F",f:["fruite", "gourmand"],t:["citron vert", "citron", "pivoine", "praliné", "pomme", "musc", "cèdre"],v:1},
+{i:"Nina Rouge",m:"Nina Ricci",g:"F",f:["fruite"],t:["framboise", "cédrat", "gardénia", "gingembre", "caramel", "vanille"],v:1},
+{i:"Ricci Ricci",m:"Nina Ricci",g:"F",f:["floral"],t:["rhubarbe", "bergamote", "rose", "tubéreuse", "santal", "patchouli"],v:1},
+{i:"Anaïs Anaïs",m:"Cacharel",g:"F",f:["floral"],t:["jacinthe", "chèvrefeuille", "galbanum", "bergamote", "cassis", "lys", "muguet", "jasmin", "tubéreuse", "iris", "rose", "mousse de chêne", "encens", "musc", "cuir", "santal", "vétiver", "cèdre", "ambre"],v:1},
+{i:"Noa",m:"Cacharel",g:"F",f:["musque", "floral"],t:["musc", "pivoine", "freesia", "pêche", "lys", "muguet", "jasmin", "rose", "café", "vanille", "santal", "coriandre", "encens", "tonka", "cèdre"],v:1},
+{i:"Daisy",m:"Marc Jacobs",g:"F",f:["floral", "fruite"],t:["pamplemousse", "fraise", "violette", "gardénia", "jasmin", "musc", "vanille", "bois"],v:1},
+{i:"Perfect",m:"Marc Jacobs",g:"F",f:["floral"],t:["rhubarbe", "narcisse", "amande", "lait", "bois de cachemire"],v:1},
+{i:"Cloud",m:"Ariana Grande",g:"F",f:["gourmand"],t:["lavande", "poire", "bergamote", "vanille", "noix de coco", "praliné", "crème", "bois", "musc"],v:1},
+{i:"Thank U Next",m:"Ariana Grande",g:"F",f:["gourmand", "fruite"],t:["poire", "framboise", "noix de coco", "rose", "musc", "macaron"],v:1},
+{i:"Coach",m:"Coach",g:"F",f:["floral", "fruite"],t:["framboise", "rose", "daim", "musc"],v:1},
+{i:"Si Intense",m:"Armani",g:"F",f:["fruite"],t:["cassis", "mandarine", "bergamote", "freesia", "rose", "néroli", "davana", "osmanthus", "patchouli", "vanille", "ambre gris", "bois"],v:1},
+{i:"Valentina",m:"Valentino",g:"F",f:["floral", "fruite"],t:["bergamote", "fraise", "truffe blanche", "fleur d'oranger", "jasmin", "tubéreuse", "cèdre", "ambre", "vanille"],v:1},
+{i:"Mademoiselle Rochas",m:"Rochas",g:"F",f:["floral", "fruite"],t:["fruits rouges", "pomme", "cassis", "orange", "feuille de lierre", "rose", "jasmin", "violette", "santal", "ambre", "musc"],v:1},
+{i:"Eau de Rochas",m:"Rochas",g:"F",f:["frais"],t:["citron vert", "cédrat", "basilic", "bergamote", "pamplemousse", "mandarine", "verveine", "coriandre", "patchouli", "œillet", "narcisse", "jasmin", "rose", "mousse de chêne", "vétiver", "musc", "santal", "ambre"],v:1},
+{i:"Moschino Toy 2",m:"Moschino",g:"F",f:["fruite", "floral"],t:["magnolia", "pomme", "mandarine", "pivoine", "groseille", "jasmin", "santal", "musc", "ambre", "bois"],v:1},
+{i:"Bombshell",m:"Victoria's Secret",g:"F",f:["fruite", "floral"],t:["fruit de la passion", "pivoine", "vanille", "orchidée", "pin"],v:1},
+{i:"Bonbon",m:"Viktor & Rolf",g:"F",f:["gourmand"],t:["pêche", "mandarine", "orange", "caramel", "fleur d'oranger", "jasmin", "ambre", "santal", "gaïac", "cèdre"],v:1},
+{i:"Flowerbomb Nectar",m:"Viktor & Rolf",g:"F",f:["gourmand", "floral"],t:["bergamote", "cassis", "jasmin", "fleur d'oranger", "osmanthus", "vanille", "tonka", "benjoin", "patchouli"],v:1},
+{i:"Spicebomb Extreme",m:"Viktor & Rolf",g:"H",f:["ambre", "epice"],t:["pamplemousse", "piment", "poivre noir", "cannelle", "safran", "lavande", "cumin", "tabac", "vanille", "ambre", "ciste"],v:1},
+{i:"Azzaro pour Homme",m:"Azzaro",g:"H",f:["aromatique"],t:["lavande", "cédrat", "carvi", "basilic", "bergamote", "sauge", "iris", "anis", "vétiver", "santal", "patchouli", "cèdre", "genévrier", "cardamome", "mousse de chêne", "cuir", "ambre", "musc", "tonka"],v:1},
+{i:"The Most Wanted",m:"Azzaro",g:"H",f:["ambre", "epice"],t:["cardamome", "caramel", "ambre", "bois"],v:1},
+{i:"Wanted Girl",m:"Azzaro",g:"F",f:["gourmand", "floral"],t:["grenade", "gingembre", "fleur d'oranger", "datura", "dulce de leche", "vétiver", "vanille", "tonka"],v:1},
+{i:"Montblanc Explorer",m:"Montblanc",g:"H",f:["boise", "aromatique"],t:["bergamote", "poivre rose", "sauge", "cuir", "vétiver", "santal", "patchouli", "ambre gris", "akigalawood"],v:1},
+{i:"Legend Spirit",m:"Montblanc",g:"H",f:["aromatique", "frais"],t:["poivre rose", "bergamote", "pamplemousse", "cardamome", "notes marines", "lavande", "mousse de chêne", "musc blanc", "bois de cachemire"],v:1},
+{i:"Signature",m:"Montblanc",g:"F",f:["floral", "musque"],t:["clémentine", "pivoine", "orchidée", "vanille", "magnolia", "ylang-ylang", "musc", "ambre", "benjoin"],v:1},
+{i:"Emporio Armani Stronger With You Only",m:"Armani",g:"H",f:["aromatique", "gourmand"],t:["pamplemousse", "lavande", "géranium", "vanille", "châtaigne"],v:1},
+{i:"Abercrombie Fierce",m:"Abercrombie & Fitch",g:"H",f:["aromatique", "frais"],t:["citron", "cardamome", "orange", "sauge", "sapin", "notes marines", "jasmin", "muguet", "santal", "mousse de chêne", "vétiver", "musc"],v:1},
+{i:"Polo Red",m:"Ralph Lauren",g:"H",f:["epice", "boise"],t:["pamplemousse", "canneberge", "cédrat", "lavande", "sauge", "safran", "ambre", "séquoia", "café"],v:1},
+{i:"Polo Blue",m:"Ralph Lauren",g:"H",f:["aquatique"],t:["melon", "concombre", "bergamote", "notes marines", "sauge", "géranium", "basilic", "daim", "patchouli", "musc"],v:1},
+{i:"Ralph Lauren Romance",m:"Ralph Lauren",g:"F",f:["floral"],t:["gingembre", "agrumes", "rose", "freesia", "œillet", "lys", "lotus", "violette", "patchouli", "mousse de chêne", "musc"],v:1},
+{i:"Chloé Nomade",m:"Chloé",g:"F",f:["fruite", "boise"],t:["mirabelle", "bergamote", "citron", "orange", "freesia", "pêche", "prune", "fruits rouges", "jasmin", "rose", "mousse de chêne", "patchouli", "santal", "caramel", "vanille", "ambre"],v:1},
+{i:"Chloé Rose Tangerine",m:"Chloé",g:"F",f:["floral", "fruite"],t:["rose", "mandarine", "cassis", "cèdre", "ambre"],v:1},
+{i:"Coco Chanel Mademoiselle L'Eau Privée",m:"Chanel",g:"F",f:["floral", "musque"],t:["orange", "jasmin", "rose", "musc"],v:1},
+{i:"Tobacco Oud",m:"Tom Ford",g:"U",f:["epice", "boise"],t:["oud", "tabac", "coriandre", "ciste", "cèdre", "patchouli", "santal", "tonka", "castoréum"],v:1},
+{i:"Lattafa Khamrah Qahwa",m:"Lattafa",g:"U",f:["gourmand", "epice"],t:["cardamome", "gingembre", "cannelle", "praliné", "fleurs blanches", "café", "tonka", "benjoin", "vanille", "musc"],v:1},
+{i:"Asad",m:"Lattafa",g:"H",f:["ambre", "epice"],t:["poivre", "tabac", "ananas", "patchouli", "café", "iris", "vanille", "ambre", "bois", "benjoin", "ciste"],v:1},
+{i:"Yara",m:"Lattafa",g:"F",f:["gourmand"],t:["orchidée", "héliotrope", "mandarine", "fleurs", "fruits", "vanille", "musc", "santal"],v:1},
+{i:"Club de Nuit Intense Man",m:"Armaf",g:"H",f:["fruite", "boise"],t:["citron", "ananas", "bergamote", "cassis", "pomme", "bouleau", "jasmin", "rose", "musc", "ambre gris", "patchouli", "vanille"],v:1},
+{i:"9PM",m:"Afnan",g:"H",f:["ambre", "gourmand"],t:["bergamote", "lavande", "cannelle", "pomme", "muguet", "fleur d'oranger", "patchouli", "ambre", "vanille", "tonka"],v:1},
+{i:"Erba Gold",m:"Xerjoff",g:"U",f:["fruite"],t:["citron", "bergamote", "orange", "gingembre", "pomme", "melon", "poire", "clou de girofle", "cardamome", "cannelle", "musc", "ambre", "vanille", "bois"],v:1},
+{i:"Cedrat Boise",m:"Mancera",g:"U",f:["boise", "fruite"],t:["citron", "cassis", "épices", "jasmin", "patchouli", "bois", "cuir", "mousse de chêne", "vanille"],v:1},
+{i:"Red Tobacco",m:"Mancera",g:"U",f:["epice", "ambre"],t:["safran", "cannelle", "encens", "muscade", "pêche", "pomme", "oud", "patchouli", "jasmin", "tabac", "ambre", "bois", "vétiver", "vanille", "musc"],v:1},
+{i:"Instant Crush",m:"Mancera",g:"U",f:["ambre"],t:["agrumes", "safran", "gingembre", "rose", "jasmin", "ambre", "santal", "mousse de chêne", "vanille", "musc"],v:1},
+{i:"Roses Vanille",m:"Mancera",g:"F",f:["gourmand", "floral"],t:["citron", "rose", "loukoum", "cèdre", "vanille", "musc"],v:1},
+{i:"Chocolate Greedy",m:"Montale",g:"U",f:["gourmand"],t:["orange amère", "cacao", "vanille", "café", "tonka"],v:1},
+{i:"Arabians Tonka",m:"Montale",g:"U",f:["ambre", "boise"],t:["bergamote", "safran", "rose", "oud", "ambre", "mousse de chêne", "tonka", "cuir", "sucre", "musc"],v:1},
+{i:"Roses Musk",m:"Montale",g:"F",f:["floral", "musque"],t:["citron", "rose", "ambre", "musc"],v:1},
+{i:"Ambre Sultan",m:"Serge Lutens",g:"U",f:["ambre"],t:["origan", "laurier", "coriandre", "myrte", "angélique", "santal", "patchouli", "benjoin", "ciste", "ambre", "vanille"],v:1},
+{i:"Féminité du Bois",m:"Serge Lutens",g:"F",f:["boise", "epice"],t:["miel", "œillet", "gingembre", "cannelle", "cèdre", "rose", "fleur d'oranger", "prune", "violette", "pêche", "cire d'abeille", "clou de girofle", "santal", "musc", "benjoin", "vanille"],v:1},
+{i:"Bois de Violette",m:"Serge Lutens",g:"F",f:["boise", "floral"],t:["cèdre", "violette", "prune", "pêche", "fleur d'oranger", "rose", "cardamome", "cannelle", "clou de girofle", "musc", "vanille", "miel"],v:1},
+{i:"Not a Perfume",m:"Juliette Has a Gun",g:"U",f:["musque"],t:["ambre gris"],v:1},
+{i:"Vanilla Vibes",m:"Juliette Has a Gun",g:"U",f:["gourmand"],t:["sel", "vanille", "orchidée", "santal", "tonka", "musc", "benjoin"],v:1},
+{i:"Sel de Vétiver",m:"The Different Company",g:"U",f:["boise"],t:["vétiver", "cardamome", "pamplemousse", "géranium", "ylang-ylang", "livèche", "pivoine", "patchouli"],v:1},
+{i:"Philosophy Amazing Grace",m:"Philosophy",g:"F",f:["frais", "floral"],t:["bergamote", "muguet", "musc"],v:1},
+{i:"Eau d'Orange Verte",m:"Hermès",g:"U",f:["frais"],t:["fleur d'oranger", "citron", "mandarine", "orange", "mangue", "menthe", "papaye", "patchouli", "mousse de chêne"],v:1},
+{i:"Kenzo pour Homme",m:"Kenzo",g:"H",f:["aquatique"],t:["acajou", "sauge", "bergamote", "citron", "notes marines", "muscade", "œillet", "genévrier", "iris", "pêche", "jasmin", "carvi", "muguet", "rose", "pin", "santal", "ambre", "musc", "sapin", "cèdre", "mousse de chêne", "ciste", "vétiver"],v:1},
+{i:"Davidoff Cool Water",m:"Davidoff",g:"H",f:["aquatique", "aromatique"],t:["notes marines", "lavande", "menthe", "romarin", "coriandre", "jasmin", "néroli", "géranium", "santal", "musc", "mousse de chêne", "cèdre", "tabac", "ambre gris"],v:1},
+{i:"Cool Water Woman",m:"Davidoff",g:"F",f:["aquatique", "fruite"],t:["melon", "ananas", "lotus", "cassis", "jasmin", "nénuphar", "muguet", "santal", "musc", "vanille", "pêche", "vétiver"],v:1},
+{i:"Hugo Boss Boss Bottled Elixir",m:"Hugo Boss",g:"H",f:["boise", "ambre"],t:["encens", "cardamome", "vétiver", "patchouli", "cèdre", "labdanum"],v:1},
+{i:"Jimmy Choo",m:"Jimmy Choo",g:"F",f:["fruite", "floral"],t:["poire", "orange", "orchidée", "caramel", "patchouli"],v:1},
+{i:"Jimmy Choo Man",m:"Jimmy Choo",g:"H",f:["aromatique"],t:["lavande", "mandarine", "pastèque", "poivre rose", "géranium", "ananas", "patchouli", "daim", "ambre", "bois"],v:1},
+{i:"I Want Choo",m:"Jimmy Choo",g:"F",f:["gourmand", "floral"],t:["mandarine", "pêche", "lys", "jasmin", "vanille", "benjoin"],v:1},
+{i:"Lanvin Éclat d'Arpège",m:"Lanvin",g:"F",f:["floral", "fruite"],t:["citron", "lilas", "pêche", "glycine", "pivoine", "thé", "musc", "ambre", "cèdre"],v:1},
+{i:"Burberry Her",m:"Burberry",g:"F",f:["fruite", "gourmand"],t:["cassis", "myrtille", "framboise", "jasmin", "violette", "bois", "musc", "ambre"],v:1},
+{i:"Burberry Hero",m:"Burberry",g:"H",f:["boise", "aromatique"],t:["genévrier", "poivre", "bergamote", "cèdre"],v:1},
+{i:"Mr. Burberry",m:"Burberry",g:"H",f:["aromatique", "boise"],t:["pamplemousse", "estragon", "cardamome", "bouleau", "muscade", "cèdre", "santal", "vétiver", "gaïac"],v:1},
+{i:"Jil Sander Sun",m:"Jil Sander",g:"F",f:["ambre"],t:["citron", "bergamote", "fruits", "fleur d'oranger", "héliotrope", "ylang-ylang", "œillet", "rose", "muguet", "iris", "benjoin", "ambre", "tonka", "styrax", "vanille", "santal", "musc"],v:1},
+{i:"Clinique Happy",m:"Clinique",g:"F",f:["frais", "fruite"],t:["pamplemousse", "mandarine", "orange", "laurier", "orchidée", "melon", "fruits rouges", "jasmin", "mimosa", "lys", "magnolia", "musc blanc"],v:1},
+{i:"Lacoste L.12.12 Blanc",m:"Lacoste",g:"H",f:["frais", "aromatique"],t:["pamplemousse", "romarin", "cardamome", "tubéreuse", "ylang-ylang", "cèdre", "encens", "vétiver", "cuir", "daim"],v:1},
+{i:"Lacoste Pour Femme",m:"Lacoste",g:"F",f:["floral", "poudre"],t:["piment", "freesia", "héliotrope", "jasmin", "hibiscus", "rose", "ambrette", "cèdre", "santal", "encens"],v:1},
+{i:"Mugler Cologne",m:"Mugler",g:"U",f:["frais", "musque"],t:["bergamote", "petit-grain", "néroli", "fleur d'oranger", "musc"],v:1},
+{i:"Elie Saab Le Parfum",m:"Elie Saab",g:"F",f:["floral"],t:["fleur d'oranger", "jasmin", "miel", "patchouli", "rose", "cèdre"],v:1},
+{i:"Moschino Toy Boy",m:"Moschino",g:"H",f:["epice", "boise"],t:["bergamote", "poivre rose", "poire", "élémi", "muscade", "clou de girofle", "rose", "magnolia", "bois de cachemire", "santal", "ambre", "musc"],v:1},
+{i:"Chanel Chance Eau Splendide",m:"Chanel",g:"F",f:["fruite", "floral"],t:["framboise", "rose", "violette", "géranium", "iris", "cèdre", "musc"],v:1},
+{i:"Cartier La Panthère",m:"Cartier",g:"F",f:["floral", "musque"],t:["gardénia", "musc", "bergamote", "mousse de chêne", "rose", "jasmin", "géranium"],v:1},
+{i:"Cartier Déclaration d'un Soir",m:"Cartier",g:"H",f:["epice", "floral"],t:["poivre", "cumin", "muscade", "rose", "santal"],v:1},
+{i:"Carolina Herrera 212",m:"Carolina Herrera",g:"F",f:["floral", "musque"],t:["fleur d'oranger", "mandarine", "fleur de cactus", "bergamote", "camélia", "lys", "gardénia", "freesia", "jasmin", "rose", "santal", "musc"],v:1},
+{i:"Sì Fiori",m:"Armani",g:"F",f:["floral", "fruite"],t:["cassis", "mandarine", "néroli", "patchouli", "mousse de chêne", "rose", "vanille", "musc"],v:1},
+{i:"Sauvage Parfum",m:"Dior",g:"H",f:["boise", "ambre"],t:["mandarine", "bergamote", "santal", "cèdre", "vanille", "tonka"],v:1},
+{i:"Chance Eau Vive",m:"Chanel",g:"F",f:["fruite", "floral"],t:["orange sanguine", "agrumes", "pamplemousse", "jasmin", "musc blanc", "vétiver", "cèdre", "iris"],v:1},
+{i:"Allure Sensuelle",m:"Chanel",g:"F",f:["floral", "ambre"],t:["poivre rose", "bergamote", "mandarine", "jasmin", "rose", "iris", "vétiver", "fruits confits", "vanille", "patchouli", "encens", "ambre"],v:1},
+{i:"Gabrielle Essence",m:"Chanel",g:"F",f:["floral"],t:["jasmin", "ylang-ylang", "fleur d'oranger", "tubéreuse", "santal"],v:1},
+{i:"Allure Homme Sport Eau Extrême",m:"Chanel",g:"H",f:["frais", "boise"],t:["cyprès", "menthe", "mandarine", "sauge sclarée", "poivre", "cèdre", "santal", "musc blanc", "tonka"],v:1},
+{i:"Dior Homme Sport",m:"Dior",g:"H",f:["frais", "boise"],t:["citron", "pamplemousse", "bergamote", "élémi", "gingembre", "vétiver", "cèdre", "romarin", "lavande", "santal"],v:1},
+{i:"Diorissimo",m:"Dior",g:"F",f:["floral"],t:["feuilles vertes", "bergamote", "muguet", "jasmin", "lys", "amaryllis", "santal", "civette"],v:1},
+{i:"Miss Dior Rose N'Roses",m:"Dior",g:"F",f:["floral", "frais"],t:["rose", "mandarine", "bergamote", "géranium", "musc blanc", "patchouli"],v:1},
+{i:"Black Opium Over Red",m:"YSL",g:"F",f:["gourmand", "fruite"],t:["cerise", "mandarine", "cassis", "jasmin", "thé noir", "fleur d'oranger", "café", "vanille", "patchouli"],v:1},
+{i:"Y Elixir",m:"YSL",g:"H",f:["aromatique", "boise"],t:["lavande", "géranium", "oud", "bois"],v:1},
+{i:"Libre Flowers & Flames",m:"YSL",g:"F",f:["floral", "frais"],t:["lavande", "fleur de palmier", "fleur d'oranger", "lys", "vanille"],v:1},
+{i:"Mon Paris Intensément",m:"YSL",g:"F",f:["fruite", "floral"],t:["fruits rouges", "bergamote", "datura", "pivoine", "rose", "pêche", "patchouli", "bois de cachemire", "musc blanc"],v:1},
+{i:"Opium pour Homme",m:"YSL",g:"H",f:["epice", "ambre"],t:["lavande", "anis étoilé", "mandarine", "cassis", "géranium", "poivre", "gingembre", "myrrhe", "baume de tolu", "vanille", "patchouli", "cèdre"],v:1},
+{i:"L'Homme Le Parfum",m:"YSL",g:"H",f:["boise", "epice"],t:["basilic", "cardamome", "citron", "géranium", "fleurs blanches", "cèdre", "ambre", "bois"],v:1},
+{i:"Trésor Midnight Rose",m:"Lancôme",g:"F",f:["floral", "fruite"],t:["framboise", "rose", "cassis", "poivre rose", "pivoine", "jasmin", "vanille", "musc", "cèdre"],v:1},
+{i:"La Nuit Trésor",m:"Lancôme",g:"F",f:["gourmand", "floral"],t:["litchi", "rose", "orchidée", "praline", "vanille", "benjoin", "patchouli", "encens", "papyrus"],v:1},
+{i:"Magie Noire",m:"Lancôme",g:"F",f:["ambre", "boise"],t:["bergamote", "cassis", "jasmin", "narcisse", "rose", "castoréum", "santal", "ambre"],v:1},
+{i:"Insolence",m:"Guerlain",g:"F",f:["floral", "poudre"],t:["violette", "framboise", "fruits rouges", "fleur d'oranger", "rose", "iris", "tonka", "résine"],v:1},
+{i:"Samsara",m:"Guerlain",g:"F",f:["boise", "floral"],t:["estragon", "bergamote", "citron", "notes vertes", "jasmin", "œillet", "rose", "ylang-ylang", "benjoin", "vanille", "santal", "tonka"],v:1},
+{i:"Mitsouko",m:"Guerlain",g:"F",f:["fruite", "boise"],t:["bergamote", "citron", "mandarine", "néroli", "rose", "ylang-ylang", "girofle", "pêche", "benjoin", "vétiver", "cannelle", "mousse de chêne"],v:1},
+{i:"Héritage",m:"Guerlain",g:"H",f:["aromatique", "ambre"],t:["lavande", "bergamote", "poivre", "coriandre", "cèdre", "patchouli", "tonka"],v:1},
+{i:"Idylle",m:"Guerlain",g:"F",f:["floral", "musque"],t:["freesia", "litchi", "rose", "framboise", "jasmin", "lilas", "muguet", "pivoine", "patchouli", "musc blanc"],v:1},
+{i:"Guerlain Homme",m:"Guerlain",g:"H",f:["aromatique", "frais"],t:["géranium", "bergamote", "citron vert", "menthe", "rhubarbe", "thé vert", "cèdre", "vétiver", "rhum", "canne à sucre"],v:1},
+{i:"L'Instant de Guerlain",m:"Guerlain",g:"F",f:["floral", "ambre"],t:["bergamote", "mandarine", "jasmin", "ylang-ylang", "magnolia", "iris", "ambre gris", "benjoin", "vanille", "musc blanc"],v:1},
+{i:"Angel Elixir",m:"Mugler",g:"F",f:["gourmand", "floral"],t:["poivre rose", "ylang-ylang", "fleur d'oranger", "jasmin", "ambre", "santal", "vanille"],v:1},
+{i:"Womanity",m:"Mugler",g:"F",f:["fruite", "boise"],t:["figue", "feuille de figuier", "caviar", "bois"],v:1},
+{i:"Scandal Absolu",m:"Jean Paul Gaultier",g:"F",f:["gourmand", "ambre"],t:["tubéreuse", "santal", "figue"],v:1},
+{i:"Scandal Le Parfum",m:"Jean Paul Gaultier",g:"F",f:["gourmand", "floral"],t:["jasmin", "vanille", "caramel"],v:1},
+{i:"Le Beau Paradise Garden",m:"Jean Paul Gaultier",g:"H",f:["frais", "boise"],t:["notes vertes", "menthe", "gingembre", "noix de coco", "figue", "sel", "tonka", "santal"],v:1},
+{i:"212 Sexy",m:"Carolina Herrera",g:"F",f:["floral", "gourmand"],t:["poivre rose", "mandarine", "bergamote", "barbe à papa", "gardénia", "géranium", "rose", "vanille", "musc", "santal", "caramel", "patchouli", "violette"],v:1},
+{i:"212 Men",m:"Carolina Herrera",g:"H",f:["frais", "boise"],t:["lavande", "bergamote", "notes vertes", "gardénia", "poivre", "gingembre", "santal", "vétiver", "encens", "musc blanc"],v:1},
+{i:"Bad Boy Cobalt",m:"Carolina Herrera",g:"H",f:["boise", "epice"],t:["poivre rose", "lavande", "géranium", "prune", "truffe", "vétiver"],v:1},
+{i:"Invictus Aqua",m:"Paco Rabanne",g:"H",f:["aquatique", "frais"],t:["pamplemousse", "yuzu", "poivre rose", "violette", "notes marines", "ambre", "gaïac", "ambre gris"],v:1},
+{i:"Calandre",m:"Paco Rabanne",g:"F",f:["floral", "boise"],t:["bergamote", "aldéhydes", "notes vertes", "géranium", "jasmin", "rose", "muguet", "santal", "vétiver", "musc blanc", "ambre"],v:1},
+{i:"Armani Code Femme",m:"Armani",g:"F",f:["floral", "ambre"],t:["orange", "jasmin", "orange amère", "fleur d'oranger", "gingembre", "miel", "vanille", "santal"],v:1},
+{i:"Acqua di Giò Parfum",m:"Armani",g:"H",f:["aquatique", "boise"],t:["notes marines", "bergamote", "gingembre", "géranium", "romarin", "sauge sclarée", "bois", "patchouli", "encens"],v:1},
+{i:"Prada Amber pour Homme",m:"Prada",g:"H",f:["ambre", "aromatique"],t:["néroli", "cardamome", "bergamote", "mandarine", "myrrhe", "musc", "fleur d'oranger", "géranium", "vétiver", "safran", "vanille", "labdanum", "tonka", "cuir", "santal", "patchouli"],v:1},
+{i:"Gucci Envy",m:"Gucci",g:"F",f:["floral", "frais"],t:["freesia", "ananas", "pêche", "bergamote", "jasmin", "rose", "muguet", "jacinthe", "cèdre", "santal", "iris", "musc blanc"],v:1},
+{i:"Flora Gorgeous Jasmine",m:"Gucci",g:"F",f:["floral"],t:["mandarine", "jasmin", "magnolia", "santal"],v:1},
+{i:"The Dreamer",m:"Versace",g:"H",f:["aromatique", "floral"],t:["genièvre", "estragon", "armoise", "iris", "lys", "tabac", "ambre", "tonka"],v:1},
+{i:"Versace Man Eau Fraîche",m:"Versace",g:"H",f:["frais", "boise"],t:["citron", "bergamote", "bois de rose", "carambole", "cèdre", "estragon", "sauge", "poivre", "ambre", "musc", "safran"],v:1},
+{i:"Blue Jeans",m:"Versace",g:"H",f:["aromatique", "frais"],t:["agrumes", "bergamote", "genièvre", "anis", "bois de rose", "basilic", "lavande", "rose", "œillet", "jasmin", "géranium", "sauge", "héliotrope", "vanille", "tonka", "santal", "iris", "musc", "cèdre", "ambre", "patchouli", "vétiver"],v:1},
+{i:"Luna Rossa",m:"Prada",g:"H",f:["aromatique", "frais"],t:["menthe", "orange amère", "sauge sclarée", "lavande", "ambrette", "ambre gris"],v:1},
+{i:"Prada Candy Kiss",m:"Prada",g:"F",f:["gourmand", "musque"],t:["tiaré", "fleur d'oranger", "vanille", "musc"],v:1},
+{i:"Born in Roma Uomo Yellow Dream",m:"Valentino",g:"H",f:["gourmand", "epice"],t:["mandarine", "ananas", "gingembre", "épices", "vanille", "cèdre"],v:1},
+{i:"Boss Bottled Infinite",m:"Hugo Boss",g:"H",f:["aromatique", "frais"],t:["pomme", "mandarine", "cannelle", "sauge", "patchouli", "romarin", "lavande", "bois d'olivier", "santal"],v:1},
+{i:"Boss Bottled Night",m:"Hugo Boss",g:"H",f:["boise", "aromatique"],t:["lavande", "bouleau", "violette", "bois", "musc"],v:1},
+{i:"Boss Orange Woman",m:"Hugo Boss",g:"F",f:["fruite", "floral"],t:["pomme", "pêche", "fleur d'oranger", "jasmin", "prune", "santal", "cannelle", "bois d'olivier", "vanille"],v:1},
+{i:"Light Blue Forever pour Homme",m:"Dolce & Gabbana",g:"H",f:["frais", "musque"],t:["bergamote", "pamplemousse", "feuille de violette", "cyprès", "musc blanc", "patchouli"],v:1},
+{i:"Light Blue Intense pour Homme",m:"Dolce & Gabbana",g:"H",f:["aquatique", "frais"],t:["pamplemousse", "mandarine", "poivre rose", "notes marines", "sel", "genièvre", "romarin", "musc", "gaïac", "ambre"],v:1},
+{i:"Narciso Rodriguez for Him",m:"Narciso Rodriguez",g:"H",f:["musque", "boise"],t:["violette", "notes aromatiques", "musc blanc", "patchouli", "ambre"],v:1},
+{i:"All of Me",m:"Narciso Rodriguez",g:"F",f:["floral", "musque"],t:["magnolia", "rose", "géranium", "musc", "santal"],v:1},
+{i:"Narciso Rouge",m:"Narciso Rodriguez",g:"F",f:["floral", "musque"],t:["rose", "iris", "musc", "ambre", "tonka", "vétiver", "cèdre"],v:1},
+{i:"Terre d'Hermès Parfum",m:"Hermès",g:"H",f:["boise", "frais"],t:["orange", "pamplemousse", "silex", "shiso", "cèdre", "bois", "mousse de chêne", "benjoin"],v:1},
+{i:"24 Faubourg",m:"Hermès",g:"F",f:["floral", "ambre"],t:["pêche", "bergamote", "orange", "jacinthe", "fleur d'oranger", "jasmin", "tiaré", "iris", "vanille", "patchouli", "santal", "ambre"],v:1},
+{i:"Eau de Citron Noir",m:"Hermès",g:"U",f:["frais", "epice"],t:["citron", "citron noir", "gaïac"],v:1},
+{i:"Hermès Voyage",m:"Hermès",g:"U",f:["frais", "boise"],t:["cardamome", "citron", "genièvre", "thé", "notes vertes", "notes florales", "bois", "musc", "cèdre"],v:1},
+{i:"Kenzo World",m:"Kenzo",g:"F",f:["floral", "fruite"],t:["fruits rouges", "pivoine", "jasmin", "notes florales", "ambre gris"],v:1},
+{i:"L'Eau Kenzo pour Femme",m:"Kenzo",g:"F",f:["aquatique", "floral"],t:["lilas", "menthe", "mandarine", "poivre", "amaryllis", "lotus", "pêche", "vanille", "cèdre", "musc blanc"],v:1},
+{i:"A Drop d'Issey",m:"Issey Miyake",g:"F",f:["floral", "musque"],t:["lait d'amande", "rose", "lilas", "notes solaires", "jasmin", "anis étoilé", "fleur d'oranger", "musc", "vanille", "ambre gris", "cèdre"],v:1},
+{i:"Euphoria Men",m:"Calvin Klein",g:"H",f:["boise", "epice"],t:["poivre", "gingembre", "accord pluie", "sudachi", "sauge", "basilic", "feuille de cèdre", "patchouli", "daim", "ambre", "séquoia"],v:1},
+{i:"Obsession for Men",m:"Calvin Klein",g:"H",f:["epice", "ambre"],t:["lavande", "coriandre", "mandarine", "pamplemousse", "jasmin", "œillet", "bois de rose", "pin", "vanille", "patchouli", "vétiver", "ambre"],v:1},
+{i:"Amarige",m:"Givenchy",g:"F",f:["floral", "fruite"],t:["mandarine", "violette", "bois de rose", "mimosa", "gardénia", "tubéreuse", "ylang-ylang", "fruits rouges", "ambre gris", "bois", "musc", "vanille"],v:1},
+{i:"Pi",m:"Givenchy",g:"H",f:["ambre", "gourmand"],t:["romarin", "basilic", "estragon", "mandarine", "géranium", "muguet", "anis", "néroli", "benjoin", "vanille", "cèdre", "tonka"],v:1},
+{i:"Givenchy pour Homme Blue Label",m:"Givenchy",g:"H",f:["frais", "aromatique"],t:["hédione", "bergamote", "pamplemousse", "davana", "poivre", "cardamome", "cèdre", "vétiver", "encens"],v:1},
+{i:"Straight to Heaven",m:"Kilian",g:"H",f:["boise", "gourmand"],t:["rhum", "muscade", "cèdre", "patchouli"],v:1},
+{i:"Moonlight in Heaven",m:"Kilian",g:"U",f:["gourmand", "fruite"],t:["pamplemousse", "citron", "poivre rose", "mangue", "noix de coco", "jasmin", "tonka", "riz", "vétiver"],v:1},
+{i:"Gentle Fluidity Silver",m:"Maison Francis Kurkdjian",g:"U",f:["boise", "musque"],t:["genièvre", "coriandre", "muscade", "vanille", "ambre", "bois", "musc"],v:1},
+{i:"Amyris Homme",m:"Maison Francis Kurkdjian",g:"H",f:["boise", "aromatique"],t:["mandarine", "romarin", "safran", "amyris", "cèdre", "tonka", "iris"],v:1},
+{i:"Café Rose",m:"Tom Ford",g:"U",f:["floral", "epice"],t:["coriandre", "cardamome", "poivre", "safran", "rose", "café", "patchouli", "santal", "encens", "myrrhe", "vanille"],v:1},
+{i:"Grey Vetiver",m:"Tom Ford",g:"H",f:["boise", "frais"],t:["fleur d'oranger", "sauge", "pamplemousse", "muscade", "piment", "iris", "vétiver", "mousse de chêne", "ambre", "bois"],v:1},
+{i:"Costa Azzurra",m:"Tom Ford",g:"U",f:["aquatique", "boise"],t:["ambrette", "oud", "cardamome", "céleri", "bois flotté", "algues", "armoise", "lavande", "myrte", "genièvre", "citron", "mandarine", "chêne", "encens", "vanille", "vétiver", "mastic"],v:1},
+{i:"Noir de Noir",m:"Tom Ford",g:"U",f:["floral", "boise"],t:["safran", "truffe", "vanille", "patchouli", "oud", "crocus", "rose"],v:1},
+{i:"Gaïac 10",m:"Le Labo",g:"U",f:["boise", "musque"],t:["encens", "cèdre", "gaïac", "musc blanc"],v:1},
+{i:"Lys 41",m:"Le Labo",g:"F",f:["floral"],t:["agrumes", "tubéreuse", "lys", "jasmin", "bois", "musc", "vanille"],v:1},
+{i:"L'Ombre dans l'Eau",m:"Diptyque",g:"F",f:["floral", "frais"],t:["rose", "bourgeon de cassis", "feuille de cassis", "petitgrain"],v:1},
+{i:"Velvet Rose & Oud",m:"Jo Malone",g:"U",f:["floral", "boise"],t:["girofle", "rose", "oud", "praline"],v:1},
+{i:"Blackberry & Bay",m:"Jo Malone",g:"U",f:["fruite", "frais"],t:["mûre", "pamplemousse", "laurier", "notes florales", "vétiver", "cèdre"],v:1},
+{i:"Pomegranate Noir",m:"Jo Malone",g:"U",f:["fruite", "epice"],t:["grenade", "framboise", "prune", "poivre rose", "opoponax", "encens", "patchouli", "musc", "bois épicés"],v:1},
+{i:"Black Saffron",m:"Byredo",g:"U",f:["cuir", "epice"],t:["genièvre", "framboise", "pamplemousse", "violette", "rose", "safran", "vétiver", "cuir", "bois"],v:1},
+{i:"Super Cedar",m:"Byredo",g:"U",f:["boise", "musque"],t:["rose", "cèdre", "musc blanc", "vétiver"],v:1},
+{i:"Kalan",m:"Parfums de Marly",g:"H",f:["aromatique", "boise"],t:["orange sanguine", "poivre noir", "épices", "lavande", "fleur d'oranger", "santal", "mousse de chêne", "bois", "ambre", "tonka"],v:1},
+{i:"Sedley",m:"Parfums de Marly",g:"H",f:["frais", "aromatique"],t:["menthe", "bergamote", "pamplemousse", "citron", "géranium", "lavande", "romarin", "encens", "santal", "cèdre", "vétiver", "patchouli", "ambre gris"],v:1},
+{i:"Haltane",m:"Parfums de Marly",g:"H",f:["boise", "aromatique"],t:["bergamote", "poivre rose", "safran", "praline", "lavande", "sauge sclarée", "oud", "patchouli", "vétiver", "cuir"],v:1},
+{i:"Althaïr",m:"Parfums de Marly",g:"H",f:["gourmand", "ambre"],t:["bergamote", "mandarine", "élémi", "fleur d'oranger", "cannelle", "cardamome", "vanille", "gaïac", "praline"],v:1},
+{i:"Millésime Impérial",m:"Creed",g:"U",f:["frais", "aquatique"],t:["bergamote", "cassis", "feuille de violette", "iris", "notes marines", "cèdre", "musc", "santal"],v:1},
+{i:"Original Vetiver",m:"Creed",g:"U",f:["frais", "boise"],t:["citron", "notes vertes", "gingembre", "cyprès", "vétiver", "musc blanc"],v:1},
+{i:"Jubilation XXV",m:"Amouage",g:"H",f:["ambre", "boise"],t:["labdanum", "coriandre", "orange", "davana", "encens", "mûre", "miel", "laurier", "cannelle", "orchidée", "rose", "girofle", "gaïac", "patchouli", "opoponax", "myrrhe", "cèdre", "musc", "mousse de chêne", "ambre gris", "oud", "immortelle"],v:1},
+{i:"Oud for Greatness",m:"Initio",g:"U",f:["boise", "epice"],t:["oud", "lavande", "safran", "patchouli", "musc", "muscade"],v:1},
+{i:"Side Effect",m:"Initio",g:"U",f:["gourmand", "ambre"],t:["cannelle", "rhum", "tabac", "safran", "santal", "hédione", "vanille"],v:1},
+{i:"Rehab",m:"Initio",g:"U",f:["musque", "aromatique"],t:["bergamote", "lavande", "poivre noir", "cèdre", "patchouli", "santal", "hédione", "musc"],v:1},
+{i:"Imagination",m:"Louis Vuitton",g:"H",f:["frais", "epice"],t:["citron", "bergamote", "orange", "néroli", "gingembre", "cannelle", "thé noir", "ambre gris", "gaïac", "encens"],v:1},
+{i:"L'Immensité",m:"Louis Vuitton",g:"H",f:["frais", "ambre"],t:["gingembre", "pamplemousse", "sauge", "romarin", "labdanum", "ambre gris"],v:1},
+{i:"Attrape-Rêves",m:"Louis Vuitton",g:"F",f:["fruite", "floral"],t:["gingembre", "litchi", "bergamote", "rose", "pivoine", "cacao", "patchouli", "musc"],v:1},
+{i:"Afternoon Swim",m:"Louis Vuitton",g:"U",f:["frais"],t:["bergamote", "mandarine", "orange", "gingembre", "ambre gris"],v:1},
+{i:"Lipstick Rose",m:"Frédéric Malle",g:"F",f:["poudre", "floral"],t:["notes fruitées", "violette", "rose", "vanille", "vétiver", "musc blanc"],v:1},
+{i:"Vetiver Extraordinaire",m:"Frédéric Malle",g:"H",f:["boise"],t:["bergamote", "orange amère", "poivre rose", "muscade", "vétiver", "santal", "cèdre", "mousse de chêne", "myrrhe", "musc"],v:1},
+{i:"Lazy Sunday Morning",m:"Maison Margiela",g:"U",f:["musque", "floral"],t:["poire", "muguet", "aldéhydes", "iris", "rose", "fleur d'oranger", "patchouli", "ambrette", "musc blanc"],v:1},
+{i:"Coffee Break",m:"Maison Margiela",g:"U",f:["gourmand"],t:["café", "pomme", "citron", "lavande", "menthe", "fleur d'oranger", "lait", "santal", "cèdre"],v:1},
+{i:"Sailing Day",m:"Maison Margiela",g:"U",f:["aquatique", "frais"],t:["notes marines", "algues", "coriandre", "genièvre", "rose", "iris", "ambre gris"],v:1},
+{i:"Yum Pistachio Gelato 33",m:"Kayali",g:"F",f:["gourmand"],t:["pistache", "noisette", "bergamote", "rhum", "cardamome", "pêche", "muguet", "jasmin", "framboise", "pivoine", "poire", "crème fouettée", "guimauve", "barbe à papa", "cacao", "cèdre", "santal", "tonka"],v:1},
+{i:"Cheirosa 68",m:"Sol de Janeiro",g:"F",f:["fruite", "floral"],t:["fruit du dragon", "litchi", "jasmin", "notes marines", "hibiscus", "vanille", "musc"],v:1},
+{i:"Eclaire",m:"Lattafa",g:"F",f:["gourmand"],t:["caramel", "lait", "sucre", "fleurs blanches", "miel", "vanille", "praline", "musc"],v:1},
+{i:"Youth-Dew",m:"Estée Lauder",g:"F",f:["epice", "ambre"],t:["pêche", "bergamote", "orange", "aldéhydes", "rose", "ylang-ylang", "girofle", "cannelle", "baume du pérou", "baume de tolu", "patchouli", "ambre"],v:1},
+{i:"Aromatics Elixir",m:"Clinique",g:"F",f:["floral", "boise"],t:["géranium", "sauge sclarée", "camomille", "verveine", "jasmin", "rose", "tubéreuse", "ylang-ylang", "patchouli", "vétiver", "mousse de chêne"],v:1},
+{i:"Pleasures",m:"Estée Lauder",g:"F",f:["floral", "frais"],t:["violette", "freesia", "laurier-rose", "notes vertes", "rose", "lys", "muguet", "pivoine", "cèdre", "patchouli", "santal", "musc blanc"],v:1},
+{i:"Beautiful",m:"Estée Lauder",g:"F",f:["floral"],t:["rose", "mandarine", "lys", "tubéreuse", "fleur d'oranger", "muguet", "jasmin", "ylang-ylang", "santal", "vétiver", "ambre"],v:1},
+{i:"Lolita Lempicka",m:"Lolita Lempicka",g:"F",f:["gourmand", "floral"],t:["lierre", "réglisse", "anis étoilé", "cerise", "violette", "iris", "vanille", "praliné", "tonka", "vétiver", "musc"],v:1},
+{i:"Tommy Girl",m:"Tommy Hilfiger",g:"F",f:["floral", "frais"],t:["pomme", "mandarine", "cassis", "camélia", "rose", "lys", "chèvrefeuille", "menthe", "magnolia", "cèdre", "santal"],v:1},
+{i:"Dolce & Gabbana pour Homme",m:"Dolce & Gabbana",g:"H",f:["aromatique", "frais"],t:["citron", "bergamote", "mandarine", "lavande", "sauge sclarée", "cardamome", "estragon", "poivre", "tonka", "tabac"],v:1},
+{i:"Dahlia Divin",m:"Givenchy",g:"F",f:["floral", "fruite"],t:["prune", "jasmin", "patchouli", "vétiver", "santal"],v:1},
+{i:"Fantasy",m:"Britney Spears",g:"F",f:["gourmand", "fruite"],t:["litchi", "kiwi", "coing", "orchidée", "chocolat blanc", "jasmin", "gâteau", "bois", "iris", "musc"],v:1},
+{i:"Paco Rabanne pour Homme",m:"Paco Rabanne",g:"H",f:["aromatique", "boise"],t:["sauge sclarée", "romarin", "bois de rose", "laurier", "géranium", "lavande", "tonka", "miel", "mousse de chêne", "musc blanc", "ambre"],v:1},
+{i:"Only the Brave",m:"Diesel",g:"H",f:["cuir", "boise"],t:["citron", "mandarine", "violette", "coriandre", "cèdre", "cuir", "labdanum", "styrax", "ambre"],v:1},
+{i:"Tommy",m:"Tommy Hilfiger",g:"H",f:["frais", "aromatique"],t:["lavande", "menthe", "bergamote", "pamplemousse", "rose", "pomme", "canneberge", "ambre", "bois de coton", "érable", "épicéa"],v:1},
+{i:"Baiser Volé",m:"Cartier",g:"F",f:["floral"],t:["galbanum", "rose", "lys", "vanille"],v:1},
+{i:"Brit for Her",m:"Burberry",g:"F",f:["fruite", "gourmand"],t:["amande", "poire", "citron", "pivoine", "vanille", "acajou", "tonka", "ambre"],v:1},
+{i:"Black Aoud",m:"Montale",g:"U",f:["boise", "floral"],t:["citron", "mandarine", "oud", "safran", "rose", "patchouli", "cuir", "gaïac", "santal", "musc blanc"],v:1},
+{i:"Fakhar Black",m:"Lattafa",g:"H",f:["aromatique", "frais"],t:["pomme", "bergamote", "gingembre", "lavande", "sauge", "genièvre", "géranium", "tonka", "cèdre", "ambre", "vétiver"],v:1},
+{i:"This is Him!",m:"Zadig & Voltaire",g:"H",f:["boise", "epice"],t:["pamplemousse", "poivre noir", "géranium", "lavande", "épices", "vanille", "santal", "cèdre", "encens"],v:1},
+{i:"Versace Eros Parfum",m:"Versace",g:"H",f:["aromatique", "ambre"],t:["citron", "mandarine", "litsée citronnée", "élémi", "poivre noir", "rose", "géranium", "lavande", "sauge sclarée", "benjoin", "bois de cachemire", "patchouli", "vanille", "vétiver"],v:1},
+{i:"Chergui",m:"Serge Lutens",g:"U",f:["ambre", "gourmand"],t:["miel", "musc", "encens", "tabac", "foin", "ambre", "iris", "rose", "santal"],v:1},
+{i:"He Wood",m:"Dsquared2",g:"H",f:["boise", "aquatique"],t:["violette", "feuille de violette", "notes marines", "cèdre", "vétiver", "sapin baumier", "musc blanc", "ambre"],v:1},
+{i:"Ferragamo pour Homme",m:"Ferragamo",g:"H",f:["epice", "cuir"],t:["bois de rose", "cardamome", "cumin", "néroli", "jasmin", "rose", "macis", "iris", "cèdre", "vétiver", "cuir", "mousse de chêne"],v:1},
+{i:"Bvlgari pour Homme",m:"Bvlgari",g:"H",f:["frais", "musque"],t:["thé", "bergamote", "fleur d'oranger", "poivre rose", "cardamome", "coriandre", "rose", "gaïac", "santal", "musc", "ambre"],v:1},
+{i:"Girl of Now",m:"Elie Saab",g:"F",f:["gourmand", "floral"],t:["poire", "mandarine", "pistache", "jasmin", "magnolia", "amande", "lait d'amande", "patchouli", "tonka", "bois de cachemire"],v:1},
+{i:"Viva la Juicy",m:"Juicy Couture",g:"F",f:["gourmand", "fruite"],t:["mandarine", "baies sauvages", "jasmin", "chèvrefeuille", "gardénia", "ambre gris", "vanille", "caramel", "praline", "santal"],v:1},
+{i:"Fuel for Life Homme",m:"Diesel",g:"H",f:["fruite", "aromatique"],t:["anis étoilé", "pamplemousse", "héliotrope", "lavande", "immortelle", "bois", "framboise"],v:1},
+{i:"Fuel for Life Femme",m:"Diesel",g:"F",f:["fruite", "floral"],t:["mandarine", "poivre rose", "cassis", "jasmin", "patchouli", "musc"],v:1}
+];
+
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9°]+/g," ").trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+{const h=waHref("Bonjour ! J'ai vu ton site de parfums et j'aimerais passer commande.");$("fab").href=h;$("fab").innerHTML=WAI+"Commander";$("navwa").href=h}
+
+const ALL=[...CAT.map(p=>({...p,cat:1})),...REF];
+const cnt={};ALL.forEach(p=>p.t.forEach(x=>cnt[x]=(cnt[x]||0)+1));
+const NOTES=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,"fr"));
+
+const st={ref:null,genre:"",fams:new Set(),notes:new Set(),nq:""};
+let store;try{store=localStorage}catch(e){}
+try{const s=JSON.parse(store?.getItem("conseil")||"null");if(s){st.genre=s.genre||"";(s.fams||[]).forEach(x=>FAM[x]&&st.fams.add(x));(s.notes||[]).forEach(x=>cnt[x]&&st.notes.add(x));st.ref=ALL.find(p=>p.i===s.ref&&p.m===s.refm&&(!s.refg||p.g===s.refg))||null}}catch(e){}
+const save=()=>{try{store?.setItem("conseil",JSON.stringify({genre:st.genre,fams:[...st.fams],notes:[...st.notes],ref:st.ref?.i,refm:st.ref?.m,refg:st.ref?.g}))}catch(e){}};
+
+const NG=[["bergamote","bigarade","citron","citron vert","mandarine","orange","orange sanguine","pamplemousse","néroli","petit-grain","agrumes"],
+["jasmin","tubéreuse","fleur d'oranger","gardénia","ylang-ylang","néroli","fleurs blanches","muguet","magnolia","lys"],
+["rose","pivoine","géranium","violette","iris","fleurs"],
+["framboise","fraise","cassis","cerise","groseille","mûre","fruits rouges"],
+["pêche","abricot","prune","poire","pomme","fruits"],
+["cèdre","santal","vétiver","bois","bois de cachemire","gaïac","bois de rose","bouleau","oud","cyprès","pin","sapin"],
+["patchouli","mousse de chêne","vétiver"],
+["encens","myrrhe","benjoin","opoponax","ciste","élémi","résines","baume de tolu","baume du pérou","styrax"],
+["vanille","tonka","caramel","praliné","miel","cassonade","coumarine","crème","panna cotta"],
+["cacao","chocolat","café","praliné"],["amande","pistache","tonka"],
+["cannelle","cardamome","poivre","poivre rose","muscade","safran","gingembre","piment","épices","poivre du sichuan","anis","anis étoilé","réglisse"],
+["ambre","ambre gris","ambrette","musc"],["notes marines","sel","algues"],
+["lavande","romarin","sauge","menthe","basilic","thym","estragon","laurier","herbes"],
+["tabac","cuir","daim","rhum","cognac"]];
+const wt=(p,k)=>p.w?p.w[k]||0:(p.t.includes(k)?1:0);
+function near(p,k){let r=0;NG.forEach(g=>{if(g.includes(k))g.forEach(x=>{if(x!==k)r=Math.max(r,wt(p,x))})});return r}
+function score(p,S=st){
+ const wf=new Map(),wn=new Map();
+ if(S.ref){S.ref.f.forEach(x=>wf.set(x,1));S.ref.t.forEach(x=>wn.set(x,1))}
+ S.fams.forEach(x=>wf.set(x,(wf.get(x)||0)+1.5));
+ S.notes.forEach(x=>wn.set(x,(wn.get(x)||0)+1.5));
+ let m=0,u=0,sf=[],sn=[];
+ wf.forEach((w,k)=>{u+=2*w*w;if(p.f.includes(k)){m+=2*w;sf.push(k)}});
+ wn.forEach((w,k)=>{u+=w*w;const pw=wt(p,k);if(pw){m+=w*pw;sn.push(k)}else{const r=near(p,k);if(r)m+=w*r*.35}});
+ const it=2*p.f.length+p.t.reduce((a,x)=>a+wt(p,x)**2,0);
+ if(!it)return{p,s:0,exact:false,sf,sn};
+ let s=u?m/Math.sqrt(u*it):0;
+ const exact=S.ref&&S.ref.i===p.i&&S.ref.m===p.m&&S.ref.g===p.g;
+ return{p,s:exact?1:s,exact,sf,sn};
+}
+
+function okGenre(p){if(p.g==="E")return st.genre==="E";return!st.genre||p.g===st.genre||(p.g==="U"&&st.genre!=="E")}
+
+function cardHTML(r,k){
+ const p=r.p,pc=r.exact?100:Math.min(99,Math.round(100*Math.sqrt(r.s)));
+ const lab=r.exact?"Même inspiration":pc>=75?"Très proche":pc>=55?"Proche":"À découvrir";
+ const why=r.exact?"C'est la version inspirée du parfum que tu as cité.":
+  (r.sf.length||r.sn.length)?"En commun : "+[...r.sf.map(x=>FAM[x].toLowerCase()),...r.sn].map(x=>"<b>"+esc(x)+"</b>").join(", "):"";
+ return `<div class="card${k?"":" top"}">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p></div><div class="side"><div class="ring" style="--p:${pc}"><span>${pc}%</span></div><div class="lab">${lab}</div>${favBtn(p)}</div></div>${famHTML(p)}<p class="why">${why}</p>${p.v?'<div class="ok">Notes vérifiées</div>':""}<div class="foot">${priceHTML(p)}<div class="btns">${waBtn(p)}${shareBtn(p)}</div></div></div></div>`;
+}
+
+function render(){
+ // sélecteurs
+ $("genre").innerHTML=[["","Tous"],["F","Femme"],["H","Homme"],["U","Mixte"],["E","Enfant"]].map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${st.genre===k}">${v}</button>`).join("");
+ $("fams").innerHTML=Object.entries(FAM).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${st.fams.has(k)}">${dot(k)}${v}</button>`).join("");
+ const q=norm(st.nq);
+ const shown=NOTES.filter(n=>st.notes.has(n)||(q?norm(n).includes(q):NOTES.indexOf(n)<24));
+ $("notes").innerHTML=shown.map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${st.notes.has(n)}">${esc(n)}</button>`).join("")||`<span class="hint">Aucune note trouvée.</span>`;
+ $("refbox").innerHTML=st.ref?`<div class="ref"><span><b>${esc(st.ref.i)}</b> · ${esc(st.ref.m)}<br>${st.ref.t.map(esc).join(", ")}</span><button type="button" id="unref">Retirer</button></div>`:"";
+
+ // résultats
+ const any=st.ref||st.fams.size||st.notes.size;
+ if(!any){$("rhint").textContent="Choisis au moins un critère pour voir les parfums les plus proches.";$("out").innerHTML=`<p class="empty">Par exemple : cite « Flowerbomb » ou sélectionne « Gourmand » et « vanille ».</p>`}
+ else{
+  const rs=CAT.filter(okGenre).map(p=>score(p)).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,5);
+  $("rhint").textContent=rs.length?"Classés du plus proche au moins proche.":"";
+  $("out").innerHTML=rs.length?rs.map(cardHTML).join(""):`<p class="empty">Aucun parfum ne correspond encore. Essaie une autre famille ou retire le filtre « Pour qui ».</p>`;
+ }
+ renderCat();renderFavs();renderAI();renderQuiz();renderGifts();save();
+}
+
+function renderFavs(){
+ const list=CAT.filter(p=>FAVS.has(key(p)));
+ $("nfav").textContent=list.length?"("+list.length+")":"";
+ $("favgrid").innerHTML=list.length?list.map(catCard).join(""):`<p class="empty">Aucun favori pour l'instant. Touche le cœur d'un parfum, dans tes suggestions ou dans le catalogue.</p>`;
+ $("copyfav").hidden=!list.length;$("favwa").hidden=!list.length;
+ $("favwa").href=waHref("Bonjour ! Je voudrais commander ces parfums :\n"+list.map(p=>`- ${num(p.n)} ${p.i} (${G[p.g]})`).join("\n")+"\nQuels formats me conseilles-tu ?");
+}
+let dbRef=null;
+function saveFavs(){try{localStorage.setItem("favs",JSON.stringify([...FAVS]))}catch(e){}}
+function toggleFav(k){
+ const on=!FAVS.has(k);on?FAVS.add(k):FAVS.delete(k);saveFavs();
+ if(dbRef){const d=dbRef.doc("f"+k.replace(/[^A-Za-z0-9]/g,"_"));(on?d.set({k}):d.delete()).catch(()=>{})}
+}
+(async()=>{
+ try{
+  const [db,user]=await Promise.all([window.claude?.use("db"),window.claude?.use("user")]);
+  if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  dbRef=db.collection("data/users/"+id);
+  const snap=await dbRef.get();
+  let added=false;
+  snap.docs.forEach(d=>{const k=d.data()?.k;if(typeof k==="string"&&CAT.some(p=>key(p)===k)&&!FAVS.has(k)){FAVS.add(k);added=true}});
+  // envoie les favoris locaux qui manquent en ligne
+  const online=new Set(snap.docs.map(d=>d.data()?.k));
+  FAVS.forEach(k=>{if(!online.has(k))dbRef.doc("f"+k.replace(/[^A-Za-z0-9]/g,"_")).set({k}).catch(()=>{})});
+  if(added){saveFavs();render()}
+ }catch(e){}
+})();
+
+// ---- quiz ----
+const QZ=[
+ {q:"Quel genre de parfum cherches-tu ?",o:[
+  ["Plutôt féminin","Féminins et mixtes",{g:"F"}],
+  ["Plutôt masculin","Masculins et mixtes",{g:"H"}],
+  ["Peu importe","Je veux tout voir",{g:""}]]},
+ {q:"Pour quelle saison ?",o:[
+  ["L'été","Léger, rafraîchissant",{f:["frais","aquatique","fruite"],t:["citron","bergamote","notes marines"]}],
+  ["Le printemps","Fleuri, lumineux",{f:["floral","fruite","poudre"],t:["rose","jasmin","pivoine"]}],
+  ["L'automne","Boisé, enveloppant",{f:["boise","epice","cuir"],t:["cèdre","santal","patchouli"]}],
+  ["L'hiver","Chaud, ambré, gourmand",{f:["ambre","gourmand","epice"],t:["vanille","tonka","ambre"]}]]},
+ {q:"Quelle ambiance te ressemble ?",o:[
+  ["Douce et réconfortante","Comme un pull en cachemire",{f:["gourmand","musque"],t:["vanille","musc","tonka"]}],
+  ["Fraîche et pleine d'énergie","Comme une douche au réveil",{f:["frais","aromatique"],t:["menthe","pamplemousse","lavande"]}],
+  ["Élégante et florale","Comme un bouquet chic",{f:["floral","poudre"],t:["iris","rose","fleur d'oranger"]}],
+  ["Mystérieuse et intense","Comme une soirée aux bougies",{f:["ambre","boise","cuir"],t:["oud","encens","cuir"]}]]},
+ {q:"Tu le portes surtout…",o:[
+  ["Tous les jours","Discret, facile",{f:["frais","musque"],t:["musc","bergamote"]}],
+  ["Au travail","Propre et élégant",{f:["aromatique","boise"],t:["iris","cèdre","vétiver"]}],
+  ["En soirée","Il doit se remarquer",{f:["ambre","epice"],t:["safran","cannelle","patchouli"]}],
+  ["Pour un rendez-vous","Séduisant",{f:["gourmand","floral"],t:["vanille","jasmin","tubéreuse"]}]]},
+ {q:"Et côté gourmandise ?",o:[
+  ["Vanille et caramel","Le sucré qui fait craquer",{f:["gourmand"],t:["vanille","caramel","praliné"]}],
+  ["Café et chocolat","Un peu d'amertume",{f:["gourmand"],t:["café","cacao","chocolat"]}],
+  ["Fruits","Pêche, poire, fruits rouges",{f:["fruite"],t:["pêche","poire","framboise","cassis"]}],
+  ["Pas de sucré","Plutôt sec et net",{f:["boise","aromatique","frais"],t:["vétiver","cèdre","citron"]}]]}
+];
+const QG=[
+ {q:"À qui veux-tu l'offrir ?",o:[
+  ["Ma chérie, ma compagne","Un parfum qui fait craquer",{g:"F",f:["floral","gourmand"],t:["rose","vanille","jasmin"],who:"elle"}],
+  ["Mon chéri, mon compagnon","Séduisant, avec du caractère",{g:"H",f:["boise","ambre"],t:["vanille","cèdre","ambre"],who:"lui"}],
+  ["Ma mère ou une femme de la famille","Élégant et rassurant",{g:"F",f:["floral","poudre"],t:["iris","rose","fleur d'oranger"],who:"elle",fete:"meres"}],
+  ["Mon père ou un homme de la famille","Un classique facile à porter",{g:"H",f:["aromatique","boise"],t:["lavande","cèdre","bergamote"],who:"lui",fete:"peres"}],
+  ["Une amie","Une valeur sûre",{g:"F",safe:1,who:"elle"}],
+  ["Un ami","Une valeur sûre",{g:"H",safe:1,who:"lui"}],
+  ["Un enfant","Doux et léger",{g:"E",who:"enfant"}],
+  ["Je ne sais pas trop","Un parfum mixte qui plaît à tous",{g:"",mix:1,safe:1}]]},
+ {q:"Pour quelle occasion ?",o:[
+  ["Noël","Chaleureux, à offrir sous le sapin",{occ:"noel",f:["ambre","gourmand"]}],
+  ["La Saint-Valentin","Séduction et douceur",{occ:"valentin",f:["gourmand","floral"],t:["vanille","rose"]}],
+  ["Fête des mères ou des pères","Pour dire merci",{occ:"fete"}],
+  ["Un anniversaire","Pour marquer le coup",{occ:"anniv"}],
+  ["Sans occasion","Juste pour faire plaisir",{safe:1}]]},
+ {q:"Comment décrirais-tu son style ?",o:[
+  ["Élégant et classique","Chic, soigné",{f:["floral","poudre","boise"],t:["iris","cèdre"]}],
+  ["Sportif et nature","Simple, plein d'énergie",{f:["frais","aquatique","aromatique"],t:["citron","notes marines","menthe"]}],
+  ["Glamour, aime sortir","Ne passe pas inaperçu",{f:["ambre","epice"],t:["safran","patchouli","oud"]}],
+  ["Doux et cocooning","Plaid, bougies, douceur",{f:["gourmand","musque"],t:["vanille","musc","tonka"]}],
+  ["Je ne sais pas","Je te laisse choisir",{safe:1}]]},
+ {q:"Qu'est-ce que cette personne aime sentir ?",o:[
+  ["Les fleurs","Rose, jasmin, fleur d'oranger",{f:["floral"],t:["rose","jasmin","fleur d'oranger"]}],
+  ["Le sucré et les fruits","Vanille, pêche, fruits rouges",{f:["gourmand","fruite"],t:["vanille","pêche","framboise"]}],
+  ["Le frais et le propre","Agrumes, notes marines",{f:["frais","aquatique"],t:["bergamote","citron","musc"]}],
+  ["Le boisé et l'épicé","Cèdre, santal, épices",{f:["boise","epice"],t:["santal","cèdre","poivre"]}],
+  ["Je ne sais pas","Aucune idée",{safe:1}]]},
+ {q:"Quel est ton budget ?",o:[
+  ["Petit plaisir","Format 15 ml, de 11,90 € à 22,90 €",{fmt:"s"}],
+  ["Joli cadeau","Format 30 ml, à partir de 18 €",{fmt:"m"}],
+  ["Grand cadeau","Grand flacon 50 ou 70 ml, à partir de 35 €",{fmt:"l"}]]}
+];
+const SAFE=new Set([...GIFTS_SAFE()]);
+function GIFTS_SAFE(){return["122|F","42|F","118|U","94|H","38|H","131|F","117|U","55|F","1|H","30|H","51|F","7|F"]}
+let qz={mode:"",i:0,a:[]};
+const QS=()=>qz.mode==="gift"?QG:QZ;
+function pickFmt(p,f){const k=Object.keys(p.p).map(Number).sort((a,b)=>a-b);if(!k.length)return null;
+ let v=f==="s"?k[0]:f==="m"?(k.find(x=>x>=25&&x<=30)||k.find(x=>x>15)||k[0]):k[k.length-1];return[v,p.p[v]]}
+function whyHTML(r,ctx){
+ const fam=r.sf.slice(0,2).map(x=>FAM[x].split(" /")[0].toLowerCase()),nt=r.sn.slice(0,3);
+ let t=fam.length?fam.join(" et "):"";
+ if(nt.length)t+=(t?", avec ":"Avec ")+nt.join(", ");
+ if(!t)t="une valeur sûre, appréciée du plus grand nombre";
+ const extra=ctx.occ?` Il fait partie de la sélection ${ctx.occ}.`:"";
+ return `<p class="gwhy"><b>Pourquoi ${ctx.who==="lui"?"pour lui":ctx.who==="elle"?"pour elle":ctx.who==="enfant"?"pour cet enfant":"ce choix"} :</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))}.${extra}</p>`;
+}
+function giftCard(r,ctx){
+ const p=r.p,f=pickFmt(p,ctx.fmt);
+ const msg=`Bonjour ! Je voudrais offrir le parfum ${num(p.n)} (${p.m==="Chogan"?p.i:"inspiré de "+p.i}, ${G[p.g]})${f?" en "+f[0]+" ml":""}${ctx.occT?" pour "+ctx.occT:""}. C'est pour un cadeau !`;
+ return `<div class="card">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}</div>${favBtn(p)}</div>${famHTML(p)}${notesHTML(p)}${whyHTML(r,ctx)}<div class="foot">${f?`<p class="fmt">Format conseillé : <b>${f[0]} ml · ${eur(f[1])}</b></p>`:""}<a class="wa" href="${esc(waHref(msg))}">${WAI}Commander</a></div></div></div>`;
+}
+function renderQuiz(){
+ const el=$("qz");
+ if(!qz.mode){
+  el.innerHTML=`<p class="qq">C'est pour qui ?</p><div class="opts qmode"><button type="button" data-qmode="me"><b>Pour moi</b><span>5 questions sur tes goûts</span></button><button type="button" data-qmode="gift"><b>Pour offrir</b><span>Tu ne sais pas quoi offrir ? Décris la personne, je trouve le parfum.</span></button></div>`;
+  return;
+ }
+ const L=QS();
+ if(qz.i<L.length){
+  const Q=L[qz.i];
+  el.innerHTML=`<div class="qprog">${L.map((_,k)=>`<i class="${k<=qz.i?"on":""}"></i>`).join("")}</div><p class="hint">${qz.mode==="gift"?"Idée cadeau · ":""}Question ${qz.i+1} sur ${L.length}</p><p class="qq">${Q.q}</p><div class="opts">${Q.o.map((o,k)=>`<button type="button" data-qa="${k}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join("")}</div><div class="qnav"><button type="button" class="reset" id="qback">${qz.i?"Question précédente":"Changer de quiz"}</button></div>`;
+  return;
+ }
+ const P={ref:null,fams:[],notes:[]};let g="",safe=0,mix=0,occ="",fete="",who="",fmt="m";
+ qz.a.forEach((k,i)=>{const v=L[i].o[k][2];if("g" in v)g=v.g;(v.f||[]).forEach(x=>P.fams.push(x));(v.t||[]).forEach(x=>P.notes.push(x));
+  safe+=v.safe||0;mix+=v.mix||0;if(v.occ)occ=v.occ;if(v.fete)fete=v.fete;if(v.who)who=v.who;if(v.fmt)fmt=v.fmt});
+ if(occ==="fete")occ=fete||(g==="H"?"peres":"meres");
+ const G1=GIFTS.find(x=>x.k===occ),inOcc=new Set(G1?G1.n:[]);
+ const ok=p=>g==="E"?p.g==="E":p.g!=="E"&&(!g||p.g===g||p.g==="U");
+ const rs=CAT.filter(ok).map(p=>{const r=score(p,P);const k=key(p);let b=0;
+   if(qz.mode==="gift"){if(inOcc.has(k))b+=.07;if(SAFE.has(k))b+=.025*safe;if(mix&&p.g==="U")b+=.06}
+   r.s=Math.sqrt(Math.max(r.s,0))+b;return r}).filter(r=>r.s>0||g==="E").sort((a,b)=>b.s-a.s).slice(0,4);
+ const head=qz.mode==="gift"?"Mes idées cadeaux":"Ta sélection";
+ const sub=qz.mode==="gift"?"Les 4 parfums que j'offrirais à ta place, avec le format qui colle à ton budget.":"Les 4 parfums qui collent le mieux à tes réponses.";
+ const ctx={who,fmt,occ:G1?G1.t:"",occT:G1?({noel:"Noël",valentin:"la Saint-Valentin",meres:"la fête des mères",peres:"la fête des pères",anniv:"un anniversaire"})[G1.k]||"":""};
+ el.innerHTML=`<div class="qres"><div class="qprog">${L.map(()=>'<i class="on"></i>').join("")}</div><p class="qq">${head}</p><p class="hint">${sub}</p><div class="grid">${rs.map(r=>qz.mode==="gift"?giftCard(r,ctx):catCard(r.p)).join("")}</div><div class="qnav"><button type="button" class="reset" id="qagain">Recommencer</button></div></div>`;
+}
+
+// ---- idées cadeaux ----
+const GIFTS=[
+ {k:"noel",t:"Noël",d:"Des parfums chaleureux, ambrés et gourmands, parfaits sous le sapin.",m:[11,12],date:[12,25],n:["117|U","118|U","55|F","42|F","1|H","30|H"]},
+ {k:"valentin",t:"Saint-Valentin",d:"Des parfums de séduction, et l'édition Love en flacon cœur.",m:[1,2],date:[2,14],n:["LOVE22|F","LOVE24|F","LOVE25|F","131|F","89|F","111|U","16|H","140|H"]},
+ {k:"meres",t:"Fête des mères",d:"De grands floraux élégants qu'elle gardera longtemps.",m:[3,4,5],n:["7|F","24|F","51|F","115|F","98|F","85|F"]},
+ {k:"peres",t:"Fête des pères",d:"Des classiques masculins frais ou boisés, faciles à porter.",m:[6],n:["38|H","94|H","22|H","48|H","2|H","136|H"]},
+ {k:"anniv",t:"Anniversaire",d:"Les valeurs sûres que l'on offre sans se tromper.",m:[7,8,9,10],n:["122|F","42|F","118|U","94|H","38|H","131|F"]},
+ {k:"enfant",t:"Naissance et enfants",d:"Des parfums doux pensés pour les plus petits.",m:[],n:["045|E","058|E","059|E"]},
+ {k:"budget",t:"Petit budget",d:"La recharge 15 ml dès 11,90 € : idéale pour faire découvrir un parfum.",m:[],n:["55|F","42|F","11|F","1|H","38|H","61|H"]}
+];
+const mo=new Date().getMonth()+1;
+let gk=(GIFTS.find(x=>x.m.includes(mo))||GIFTS[0]).k;
+function renderGifts(){
+ $("gtabs").innerHTML=GIFTS.map(x=>`<button type="button" data-gift="${x.k}" aria-pressed="${gk===x.k}">${x.t}</button>`).join("");
+ const x=GIFTS.find(y=>y.k===gk);
+ let when="";
+ if(x.date){const now=new Date();let d=new Date(now.getFullYear(),x.date[0]-1,x.date[1]);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setFullYear(d.getFullYear()+1);const j=Math.round((d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);when=j===0?"C'est aujourd'hui !":`Dans ${j} jour${j>1?"s":""}`}
+ const list=x.n.map(k=>CAT.find(p=>key(p)===k)).filter(Boolean);
+ $("gbody").innerHTML=`<div class="gift-intro"><div><h3>${x.t}</h3><p>${x.d}</p></div><div class="when">${when}</div></div><div class="grid">${list.map(catCard).join("")}</div>`;
+}
+
+
+// ---- conseil en langage libre, sans connexion ----
+const sing=w=>w.length>3&&/[sx]$/.test(w)?w.slice(0,-1):w;
+const KW=new Map();
+function kw(words,acts,label){words.split("|").forEach(w=>{const k=norm(w).split(" ").map(sing).join(" ");if(!KW.has(k))KW.set(k,[]);KW.get(k).push({a:acts,l:label})})}
+// notes du catalogue
+{const seen=new Set();ALL.forEach(p=>p.t.forEach(x=>{if(seen.has(x)||["bois","fleurs","fruits","épices","herbes","résines"].includes(x))return;seen.add(x);kw(x,[{t:x}],x)}))}
+kw("floral|fleur|fleuri|fleurie|bouquet",[{f:"floral"}],"floral");
+kw("fruite|fruitee|fruit|fruits rouges",[{f:"fruite"}],"fruité");
+kw("boise|boisee|bois",[{f:"boise"},{t:"santal",w:.5},{t:"cèdre",w:.5}],"boisé");
+kw("ambre|ambree|oriental|orientale",[{f:"ambre"}],"ambré");
+kw("frais|fraiche|fraicheur|agrume|hesperide|pétillant|petillant",[{f:"frais"}],"frais");
+kw("citronne|citronnee|acidule|acidulee",[{f:"frais"},{t:"citron"},{t:"bergamote",w:.6}],"citronné");
+kw("aquatique|marin|marine|mer|ocean|plage|iode|ozonique",[{f:"aquatique"},{t:"notes marines"}],"marin");
+kw("aromatique|herbe|herbace|vert|verte",[{f:"aromatique"}],"aromatique");
+kw("epice|epicee|epices|chaud|chaude",[{f:"epice"}],"épicé");
+kw("gourmand|gourmande|sucre|sucree|dessert|patisserie|bonbon|vanille|vanillee",[{f:"gourmand"},{t:"vanille",w:.6}],"gourmand");
+kw("caramel|caramelise",[{f:"gourmand"},{t:"caramel"}],"caramel");
+kw("chocolat|chocolate",[{f:"gourmand"},{t:"chocolat"},{t:"cacao"}],"chocolat");
+kw("musc|musque|musquee|propre|savon|savonneux|linge|peau|seconde peau",[{f:"musque"},{t:"musc"}],"musqué");
+kw("poudre|poudree|talc|cosmetique|rouge a levre",[{f:"poudre"},{t:"iris",w:.6}],"poudré");
+kw("cuir|cuire|daim",[{f:"cuir"},{t:"cuir"}],"cuir");
+kw("doux|douce|reconfortant|cocooning|cocon|cosy|cocon",[{f:"gourmand",w:.6},{f:"musque"},{t:"musc",w:.6},{t:"vanille",w:.5}],"doux");
+kw("leger|legere|discret|discrete|subtil|subtile",[{f:"frais",w:.7},{f:"musque",w:.7}],"léger");
+kw("intense|puissant|puissante|sillage|tenace|qui tient|qui se remarque|fort",[{f:"ambre",w:.7},{f:"boise",w:.6}],"intense");
+kw("sensuel|sensuelle|sexy|seduisant|seduisante|seduction|envoutant|envoutante",[{f:"ambre"},{f:"gourmand",w:.6},{t:"vanille",w:.5}],"séduisant");
+kw("elegant|elegante|chic|classe|raffine|raffinee|sophistique",[{f:"floral",w:.6},{f:"poudre",w:.7},{t:"iris",w:.6}],"élégant");
+kw("mysterieux|mysterieuse|sombre|nuit",[{f:"ambre"},{f:"boise",w:.6},{t:"encens",w:.6},{t:"oud",w:.6}],"mystérieux");
+kw("ete|estival|estivale|chaleur|vacance|soleil|solaire",[{f:"frais"},{f:"aquatique",w:.7},{f:"fruite",w:.6},{t:"citron",w:.6},{t:"bergamote",w:.6}],"l'été");
+kw("hiver|hivernal|froid|noel",[{f:"ambre"},{f:"gourmand",w:.7},{f:"epice",w:.6},{t:"vanille",w:.5},{t:"tonka",w:.5}],"l'hiver");
+kw("automne",[{f:"boise"},{f:"epice",w:.7},{t:"patchouli",w:.5}],"l'automne");
+kw("printemps|printanier",[{f:"floral"},{f:"fruite",w:.6},{t:"pivoine",w:.5},{t:"muguet",w:.5}],"le printemps");
+kw("travail|bureau|boulot|reunion|pro|professionnel",[{f:"aromatique",w:.6},{f:"frais",w:.6},{f:"musque",w:.6},{t:"iris",w:.4}],"le travail");
+kw("soir|soiree|sortie|sortir|boite|club",[{f:"ambre"},{f:"epice",w:.7}],"le soir");
+kw("rendez vous|date|rencard|saint valentin|amoureux",[{f:"gourmand",w:.7},{f:"ambre",w:.7},{t:"vanille",w:.5}],"un rendez-vous");
+kw("sport|sportif|sportive|salle",[{f:"frais"},{f:"aquatique",w:.7}],"le sport");
+kw("quotidien|tous les jours|tout les jours|journee",[{f:"frais",w:.6},{f:"musque",w:.6}],"tous les jours");
+kw("mariage|ceremonie",[{f:"floral"},{t:"fleur d'oranger",w:.6}],"un mariage");
+kw("femme|elle|maman|mere|copine|fille|soeur|epouse|feminin|feminine|compagne|chérie|cherie|grand mere|mamie|tante|amie|belle mere",[{g:"F"}],"");
+kw("homme|lui|papa|pere|copain|mari|fils|frere|masculin|compagnon|cheri|grand pere|papi|oncle|ami|beau pere",[{g:"H"}],"");
+kw("mixte|unisexe|partager|tout le monde",[{g:"U"}],"");
+kw("enfant|bebe|kid|ado|naissance",[{g:"E"}],"");
+const COMMONN=new Set("rouge libre paris chance classique nomade flower cloud man eternity perfect fame hero signature explorer joy gentleman wanted legend dolce flora coco happy noa aura ani yara asad allure miracle euphoria obsession irresistible romance poison twilly valentina amo goddess phantom eros hugo devotion scandal manifesto si dune k y q".split(" "));
+const NEG=new Set(["pas","pa","san","sans","aucun","aucune","deteste","horreur","evite","eviter","ni","jamai"]);
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
+const KW1=[...KW.keys()].filter(k=>!k.includes(" ")&&k.length>=5);
+const STOPW=new Set("comme cherche quelque chose pour parfum adore aime aimerai aimerais plutot truc avec envie odeur sentir sente porte porter offrir cadeau besoin faire voudrai voudrais femme homme mere pere frere soeur belle beau bonne bonjour merci".split(" ").map(sing));
+function parseAsk(q){
+ const nq=norm(q),tk=nq.split(" ").filter(Boolean).map(sing);
+ const P={ref:null,fams:new Map(),notes:new Map(),no:new Set(),noF:new Set()};let g="",labels=[],neg=-1,ref=null,refLen=0,refPos=new Set();
+ // parfum connu cité
+ const pad=" "+nq+" ";
+ {const qt=nq.split(" ");const CUE=new Set(["comme","style","genre","type","aime","adore","porte","ressemble","proche","facon","equivalent","dupe","sent"]);
+  ALL.forEach(p=>{if(!p.t.length)return;const nt=ntok(p.i);if(!nt.length)return;
+   const bt=ntok(p.m);const pos=nt.map(w=>qt.findIndex(q=>q===w||(w.length>=5&&q.length>=5&&lev(q,w)<=1)));
+   if(pos.some(x=>x<0))return;
+   const L=nt.reduce((a,w,k)=>a+(qt[pos[k]]===w?2:1)*w.length,0)+(p.cat?.5:0);if(L<=refLen)return;
+   const brand=bt.some(w=>w.length>=3&&qt.includes(w));
+   if(nt.length===1&&nt[0].length<3&&!brand)return;
+   const cue=qt.slice(Math.max(0,pos[0]-3),pos[0]).some(w=>CUE.has(w));
+   if(nt.length===1&&COMMONN.has(nt[0])&&!brand&&!cue)return;
+   ref=p;refLen=L;refPos=new Set(pos)})}
+ for(let i=0;i<tk.length;i++){
+  if(refPos.has(i))continue;
+  if(NEG.has(tk[i])){neg=i;continue}
+  if(tk[i]==="mai"||tk[i]==="mais"||tk[i]==="et")neg=-1;
+  let hit=null,len=0;
+  for(let k=3;k>=1&&!hit;k--){const ph=tk.slice(i,i+k).join(" ");if(KW.has(ph)){hit=KW.get(ph);len=k}}
+  if(!hit&&tk[i].length>=6&&!STOPW.has(tk[i])){const c=KW1.find(k=>lev(k,tk[i])<=1);if(c){hit=KW.get(c);len=1}}
+  if(!hit)continue;
+  const negated=neg>=0&&i-neg<=3;
+  hit.forEach(({a,l})=>{a.forEach(x=>{
+   if(x.g){if(!negated&&!g)g=x.g;return}
+   if(negated){if(x.f&&!x.w)P.noF.add(x.f);if(x.t&&!x.w)P.no.add(x.t);return}
+   if(x.f)P.fams.set(x.f,Math.max(P.fams.get(x.f)||0,x.w||1));
+   if(x.t)P.notes.set(x.t,Math.max(P.notes.get(x.t)||0,x.w||1));
+  });if(l)labels.push((negated?"pas ":"")+l)});
+  i+=len-1;
+ }
+ if(ref&&!g)g=ref.g==="U"?"":ref.g;
+ return{P,g,labels:[...new Set(labels)],ref};
+}
+function localAsk(q){
+ const {P,g,labels,ref}=parseAsk(q);
+ if(!P.fams.size&&!P.notes.size&&!ref&&!P.no.size&&!P.noF.size&&g!=="E")return{say:"Je n'ai pas reconnu de critère dans ta demande. Essaie avec une note (vanille, rose, citron…), une saison, une occasion, ou le nom d'un parfum que tu aimes.",picks:[]};
+ const soft=new Set([...P.noF].filter(f=>P.fams.has(f)));soft.forEach(f=>P.fams.delete(f));
+ const S={ref,fams:[],notes:[]};
+ // score() attend des listes : on répète selon le poids
+ P.fams.forEach((w,k)=>{S.fams.push(k);if(w>=1)S.fams.push(k)});P.notes.forEach((w,k)=>{S.notes.push(k);if(w>=1)S.notes.push(k)});
+ const ok=p=>g==="E"?p.g==="E":p.g!=="E"&&(!g||p.g===g||(p.g==="U"&&g!=="U"));
+ const onlyNo=!P.fams.size&&!P.notes.size&&!ref;
+ const rs=CAT.filter(ok).filter(p=>p.f.length||p.t.length).map(p=>{const r=score(p,S);if(onlyNo)r.s=p.t.some(x=>P.no.has(x))||p.f.some(x=>P.noF.has(x))?0:(SAFE.has(key(p))?.5:.1+(p.v?.05:0));
+   if(p.t.some(x=>P.no.has(x)))r.s*=.35;if(p.f.some(x=>P.noF.has(x)))r.s*=p.f.some(x=>soft.has(x))?.8:.4;if(g&&p.g===g)r.s*=1.1;if(g==="E"&&!r.s)r.s=.01;return r}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,4);
+ const who={F:"pour femme",H:"pour homme",U:"mixte",E:"pour enfant"}[g]||"";
+ const lb=labels.filter(l=>!labels.includes("pas "+l)&&l!=="pas sucre"&&l!=="sucre");
+ const crit=[...(ref?["proche de "+ref.i]:[]),...lb,...(who?[who]:[])];
+ const say=onlyNo&&rs.length?`J'ai retenu : ${crit.join(", ")}. Voici des valeurs sûres de mon catalogue qui respectent ça. Dis-m'en plus (une note, une saison, une occasion) pour affiner.`:rs.length?`J'ai retenu : ${crit.join(", ")}. Voici ${rs.length>1?"les "+rs.length+" parfums":"le parfum"} de mon catalogue qui ${rs.length>1?"y correspondent":"y correspond"} le mieux.`:"Je n'ai pas trouvé de parfum qui corresponde. Essaie de reformuler ta demande.";
+ const picks=rs.map(r=>{let why="";
+  if(r.exact)why="C'est la version de mon catalogue inspirée de ce parfum.";
+  else if(r.p.g==="E"&&!r.sf.length&&!r.sn.length)why="Pensé pour les enfants, tout en douceur.";
+  else if(onlyNo)why="Une valeur sûre, aux notes de "+(r.p.L?r.p.L[1]:r.p.t).slice(0,3).join(", ")+".";
+  else{const fam=r.sf.map(x=>FAM[x].split(" /")[0].toLowerCase()),nt=r.sn.slice(0,4);
+   const hn=nt.length?nt:(r.p.L?r.p.L[1]:r.p.t).slice(0,3);
+   why=(fam.length?"Il est "+fam.slice(0,2).join(" et "):"Il se rapproche de ta demande")+(hn.length?(nt.length?", avec ":" (notes : ")+hn.join(", ")+(nt.length?"":")"):"")+".";
+   if(ref&&!r.exact)why+=` Proche de ${ref.i} à ${Math.min(99,Math.round(Math.sqrt(score(r.p,{ref,fams:[],notes:[]}).s)*100))} %.`}
+  return{p:r.p,why}});
+ return{say,picks};
+}
+
+// ---- assistant IA ----
+let sample=null,aiState={busy:false,say:"",picks:[],err:""};
+const QP=["Un parfum frais pour l'été","Un cadeau pour ma mère qui adore les fleurs","Vanillé mais pas trop sucré","Un parfum d'homme pour le soir, boisé"];
+function renderAI(){
+ const o=$("aiout");if(!o)return;
+ if(aiState.busy){o.innerHTML=`<p class="say wait">${esc(aiState.say||"Je regarde dans le catalogue…")}</p>`;return}
+ if(aiState.err){o.innerHTML=`<p class="say">${esc(aiState.err)}</p>`;return}
+ if(!aiState.picks.length&&!aiState.say){o.innerHTML=`<p class="say">Écris ta demande à gauche, ou touche un exemple. Je te propose jusqu'à 4 parfums du catalogue, avec la raison de chaque choix.</p>`;return}
+ o.innerHTML=`<p class="say">${esc(aiState.say)}</p>`+aiState.picks.map(({p,why})=>`<div class="card">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}</div>${favBtn(p)}</div>${famHTML(p)}<p class="why">${esc(why)}</p><div class="foot">${priceHTML(p)}<div class="btns">${waBtn(p)}${shareBtn(p)}</div></div></div></div>`).join("");
+}
+async function ask(q){
+ q=(q||"").trim();if(!q||aiState.busy)return;
+ if(!sample){const r=localAsk(q);aiState={busy:false,say:r.say,picks:r.picks,err:""};renderAI();return}
+ aiState={busy:true,say:"",picks:[],err:""};$("ask").disabled=true;renderAI();
+ const lines=CAT.filter(p=>p.f.length||p.t.length).map(p=>[p.n,G[p.g],p.i+" ("+p.m+")",p.f.map(x=>FAM[x]).join("/"),(p.L?"tête: "+p.L[0].join(", ")+"; cœur: "+p.L[1].join(", ")+"; fond: "+p.L[2].join(", "):p.t.join(", "))].join(" | ")).join("\n");
+ const prompt=`Tu es la conseillère d'un distributeur indépendant de parfums d'inspiration olfactive. Un client écrit sa demande. Choisis dans le CATALOGUE ci-dessous (et seulement là) les 2 à 4 parfums qui y répondent le mieux. Si le client cite un parfum connu absent du catalogue, appuie-toi sur ses notes connues pour trouver les plus proches. Les parfums « Mixte » conviennent aussi bien à un homme qu'à une femme : propose-les aussi quand le client demande un parfum d'homme ou de femme. Tutoie le client, sois chaleureuse et concrète, en français, sans inventer de prix ni de promesse.
+
+Réponds uniquement en JSON : {"reponse":"2 ou 3 phrases","choix":[{"n":"numéro exact","g":"Femme|Homme|Mixte|Enfant","raison":"une phrase qui cite les notes"}]}
+
+CATALOGUE (numéro | pour | parfum d'inspiration | familles | notes) :
+${lines}
+
+DEMANDE DU CLIENT :
+${q.slice(0,600)}`;
+ try{
+  const r=await sample.json(prompt,{modelTier:"default"});
+  const gk=Object.fromEntries(Object.entries(G).map(([k,v])=>[v,k]));
+  const picks=(Array.isArray(r?.choix)?r.choix:[]).map(c=>{const p=CAT.find(x=>x.n===String(c?.n)&&(!c?.g||x.g===gk[c.g]))||CAT.find(x=>x.n===String(c?.n));return p&&{p,why:String(c?.raison||"")}}).filter(Boolean).slice(0,4);
+  if(!picks.length)throw new Error("vide");
+  aiState={busy:false,say:String(r?.reponse||""),picks,err:""};
+ }catch(e){
+  const l=localAsk(q);aiState={busy:false,say:l.say,picks:l.picks,err:""};
+ }
+ $("ask").disabled=false;renderAI();
+}
+$("qps").innerHTML=QP.map(q=>`<button type="button" class="qp" data-q="${esc(q)}">${esc(q)}</button>`).join("");renderAI();
+(async()=>{try{sample=await window.claude?.use("sample")}catch(e){}})();
+
+let cfam="",cg="";
+function renderCat(){
+ $("cg").innerHTML=[["","Tous"],["F","Femme"],["H","Homme"],["U","Mixte"],["E","Enfant"]].map(([k,v])=>`<button type="button" data-cg="${k}" aria-pressed="${cg===k}">${v}</button>`).join("");
+ $("cf").innerHTML=[["","Toutes"],...Object.entries(FAM)].filter(([k])=>!k||CAT.some(p=>p.f.includes(k))).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${cfam===k}">${k?dot(k):""}${v}</button>`).join("");
+ const q=norm($("cq").value);
+ const list=[...CAT].sort((a,b)=>(+a.n||1e4)-(+b.n||1e4)).filter(p=>(!cg||p.g===cg||(p.g==="U"&&(cg==="F"||cg==="H")))&&(!cfam||p.f.includes(cfam))&&(!q||norm([p.n,p.i,p.m,G[p.g],...p.t].join(" ")).includes(q)));
+ $("count").textContent=list.length+" parfum"+(list.length>1?"s":"");
+ $("grid").innerHTML=list.map(catCard).join("")||`<p class="empty">Aucun parfum ne correspond.</p>`;
+ fold();
+}
+let catOpen=false;
+function fold(){
+ const g=$("grid"),items=[...g.children],cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length);
+ items.forEach((c,i)=>c.style.display=!catOpen&&i>=cols?"none":"");
+ const rest=items.length-cols;
+ $("more").hidden=rest<=0;
+ $("more").textContent=catOpen?"Voir moins":`Voir plus (${rest} autre${rest>1?"s":""} parfum${rest>1?"s":""})`;
+}
+const foldObs=new ResizeObserver(()=>fold());foldObs.observe($("grid"));
+function catCard(p){
+ return `<div class="card">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}</div>${favBtn(p)}</div>${famHTML(p)}${notesHTML(p)}${p.v?'<div class="ok">Notes vérifiées</div>':""}<div class="foot">${priceHTML(p)}<div class="btns">${waBtn(p)}${shareBtn(p)}</div></div></div></div>`;
+}
+
+const NSTOP=new Set(["de","du","des","la","le","les","l","d","by","pour","parfum","eau","the","et","edp","edt"]);
+const ntok=x=>norm(x).split(" ").filter(w=>w&&!NSTOP.has(w));
+function tokSim(q,w){if(q===w)return 3;if(q.length>=2&&w.startsWith(q))return 2;if(q.length>=4&&w.length>=4&&lev(q,w)<=1)return 1.5;if(q.length>=6&&w.includes(q))return 1.5;return 0}
+function findPerf(text,max){
+ const qt=ntok(text);if(!qt.length)return[];
+ return ALL.filter(p=>p.t.length).map(p=>{const nt=ntok(p.i),bt=ntok(p.m),all=[...nt,...bt];let sc=0,cov=0;
+  for(const q of qt){let b=0;for(const w of all)b=Math.max(b,tokSim(q,w));if(!b)return null;sc+=b}
+  nt.forEach(w=>{if(qt.some(q=>tokSim(q,w)>=2))cov++});
+  return{p,sc:sc+(cov===nt.length?2:0)+(p.cat?.5:0)}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,max).map(x=>x.p);
+}
+function suggest(){
+ const q=norm($("perf").value);
+ if(!q){$("sugg").innerHTML="";return}
+ const m=findPerf($("perf").value+(/adventus/.test(q)?" aventus":""),8);
+ $("sugg").innerHTML=m.length?m.map(p=>`<button type="button" data-r="${ALL.indexOf(p)}">${esc(p.i)} · ${esc(p.m)}${p.cat?" · "+G[p.g]:""}</button>`).join(""):`<span class="hint">Je ne trouve pas ce parfum dans ma liste. Choisis plutôt ce que tu aimes dedans (familles et notes ci-dessous), ou décris-le avec tes mots dans le conseiller juste au-dessus : « vanillé et boisé », « frais et fruité »…</span>`;
+}
+
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("perf").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=$("sugg").querySelector("button");if(b)b.click()}});
+$("perf").addEventListener("input",suggest);
+$("nq").addEventListener("input",e=>{st.nq=e.target.value;render()});
+$("cq").addEventListener("input",renderCat);
+document.addEventListener("click",e=>{
+ const ql=e.target.closest("a[data-qmode]");if(ql){qz={mode:ql.dataset.qmode,i:0,a:[]};renderQuiz()}
+ const b=e.target.closest("button");if(!b)return;
+ const d=b.dataset;
+ if("g" in d)st.genre=d.g;
+ else if(d.f){st.fams.has(d.f)?st.fams.delete(d.f):st.fams.add(d.f)}
+ else if(d.n){st.notes.has(d.n)?st.notes.delete(d.n):st.notes.add(d.n)}
+ else if(d.r){st.ref=ALL[+d.r];$("perf").value="";$("sugg").innerHTML=""}
+ else if(b.id==="unref")st.ref=null;
+ else if(b.id==="reset"){st.ref=null;st.genre="";st.fams.clear();st.notes.clear();st.nq="";$("nq").value="";$("perf").value="";$("sugg").innerHTML=""}
+ else if("c" in d){cfam=d.c;renderCat();return}
+ else if("cg" in d){cg=d.cg;renderCat();return}
+ else if(d.fav){toggleFav(d.fav)}
+ else if(d.qa){qz.a[qz.i]=+d.qa;qz.i++;renderQuiz();const t=$("qz").getBoundingClientRect().top;if(t<80)window.scrollBy({top:t-90,behavior:"instant"});return}
+ else if(b.id==="qback"){if(qz.i)qz.i--;else qz={mode:"",i:0,a:[]};renderQuiz();return}
+ else if(b.id==="qagain"){qz={mode:"",i:0,a:[]};renderQuiz();return}
+ else if(d.qmode){qz={mode:d.qmode,i:0,a:[]};renderQuiz();return}
+ else if(d.gift){gk=d.gift;renderGifts();return}
+ else if(b.id==="more"){catOpen=!catOpen;fold();if(!catOpen)$("catalogue").scrollIntoView({block:"start"});return}
+ else if(d.q){$("aq").value=d.q;ask(d.q);return}
+ else if(b.id==="ask"){ask($("aq").value);return}
+ else if(b.id==="copyfav"){
+  const t="Bonjour, voici mes parfums préférés :\n"+CAT.filter(p=>FAVS.has(key(p))).map(p=>`- ${num(p.n)} ${p.i} (${G[p.g]})`).join("\n");
+  (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>$("copied").textContent="Liste copiée : colle-la dans ton message.",()=>$("copied").textContent="Copie impossible ici : note les numéros ci-dessous.");return}
+ else return;
+ render();
+});
+
+// démarre avec un exemple pour montrer le principe
+if(!st.ref&&!st.fams.size&&!st.notes.size&&!(store&&store.getItem("conseil")))st.ref=REF[0];
+
+
+render();
+}
+</script>
+</body>
+</html>
