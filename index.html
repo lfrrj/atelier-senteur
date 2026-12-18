@@ -206,14 +206,16 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3
 <div id="gate" role="alert"><div class="in"><h1>À bientôt&nbsp;!</h1><p>Ton accès au site est terminé.</p><p>Pour revenir, scanne à nouveau le QR code.</p><p class="b">L'Atelier Senteurs · Distributeur indépendant</p></div></div>
 <script>
 (function(){
-  var DUREE=90*60*1000,K="as_acces",now=Date.now(),t=0;
+  var DUREE=90*60*1000,K="as_acces",now=Date.now(),t=0,u,a=null;
   try{
-    var u=new URL(location.href),a=u.searchParams.get("acces");
+    u=new URL(location.href);a=u.searchParams.get("acces");
     if(a==="qr"||a==="ami"){localStorage.setItem(K,String(now));u.searchParams.delete("acces");history.replaceState(null,"",u.pathname+u.search+u.hash);}
     t=+localStorage.getItem(K)||0;
   }catch(e){t=now}
+  function stat(p){try{new Image().src="https://lfrrj.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+"&rnd="+Math.random().toString(36).slice(2)}catch(e){}}
   function check(){if(!t||Date.now()-t>DUREE){document.documentElement.classList.add("locked");return true}return false}
-  if(!check()){var i=setInterval(function(){if(check())clearInterval(i)},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});}
+  var fin=check();stat(a==="qr"?"/scan-qr":a==="ami"?"/lien-partage":fin?"/acces-termine":"/retour");
+  if(!fin){var i=setInterval(function(){if(check())clearInterval(i)},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});}
 })();
 </script>
 <nav><b>L'Atelier <i>Senteurs</i></b><div><a href="#conseil">Conseil</a><a href="#quiz">Quiz &amp; cadeaux</a><a href="#infos">Infos</a><a href="#catalogue">Catalogue</a><a href="#favoris">Favoris <span id="nfav"></span></a><a href="https://wa.me/33630657043" class="cta" id="navwa">Commander</a></div></nav>
