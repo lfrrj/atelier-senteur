@@ -417,8 +417,9 @@ const SHAPES=[
  'M14 26h36l6 12v52q0 8-8 8H16q-8 0-8-8V38z',
  'M8 34q0-8 8-8h32q8 0 8 8v56q0 8-8 8H16q-8 0-8-8z',
  'M32 26c16 0 26 16 26 36s-10 36-26 36S6 82 6 62s10-36 26-36z'];
+let BID=0;
 function bottle(p){
- const c1=COL[p.f[0]]||"#d9a46e",c2=COL[p.f[1]]||c1,id="b"+String(p.n).replace(/\W/g,"")+p.g;
+ const c1=COL[p.f[0]]||"#d9a46e",c2=COL[p.f[1]]||c1,id="b"+(++BID);
  const sh=SHAPES[(parseInt(p.n,10)||p.i.length)%3];
  return `<svg viewBox="0 0 64 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect x="22" y="4" width="20" height="16" rx="3" fill="#d9a46e"/><rect x="26" y="18" width="12" height="8" fill="#b88550"/><path d="${sh}" fill="url(#${id})"/><rect x="13" y="40" width="5" height="44" rx="2.5" fill="#fff" opacity=".35"/><rect x="16" y="54" width="32" height="18" rx="2" fill="#fffaf6" opacity=".92"/><text x="32" y="67" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="10" fill="#3b0d1f">${esc(/^\d/.test(p.n)?p.n:p.n.slice(0,4))}</text></svg>`;
 }
@@ -1225,7 +1226,7 @@ function whyHTML(r,ctx){
  let t=fam.length?fam.join(" et "):"";
  if(nt.length)t+=(t?", avec ":"Avec ")+nt.join(", ");
  if(!t)t="une valeur sûre, appréciée du plus grand nombre";
- const extra=ctx.occ?` Il fait partie de la sélection ${ctx.occ}.`:"";
+ const extra=ctx.occ&&ctx.inOcc?.has(key(r.p))?` Il fait partie de la sélection ${ctx.occ}.`:"";
  return `<p class="gwhy"><b>Pourquoi ${ctx.who==="lui"?"pour lui":ctx.who==="elle"?"pour elle":ctx.who==="enfant"?"pour cet enfant":"ce choix"} :</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))}.${extra}</p>`;
 }
 function giftCard(r,ctx){
@@ -1256,7 +1257,7 @@ function renderQuiz(){
    r.s=Math.sqrt(Math.max(r.s,0))+b;return r}).filter(r=>r.s>0||g==="E").sort((a,b)=>b.s-a.s).slice(0,4);
  const head=qz.mode==="gift"?"Mes idées cadeaux":"Ta sélection";
  const sub=qz.mode==="gift"?"Les 4 parfums que j'offrirais à ta place, avec le format qui colle à ton budget.":"Les 4 parfums qui collent le mieux à tes réponses.";
- const ctx={who,fmt,occ:G1?G1.t:"",occT:G1?({noel:"Noël",valentin:"la Saint-Valentin",meres:"la fête des mères",peres:"la fête des pères",anniv:"un anniversaire"})[G1.k]||"":""};
+ const ctx={who,fmt,inOcc,occ:G1?G1.t:"",occT:G1?({noel:"Noël",valentin:"la Saint-Valentin",meres:"la fête des mères",peres:"la fête des pères",anniv:"un anniversaire"})[G1.k]||"":""};
  el.innerHTML=`<div class="qres"><div class="qprog">${L.map(()=>'<i class="on"></i>').join("")}</div><p class="qq">${head}</p><p class="hint">${sub}</p><div class="grid">${rs.map(r=>qz.mode==="gift"?giftCard(r,ctx):catCard(r.p)).join("")}</div><div class="qnav"><button type="button" class="reset" id="qagain">Recommencer</button></div></div>`;
 }
 
@@ -1323,7 +1324,7 @@ kw("femme|elle|maman|mere|copine|fille|soeur|epouse|feminin|feminine|compagne|ch
 kw("homme|lui|papa|pere|copain|mari|fils|frere|masculin|compagnon|cheri|grand pere|papi|oncle|ami|beau pere",[{g:"H"}],"");
 kw("mixte|unisexe|partager|tout le monde",[{g:"U"}],"");
 kw("enfant|bebe|kid|ado|naissance",[{g:"E"}],"");
-const COMMONN=new Set("rouge libre paris chance classique nomade flower cloud man eternity perfect fame hero signature explorer joy gentleman wanted legend dolce flora coco happy noa aura ani yara asad allure miracle euphoria obsession irresistible romance poison twilly valentina amo goddess phantom eros hugo devotion scandal manifesto si dune k y q".split(" "));
+const COMMONN=new Set("rouge libre paris chance classique nomade flower cloud man eternity perfect fame hero signature explorer joy gentleman wanted legend dolce flora coco happy noa aura ani yara asad allure miracle euphoria obsession irresistible romance poison twilly valentina amo goddess phantom eros hugo devotion scandal manifesto si dune k y q noir belle beau blanche male one".split(" "));
 const NEG=new Set(["pas","pa","san","sans","aucun","aucune","deteste","horreur","evite","eviter","ni","jamai"]);
 function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
 const KW1=[...KW.keys()].filter(k=>!k.includes(" ")&&k.length>=5);
@@ -1334,13 +1335,14 @@ function parseAsk(q){
  // parfum connu cité
  const pad=" "+nq+" ";
  {const qt=nq.split(" ");const CUE=new Set(["comme","style","genre","type","aime","adore","porte","ressemble","proche","facon","equivalent","dupe","sent"]);
-  ALL.forEach(p=>{if(!p.t.length)return;const nt=ntok(p.i);if(!nt.length)return;
-   const bt=ntok(p.m);const pos=nt.map(w=>qt.findIndex(q=>q===w||(w.length>=5&&q.length>=5&&lev(q,w)<=1)));
+  ALL.forEach(p=>{if(!p.t.length)return;const nt=[...new Set(ntok(p.i))];if(!nt.length)return;
+   const bt=ntok(p.m);const pos=nt.map(w=>qt.findIndex(q=>q===w||(w.length>=5&&q.length>=5&&!KW.has(sing(q))&&lev(q,w)<=1)));
    if(pos.some(x=>x<0))return;
-   const L=nt.reduce((a,w,k)=>a+(qt[pos[k]]===w?2:1)*w.length,0)+(p.cat?.5:0);if(L<=refLen)return;
+   const L=nt.reduce((a,w,k)=>a+(qt[pos[k]]===w?2:1)*w.length,0)+(p.cat?.5:0)-.1*(norm(p.i).split(" ").length-nt.length);if(L<=refLen)return;
    const brand=bt.some(w=>w.length>=3&&qt.includes(w));
    if(nt.length===1&&nt[0].length<3&&!brand)return;
    const cue=qt.slice(Math.max(0,pos[0]-3),pos[0]).some(w=>CUE.has(w));
+   if(nt.length===1&&KW.has(nt[0])&&!brand)return;
    if(nt.length===1&&COMMONN.has(nt[0])&&!brand&&!cue)return;
    ref=p;refLen=L;refPos=new Set(pos)})}
  for(let i=0;i<tk.length;i++){
@@ -1365,7 +1367,7 @@ function parseAsk(q){
 }
 function localAsk(q){
  const {P,g,labels,ref}=parseAsk(q);
- if(!P.fams.size&&!P.notes.size&&!ref&&!P.no.size&&!P.noF.size&&g!=="E")return{say:"Je n'ai pas reconnu de critère dans ta demande. Essaie avec une note (vanille, rose, citron…), une saison, une occasion, ou le nom d'un parfum que tu aimes.",picks:[]};
+ if(!P.fams.size&&!P.notes.size&&!ref&&!P.no.size&&!P.noF.size&&!g)return{say:"Je n'ai pas reconnu de critère dans ta demande. Essaie avec une note (vanille, rose, citron…), une saison, une occasion, ou le nom d'un parfum que tu aimes.",picks:[]};
  const soft=new Set([...P.noF].filter(f=>P.fams.has(f)));soft.forEach(f=>P.fams.delete(f));
  const S={ref,fams:[],notes:[]};
  // score() attend des listes : on répète selon le poids
@@ -1397,7 +1399,7 @@ function renderAI(){
  const o=$("aiout");if(!o)return;
  if(aiState.busy){o.innerHTML=`<p class="say wait">${esc(aiState.say||"Je regarde dans le catalogue…")}</p>`;return}
  if(aiState.err){o.innerHTML=`<p class="say">${esc(aiState.err)}</p>`;return}
- if(!aiState.picks.length&&!aiState.say){o.innerHTML=`<p class="say">Écris ta demande à gauche, ou touche un exemple. Je te propose jusqu'à 4 parfums du catalogue, avec la raison de chaque choix.</p>`;return}
+ if(!aiState.picks.length&&!aiState.say){o.innerHTML=`<p class="say">Écris ta demande ou touche un exemple. Je te propose jusqu'à 4 parfums du catalogue, avec la raison de chaque choix.</p>`;return}
  o.innerHTML=`<p class="say">${esc(aiState.say)}</p>`+aiState.picks.map(({p,why})=>`<div class="card">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}</div>${favBtn(p)}</div>${famHTML(p)}<p class="why">${esc(why)}</p><div class="foot">${priceHTML(p)}<div class="btns">${waBtn(p)}${shareBtn(p)}</div></div></div></div>`).join("");
 }
 async function ask(q){
