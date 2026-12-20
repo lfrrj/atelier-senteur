@@ -1469,7 +1469,7 @@ function findPerf(text,max){
  return ALL.filter(p=>p.t.length).map(p=>{const nt=ntok(p.i),bt=ntok(p.m),all=[...nt,...bt];let sc=0,cov=0;
   for(const q of qt){let b=0;for(const w of all)b=Math.max(b,tokSim(q,w));if(!b)return null;sc+=b}
   nt.forEach(w=>{if(qt.some(q=>tokSim(q,w)>=2))cov++});
-  return{p,sc:sc+(cov===nt.length?2:0)+(p.cat?.5:0)}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,max).map(x=>x.p);
+  return{p,sc:sc+(cov===nt.length?2:0)+(p.cat?.5:0)-.01*norm(p.i).split(" ").length}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,max).map(x=>x.p);
 }
 function suggest(){
  const q=norm($("perf").value);
@@ -1478,6 +1478,8 @@ function suggest(){
  $("sugg").innerHTML=m.length?m.map(p=>`<button type="button" data-r="${ALL.indexOf(p)}">${esc(p.i)} · ${esc(p.m)}${p.cat?" · "+G[p.g]:""}</button>`).join(""):`<span class="hint">Je ne trouve pas ce parfum dans ma liste. Choisis plutôt ce que tu aimes dedans (familles et notes ci-dessous), ou décris-le avec tes mots dans le conseiller juste au-dessus : « vanillé et boisé », « frais et fruité »…</span>`;
 }
 
+// genre réglé tout seul selon le parfum cité (un mixte montre tout)
+const refGenre=p=>p&&p.g!=="U"?p.g:"";
 $("f").addEventListener("submit",e=>e.preventDefault());
 $("perf").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=$("sugg").querySelector("button");if(b)b.click()}});
 $("perf").addEventListener("input",suggest);
@@ -1490,8 +1492,8 @@ document.addEventListener("click",e=>{
  if("g" in d)st.genre=d.g;
  else if(d.f){st.fams.has(d.f)?st.fams.delete(d.f):st.fams.add(d.f)}
  else if(d.n){st.notes.has(d.n)?st.notes.delete(d.n):st.notes.add(d.n)}
- else if(d.r){st.ref=ALL[+d.r];$("perf").value="";$("sugg").innerHTML=""}
- else if(b.id==="unref")st.ref=null;
+ else if(d.r){st.ref=ALL[+d.r];st.genre=refGenre(st.ref);$("perf").value="";$("sugg").innerHTML=""}
+ else if(b.id==="unref"){if(st.genre===refGenre(st.ref))st.genre="";st.ref=null}
  else if(b.id==="reset"){st.ref=null;st.genre="";st.fams.clear();st.notes.clear();st.nq="";$("nq").value="";$("perf").value="";$("sugg").innerHTML=""}
  else if("c" in d){cfam=d.c;renderCat();return}
  else if("cg" in d){cg=d.cg;renderCat();return}
@@ -1512,7 +1514,7 @@ document.addEventListener("click",e=>{
 });
 
 // démarre avec un exemple pour montrer le principe
-if(!st.ref&&!st.fams.size&&!st.notes.size&&!(store&&store.getItem("conseil")))st.ref=REF[0];
+if(!st.ref&&!st.fams.size&&!st.notes.size&&!(store&&store.getItem("conseil"))){st.ref=REF[0];st.genre=refGenre(st.ref)}
 
 
 render();
