@@ -470,7 +470,7 @@ html.standalone .inst{display:none!important}
   var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   btn.addEventListener("click",function(){
     if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}
-    st.innerHTML=ios?(/CriOS|FxiOS|EdgiOS/.test(ua)?"<li>Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>":"<li>En bas de Safari, touche <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Fais défiler et choisis <b>Sur l'écran d'accueil</b>.</li><li>Touche <b>Ajouter</b>.</li>")
+    st.innerHTML=ios?(/CriOS|FxiOS|EdgiOS/.test(ua)?"<li>Pour avoir la belle icône, ouvre ce site dans <b>Safari</b> (sur iPhone, les autres navigateurs n'affichent qu'une lettre).</li><li>Dans Safari, touche <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>":"<li>En bas de Safari, touche <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Fais défiler et choisis <b>Sur l'écran d'accueil</b>.</li><li>Touche <b>Ajouter</b>.</li>")
       :"<li>Ouvre le menu du navigateur (les <b>trois points</b> en haut à droite).</li><li>Choisis <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'application</b>.</li><li>Confirme avec <b>Ajouter</b>.</li>";
     dlg.classList.add("on")});
   document.getElementById("instOk").addEventListener("click",function(){dlg.classList.remove("on")});
