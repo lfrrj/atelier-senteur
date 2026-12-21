@@ -5,6 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conseiller parfums</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#3b0d1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atelier Senteurs">
 <meta name="claude:search" content="Site d'un distributeur indépendant de parfums d'inspiration olfactive, avec environ 140 références, leurs notes et leurs prix. Le visiteur cite un parfum qu'il aime, choisit des familles olfactives et des notes, et le site recommande les parfums les plus proches du catalogue avec un pourcentage de proximité. Style parfumerie de luxe, bordeaux profond et rose poudré, nature morte de flacons illustrée, catalogue filtrable en bas de page, replié sur une ligne avec un bouton « Voir plus ». Une section explique les atouts des parfums (concentration, prix, fabrication). Un quiz en 5 questions, des idées cadeaux par fête et un bouton de commande par WhatsApp complètent le site. Un assistant IA répond aux demandes écrites librement et chaque parfum peut être mis en favori. Aussi appelé conseiller olfactif, quiz parfum ou trouveur de parfum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -194,16 +201,33 @@ footer .go{margin-top:8px}
 @media(prefers-reduced-motion:no-preference){.ring{transition:background .3s}}
 
 #gate{display:none}
-html.locked body>*:not(#gate){display:none!important}
+html.locked body>*:not(#gate):not(#scan){display:none!important}
 html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3b0d1f;color:#f5e8e8;align-items:center;justify-content:center;text-align:center;padding:32px}
 #gate .in{max-width:420px}
 #gate h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:#f0cc96;font-size:2.4rem;margin:0 0 14px}
 #gate p{font-family:Jost,system-ui,sans-serif;font-size:1.05rem;line-height:1.55;margin:0 0 10px}
 #gate .b{color:#c8aab4;font-size:.9rem;margin-top:22px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 26px;border-radius:999px;border:0;background:#f0cc96;color:#3b0d1f;font:600 1rem Jost,system-ui,sans-serif;cursor:pointer}
+#scan{display:none;position:fixed;inset:0;z-index:10000;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#fff;font-family:Jost,system-ui,sans-serif}
+#scan.on{display:flex}
+#scan .vf{position:relative;width:min(80vw,360px);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#111}
+#scan video{width:100%;height:100%;object-fit:cover;display:block}
+#scan .vf:after{content:"";position:absolute;inset:14%;border:3px solid #f0cc96;border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+#scan p{margin:0;max-width:340px;line-height:1.5}
+#scan .err{color:#f0cc96;min-height:1.5em}
+#scan .lnk{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:6px}
+#instDlg{display:none;position:fixed;inset:0;z-index:9000;background:rgba(20,4,10,.6);align-items:flex-end;justify-content:center;padding:16px}
+#instDlg.on{display:flex}
+#instDlg .in{background:#fff;color:#2a0a15;border-radius:20px;padding:24px;max-width:420px;width:100%;font-family:Jost,system-ui,sans-serif;line-height:1.55}
+#instDlg h3{margin:0 0 10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem}
+#instDlg ol{margin:0 0 16px;padding-left:20px}
+#instDlg button{border:0;background:#3b0d1f;color:#fff;border-radius:999px;padding:10px 22px;font:600 .95rem Jost,system-ui,sans-serif;cursor:pointer}
+html.standalone .inst{display:none!important}
 </style>
 </head>
 <body>
-<div id="gate" role="alert"><div class="in"><h1>À bientôt&nbsp;!</h1><p>Ton accès au site est terminé.</p><p>Pour revenir, scanne à nouveau le QR code.</p><p class="b">L'Atelier Senteurs · Distributeur indépendant</p></div></div>
+<div id="gate" role="alert"><div class="in"><h1>À bientôt&nbsp;!</h1><p>Ton accès au site est terminé.</p><p>Pour revenir, scanne à nouveau le QR code.</p><button type="button" class="gbtn" id="scanBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Scanner le QR code</button><p class="b">L'Atelier Senteurs · Distributeur indépendant</p></div></div>
+<div id="scan" role="dialog" aria-label="Scanner le QR code"><p>Vise le QR code de la carte</p><div class="vf"><video id="scanV" playsinline muted></video></div><p class="err" id="scanErr"></p><button type="button" class="lnk" id="scanPhoto">Prendre une photo du QR code à la place</button><input type="file" id="scanFile" accept="image/*" capture="environment" hidden><button type="button" class="gbtn" id="scanClose" style="background:none;color:#fff;border:1.5px solid rgba(255,255,255,.4)">Annuler</button></div>
 <script>
 (function(){
   var DUREE=90*60*1000,K="as_acces",now=Date.now(),t=0,u,a=null;
@@ -214,8 +238,34 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3
   }catch(e){t=now}
   function stat(p){try{new Image().src="https://lfrrj.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+"&rnd="+Math.random().toString(36).slice(2)}catch(e){}}
   function check(){if(!t||Date.now()-t>DUREE){document.documentElement.classList.add("locked");return true}return false}
+  window.__acces=function(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}stat("/scan-appli");location.reload()};
+  if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("standalone");
   var fin=check();stat(a==="qr"?"/scan-qr":a==="ami"?"/lien-partage":fin?"/acces-termine":"/retour");
   if(!fin){var i=setInterval(function(){if(check())clearInterval(i)},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});}
+})();
+(function(){
+  var box=document.getElementById("scan"),v=document.getElementById("scanV"),err=document.getElementById("scanErr"),file=document.getElementById("scanFile"),stream=null,run=false,cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true}),det=null,jsq=null;
+  var OK=/lfrrj\.github\.io\/atelier-senteur\/?\?(?:[^#]*&)?acces=qr(?:&|#|$)/;
+  function loadJsqr(){return jsq||(jsq=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="jsqr.js";sc.onload=function(){res(window.jsQR)};sc.onerror=rej;document.head.appendChild(sc)}))}
+  function found(txt){if(!txt)return false;if(OK.test(txt)){stop();window.__acces();return true}err.textContent="Ce n'est pas le bon QR code. Vise celui de la carte L'Atelier Senteurs.";return false}
+  function stop(){run=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}box.classList.remove("on")}
+  function decodeFrom(src,w,h){cv.width=w;cv.height=h;cx.drawImage(src,0,0,w,h);var d=cx.getImageData(0,0,w,h);var r=window.jsQR&&jsQR(d.data,w,h,{inversionAttempts:"attemptBoth"});return r&&r.data}
+  function tick(){if(!run)return;
+    if(v.readyState>=2&&v.videoWidth){
+      if(det){det.detect(v).then(function(c){if(run&&c.length)found(c[0].rawValue)}).catch(function(){});}
+      else if(window.jsQR){var w=v.videoWidth,h=v.videoHeight,k=Math.min(1,640/Math.max(w,h));var t=decodeFrom(v,Math.round(w*k),Math.round(h*k));if(t&&found(t))return}
+    }
+    setTimeout(tick,250)}
+  function open(){err.textContent="";box.classList.add("on");
+    if("BarcodeDetector" in window){try{det=new BarcodeDetector({formats:["qr_code"]})}catch(e){det=null}}
+    if(!det)loadJsqr().catch(function(){});
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){err.textContent="La caméra n'est pas disponible ici : prends une photo du QR code.";return}
+    navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false}).then(function(s){stream=s;v.srcObject=s;v.play();run=true;tick()}).catch(function(){err.textContent="La caméra est refusée. Autorise-la, ou prends une photo du QR code."})}
+  document.getElementById("scanBtn").addEventListener("click",open);
+  document.getElementById("scanClose").addEventListener("click",stop);
+  document.getElementById("scanPhoto").addEventListener("click",function(){file.click()});
+  file.addEventListener("change",function(){var f=file.files&&file.files[0];if(!f)return;err.textContent="Lecture…";
+    loadJsqr().then(function(){var img=new Image();img.onload=function(){var k=Math.min(1,1200/Math.max(img.width,img.height));var t=decodeFrom(img,Math.round(img.width*k),Math.round(img.height*k));URL.revokeObjectURL(img.src);file.value="";if(!t){err.textContent="Je n'arrive pas à lire le QR code sur cette photo. Réessaie de plus près.";return}found(t)};img.src=URL.createObjectURL(f)}).catch(function(){err.textContent="Lecture impossible, vérifie ta connexion."})});
 })();
 </script>
 <nav><b>L'Atelier <i>Senteurs</i></b><div><a href="#conseil">Conseil</a><a href="#quiz">Quiz &amp; cadeaux</a><a href="#infos">Infos</a><a href="#catalogue">Catalogue</a><a href="#favoris">Favoris <span id="nfav"></span></a><a href="https://wa.me/33630657043" class="cta" id="navwa">Commander</a></div></nav>
@@ -394,6 +444,11 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3
 
 <footer class="band" id="contact">
  <div class="in">
+  <div class="inst">
+   <h2>L'appli</h2>
+   <p>Garde L'Atelier Senteurs sur ton téléphone, comme une appli, pour retrouver tes favoris en un geste.</p>
+   <button type="button" class="go" id="instBtn">Ajouter à l'écran d'accueil</button>
+  </div>
   <div>
    <h2>Commander</h2>
    <p>Un parfum t'a tapé dans l'œil ? Écris-moi sur WhatsApp avec son numéro et le format voulu, je m'occupe du reste.</p>
@@ -406,6 +461,22 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3
   </div>
  </div>
 </footer>
+<div id="instDlg" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="in"><h3 id="instT">Ajouter à l'écran d'accueil</h3><ol id="instSteps"></ol><button type="button" id="instOk">J'ai compris</button></div></div>
+<script>
+(function(){
+  var dp=null,btn=document.getElementById("instBtn"),dlg=document.getElementById("instDlg"),st=document.getElementById("instSteps");
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+  window.addEventListener("appinstalled",function(){document.documentElement.classList.add("standalone")});
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  btn.addEventListener("click",function(){
+    if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}
+    st.innerHTML=ios?(/CriOS|FxiOS|EdgiOS/.test(ua)?"<li>Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>":"<li>En bas de Safari, touche <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Fais défiler et choisis <b>Sur l'écran d'accueil</b>.</li><li>Touche <b>Ajouter</b>.</li>")
+      :"<li>Ouvre le menu du navigateur (les <b>trois points</b> en haut à droite).</li><li>Choisis <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'application</b>.</li><li>Confirme avec <b>Ajouter</b>.</li>";
+    dlg.classList.add("on")});
+  document.getElementById("instOk").addEventListener("click",function(){dlg.classList.remove("on")});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.classList.remove("on")});
+})();
+</script>
 
 <script>
 {
