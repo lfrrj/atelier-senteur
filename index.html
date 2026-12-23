@@ -220,6 +220,13 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3
 #gate p{font-family:Jost,system-ui,sans-serif;font-size:1.05rem;line-height:1.55;margin:0 0 10px}
 #gate .b{color:#c8aab4;font-size:.9rem;margin-top:22px}
 .gbtn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 26px;border-radius:999px;border:0;background:#f0cc96;color:#3b0d1f;font:600 1rem Jost,system-ui,sans-serif;cursor:pointer}
+#codeBtn{margin-top:10px;padding:10px 18px;min-height:44px;background:none;border:0;color:#c8aab4;font:400 .85rem Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#gate #codeF{background:none;border:0;box-shadow:none;padding:0;border-radius:0;margin:6px 0 0}
+#gate #codeF:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#codeI{width:150px;min-height:46px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:500 1rem Jost,system-ui,sans-serif;text-align:center;letter-spacing:.15em}
+#codeI::placeholder{color:#c8aab4;letter-spacing:normal}
+#codeF button{min-height:46px;padding:8px 18px;border-radius:999px;border:0;background:#f0cc96;color:#3b0d1f;font:600 1rem Jost,system-ui,sans-serif;cursor:pointer}
+#gate #codeE{flex-basis:100%;color:#f0cc96;font-size:.9rem;min-height:1.5em;margin:0}
 #scan{display:none;position:fixed;inset:0;z-index:10000;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#fff;font-family:Jost,system-ui,sans-serif}
 #scan.on{display:flex}
 #scan .vf{position:relative;width:min(80vw,360px);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#111}
@@ -356,7 +363,7 @@ html.standalone .inst{display:none!important}
 </style>
 </head>
 <body>
-<div id="gate" role="alert"><div class="in"><h1>À bientôt&nbsp;!</h1><p>Ton accès au site est terminé.</p><p>Pour revenir, scanne à nouveau le QR code.</p><button type="button" class="gbtn" id="scanBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Scanner le QR code</button><p class="b">L'Atelier Senteurs · Distributeur indépendant</p></div></div>
+<div id="gate" role="alert"><div class="in"><h1>À bientôt&nbsp;!</h1><p>Ton accès au site est terminé.</p><p>Pour revenir, scanne à nouveau le QR code.</p><button type="button" class="gbtn" id="scanBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Scanner le QR code</button><div><button type="button" id="codeBtn" aria-expanded="false" aria-controls="codeF">Code</button></div><form id="codeF" hidden><input id="codeI" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code d'accès" placeholder="Code"><button type="submit">OK</button><p id="codeE" role="alert"></p></form><p class="b">L'Atelier Senteurs · Distributeur indépendant</p></div></div>
 <div id="scan" role="dialog" aria-label="Scanner le QR code"><p>Vise le QR code de la carte</p><div class="vf"><video id="scanV" playsinline muted></video></div><p class="err" id="scanErr"></p><button type="button" class="lnk" id="scanPhoto">Prendre une photo du QR code à la place</button><input type="file" id="scanFile" accept="image/*" capture="environment" hidden><button type="button" class="gbtn" id="scanClose" style="background:none;color:#fff;border:1.5px solid rgba(255,255,255,.4)">Annuler</button></div>
 <script>
 (function(){
@@ -368,12 +375,21 @@ html.standalone .inst{display:none!important}
   }catch(e){t=now}
   function stat(p){try{new Image().src="https://lfrrj.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width+"&rnd="+Math.random().toString(36).slice(2)}catch(e){}}
   function check(){if(!t||Date.now()-t>DUREE){document.documentElement.classList.add("locked");return true}return false}
-  window.__acces=function(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}stat("/scan-appli");location.reload()};
+  window.__acces=function(src){try{localStorage.setItem(K,String(Date.now()))}catch(e){}stat(src||"/scan-appli");location.reload()};
   if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("standalone");
   var fin=check();stat(a==="qr"?"/scan-qr":a==="ami"?"/lien-partage":fin?"/acces-termine":"/retour");
   if(!fin){var i=setInterval(function(){if(check())clearInterval(i)},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});}
 })();
 (function(){
+  // accès par code : seule une empreinte du code est écrite ici
+  var cb=document.getElementById("codeBtn"),cf=document.getElementById("codeF"),ci=document.getElementById("codeI"),ce=document.getElementById("codeE");
+  function hex(h){return new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16)}))}
+  cb.addEventListener("click",function(){cf.hidden=!cf.hidden;cb.setAttribute("aria-expanded",String(!cf.hidden));if(!cf.hidden)ci.focus()});
+  cf.addEventListener("submit",function(e){e.preventDefault();var c=ci.value.replace(/\s/g,"");if(!c)return;ce.textContent="Vérification…";
+    crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:hex("4221741cf180e3ccfe788e1cf64cb452"),iterations:600000},k,256)}).then(function(b){
+      var h=Array.from(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("");
+      if(h==="0cd24bdfbab8ca21eeda474803913f25ed84339a44228da77d356c4bad1afcdc"){ce.textContent="";window.__acces("/code")}else{ce.textContent="Ce n'est pas le bon code.";ci.value="";ci.focus()}
+    }).catch(function(){ce.textContent="Le code ne marche pas sur ce navigateur : scanne le QR code."})});
   var box=document.getElementById("scan"),v=document.getElementById("scanV"),err=document.getElementById("scanErr"),file=document.getElementById("scanFile"),stream=null,run=false,cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true}),det=null,jsq=null;
   var OK=/lfrrj\.github\.io\/atelier-senteur\/?\?(?:[^#]*&)?acces=qr(?:&|#|$)/;
   function loadJsqr(){return jsq||(jsq=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="jsqr.js";sc.onload=function(){res(window.jsQR)};sc.onerror=rej;document.head.appendChild(sc)}))}
