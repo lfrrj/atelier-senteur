@@ -367,6 +367,23 @@ html{background:#4a1d2f}
 nav,.band{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
 @media(max-width:700px){html{scroll-padding-top:calc(66px + env(safe-area-inset-top))}nav{position:sticky;top:0;background:#4a1d2f;backdrop-filter:none;padding-top:calc(8px + env(safe-area-inset-top))}
 .gos .go{flex:1 1 230px;justify-content:center}}
+/* petit « ! » : explication d'une famille ou d'une note */
+.ch{position:relative;display:inline-flex;flex:none}.ch>button:first-child{flex:1}
+@media(max-width:700px){#fams .ch{width:100px}}
+#fams .ch{display:grid}#fams .ch>button:first-child{width:100%}
+.chips .ch .inf,#fams .ch .inf{position:absolute;top:0;right:0;width:38px;height:100%;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:999px}
+#fams .ch .inf{height:36px;width:36px}
+.inf i{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 Jost,sans-serif;background:var(--rose);color:var(--on);border:1px solid color-mix(in srgb,var(--on) 35%,transparent)}
+.inf:hover i,.inf[aria-expanded=true] i{background:var(--gold);color:#3b0d1f;border-color:var(--gold)}
+#notes .ch>button:first-child{padding-right:38px}
+#bulle{position:absolute;z-index:15;width:min(310px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:13px 16px;border-radius:18px;background:var(--wine);color:#fbeef1;box-shadow:0 18px 40px -14px rgba(30,5,15,.65);border:1px solid rgba(255,255,255,.14)}
+#bulle[hidden]{display:none}
+#bulle .ic{width:44px;height:44px}
+#bulle b{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.1;color:var(--gold2)}
+#bulle p{margin:3px 0 0;font-size:15px;line-height:1.4}
+#bulle:after{content:"";position:absolute;left:var(--fx);bottom:-6px;width:12px;height:12px;margin-left:-6px;background:var(--wine);transform:rotate(45deg)}
+#bulle.bas:after{bottom:auto;top:-6px}
+@media(prefers-reduced-motion:no-preference){#bulle{animation:bul .18s ease-out}@keyframes bul{from{opacity:0;transform:translateY(5px)}}}
 </style>
 </head>
 <body>
@@ -550,6 +567,7 @@ nav,.band{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max
   </div>
  </div>
 </footer>
+<div id="bulle" role="status" hidden></div>
 <div id="instDlg" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="in"><h3 id="instT">Ajouter à l'écran d'accueil</h3><ol id="instSteps"></ol><button type="button" id="instOk">J'ai compris</button></div></div>
 <script>
 (function(){
@@ -661,6 +679,259 @@ Object.entries({citron:"citron,citron vert,verveine",orange:"orange,mandarine,or
  poivre:"poivre,poivre du sichuan,épices",poivrerose:"poivre rose,piment",cardamome:"cardamome",gingembre:"gingembre",safran:"safran",epice:"anis,anis étoilé,muscade,badiane",coco:"noix de coco,lait,riz",mousse:"mousse de chêne,truffe",sel:"sel,aldéhydes,pierre à fusil",
  ambre:"ambre,ambre gris,benjoin,ciste,baume de tolu,baume du pérou,résines,élémi,styrax,rhum,cognac,davana",musque:"musc",cuir:"cuir,daim",aquatique:"notes marines,algues"}).forEach(([k,v])=>v.split(",").forEach(n=>NI[n]=k));
 const noteIco=n=>NI[n]?ico(NI[n]):"";
+
+// ---- explications courtes des familles et des notes (note,note|texte) ----
+const FAMX={floral:"Les parfums de fleurs : rose, jasmin, pivoine… Doux, élégants et romantiques.",fruite:"Pêche, pomme, fruits rouges… Juteux, sucrés et gais.",boise:"Cèdre, santal, vétiver… Secs, chauds et élégants, comme une promenade en forêt.",ambre:"Vanille, résines et épices douces. Chauds et enveloppants, parfaits le soir ou en hiver.",frais:"Citron, bergamote, orange… Vifs et pleins d'énergie, comme une douche au réveil.",aquatique:"L'air de la mer et l'eau fraîche. Propres et légers, parfaits en été.",aromatique:"Lavande, menthe, romarin… Frais et naturels, souvent dans les parfums pour homme.",epice:"Poivre, cannelle, cardamome… Chauds et piquants, avec du caractère.",gourmand:"Vanille, caramel, chocolat… Ils sentent bon comme un dessert.",musque:"L'odeur de peau propre et de linge doux. Discrets et tout en douceur.",poudre:"Iris, violette… Ils rappellent la poudre de maquillage. Doux et chics.",cuir:"L'odeur d'un blouson ou d'un sac en cuir. Forts, chauds et élégants."};
+const NOTEX={};
+`abricot|Le fruit. Doux, velouté et un peu sucré.
+absinthe|Une plante amère. Odeur verte et anisée.
+acajou,teck,ébène,sycomore,séquoia,chêne,bois de balsa,érable|Le bois de cet arbre. Une odeur boisée, sèche et chaude.
+accord pluie|L'odeur de l'air et de la terre juste après la pluie.
+agrumes|Citron, orange, mandarine, pamplemousse… Frais, vif et plein d'énergie.
+akigalawood|Un ingrédient moderne tiré du patchouli. Boisé et poivré.
+aldéhydes|Un ingrédient de parfumeur. Odeur de propre, de savon chic et de linge frais.
+algue,algues|Les plantes de la mer. Odeur salée et iodée, comme sur la plage.
+amande|Douce et gourmande, elle rappelle la frangipane.
+amaryllis|Une grande fleur. Florale, fraîche et légère.
+ambre|Un mélange chaud et doux, souvent à base de vanille et de résines. Enveloppant.
+ambre gris|Une matière qui vient de la mer. Chaude, un peu salée, comme la peau au soleil.
+ambrette|Une petite graine. Douce et musquée, avec un côté poire.
+amyris|Un bois doux et crémeux, proche du santal.
+ananas|Le fruit. Juteux, exotique et sucré.
+angélique|Une plante aromatique. Verte, fraîche et un peu poivrée.
+anis,anis étoilé|Une épice au goût de réglisse, comme le pastis. Fraîche et sucrée.
+armoise|Une plante sauvage. Verte, amère et aromatique.
+aubépine|Une petite fleur blanche. Douce, poudrée, un peu miel et amande.
+baies,baies sauvages|De petits fruits des bois. Fruités, un peu acides.
+bambou|Une plante verte et fraîche, comme un jardin après l'arrosage.
+barbe à papa|La friandise de fête foraine. Très sucrée et aérienne.
+basilic|L'herbe de cuisine. Verte, fraîche et un peu épicée.
+baume de tolu,baume du pérou,baume du Pérou|La résine d'un arbre d'Amérique. Chaude et douce, entre vanille et cannelle.
+benjoin|La résine d'un arbre d'Asie. Douce et chaude, comme de la vanille et du caramel.
+bergamote|Un petit agrume, celui du thé Earl Grey. Frais, lumineux et élégant.
+bigarade,orange amère|L'orange amère. Fraîche et pétillante, moins sucrée que l'orange.
+bois|Un mélange de bois. Sec, chaud et rassurant.
+bois d'olivier|Le bois de l'olivier. Sec et doux, avec un air de Méditerranée.
+bois de cachemire|Un boisé très doux, comme un pull tout moelleux.
+bois de coton|Une note douce et propre, entre bois clair et linge.
+bois de rose|Un bois d'Amazonie. Boisé, frais et légèrement rosé.
+bois épicés|Un mélange de bois et d'épices. Chaud, avec du caractère.
+bois flotté|Du bois resté dans la mer. Sec et un peu salé.
+bouleau|Un arbre dont on tire une note fumée, proche du cuir.
+bourgeon de cassis,feuille de cassis|La plante du cassis. Verte, fruitée et un peu acide.
+buchu|Une plante d'Afrique du Sud. Elle rappelle le cassis et la menthe.
+cacao|La poudre de cacao. Chocolat noir, sec et un peu amer.
+cade|Un bois très fumé, qui rappelle le feu de cheminée.
+café|Le café grillé. Chaud, corsé et gourmand.
+calamus|Une racine de plante d'eau. Épicée, boisée et un peu cuirée.
+camélia|Une fleur presque sans odeur. En parfum : douce, fraîche et délicate.
+camomille|La fleur des tisanes. Douce, avec un côté pomme et foin.
+cannabis|La plante, pour son odeur seulement. Verte, herbacée et un peu terreuse.
+canne à sucre|Sucrée et légère, avec un côté vert.
+canneberge,groseille|Un petit fruit rouge. Acidulé et frais.
+cannelle|L'épice des desserts d'hiver. Chaude, douce et piquante.
+carambole|Un fruit exotique en forme d'étoile. Frais et acidulé.
+caramel|Le sucre cuit. Très gourmand, chaud et fondant.
+cardamome|Une épice fraîche et un peu citronnée, qu'on met dans le thé chaï.
+carvi|Une graine proche du cumin et de l'anis. Épicée et fraîche.
+cassis|Un petit fruit noir. Juteux, acidulé et pétillant.
+cassonade,sucre|Le sucre. Doux et gourmand, comme un gâteau qui sort du four.
+castoréum|Une note de cuir, chaude et animale. Aujourd'hui, elle est le plus souvent recréée en laboratoire.
+civette|Une note chaude et animale, qui donne du caractère. Aujourd'hui, elle est recréée en laboratoire.
+caviar|Une note originale, salée et marine.
+cédrat|Un gros agrume à la peau épaisse. Frais comme le citron, en plus doux.
+cèdre|Un grand arbre. Boisé, sec et net, comme un crayon qu'on taille.
+céleri|Le légume. Vert, frais et un peu épicé.
+cerise,griotte|Le fruit. Sucré, un peu acide, avec une pointe d'amande.
+champaca|Une fleur d'Asie. Riche et chaude, un peu fruitée.
+châtaigne,marron glacé|Le fruit de l'automne. Doux, chaud et gourmand.
+chèvrefeuille|Une fleur qui grimpe. Douce, avec une odeur de miel.
+chinotto|Un petit agrume d'Italie. Frais et amer.
+chocolat|Riche, chaud et très gourmand.
+chocolat blanc|Le plus doux des chocolats. Crémeux, lacté et vanillé.
+cire d'abeille|La cire des ruches. Chaude, avec un goût de miel.
+ciste,labdanum|Un arbuste de Méditerranée dont on tire une résine. Chaud, ambré et un peu cuir.
+citron|Le fruit. Frais, acide et très vif.
+citron noir|Du citron séché. Acide, avec un côté fumé.
+citron vert|Plus piquant que le citron jaune. Frais, comme un mojito.
+clémentine,mandarine|Un petit agrume. Frais, doux et joyeux.
+clou de girofle,girofle|Une épice forte et chaude, un peu piquante.
+cognac,liqueur,rhum,whisky|Une note d'alcool fin. Chaude, sucrée et boisée.
+vodka|Une note froide et nette, comme un verre glacé.
+coing|Un fruit d'automne. Entre la pomme et la poire, un peu acide.
+concombre|Le légume. Très frais, vert et plein d'eau.
+coriandre|Une graine épicée. Fraîche et un peu citronnée.
+coumarine|La molécule qui sent la fève tonka. Douce, entre amande et foin coupé.
+crème,crème fouettée,lait|Une note lactée. Douce, ronde et réconfortante.
+crocus|La fleur du safran. Florale, fraîche et un peu épicée.
+cuir|L'odeur d'un blouson ou d'un sac en cuir. Forte, chaude et élégante.
+cumin|Une épice chaude et forte, avec beaucoup de caractère.
+curcuma|Une épice jaune. Chaude, terreuse et un peu poivrée.
+cyclamen|Une petite fleur. Fraîche, légère et comme mouillée.
+cyprès|Un grand arbre du Sud. Vert, boisé et frais.
+daim|Un cuir tout doux. Velouté et poudré.
+datte|Un fruit séché. Très sucré, chaud, avec un goût de miel.
+datura|Une grande fleur blanche. Sucrée et enivrante, le soir surtout.
+davana|Une plante d'Inde. Fruitée et chaude, comme de l'abricot dans de l'alcool.
+dulce de leche|La confiture de lait. Très gourmande et caramélisée.
+élémi|La résine d'un arbre. Fraîche, citronnée et poivrée.
+encens|Une résine qu'on brûle. Fumée, mystérieuse et apaisante.
+épicéa,pin,sapin,sapin baumier|Un arbre de montagne. Frais, vert et résineux, comme une forêt à Noël.
+épices|Un mélange de poivre, cannelle, muscade… Chaud et piquant.
+estragon|Une herbe de cuisine. Verte et anisée.
+feuille de cèdre|Plus verte que le bois de cèdre. Fraîche et aromatique.
+feuille de figuier|La feuille de l'arbre. Verte et laiteuse, elle sent les vacances dans le Sud.
+feuille de lierre,lierre,feuilles vertes,trèfle|Des feuilles fraîches. Une odeur verte et naturelle.
+feuille de violette|Verte et fraîche, avec un côté concombre.
+feuilles d'oranger,petit-grain,petitgrain|Les feuilles et les petites branches de l'oranger. Vert, frais et un peu amer.
+figue|Le fruit. Doux, sucré, avec un côté vert et laiteux.
+fleur d'olivier|Une toute petite fleur blanche. Douce et discrète.
+fleur d'oranger|La fleur de l'oranger. Douce et lumineuse, elle rappelle les gâteaux du Maghreb.
+fleur de cactus|Une fleur du désert. Fraîche, légère et un peu verte.
+fleur de palmier|Une note florale et ensoleillée, légèrement exotique.
+fleurs,notes florales|Un bouquet de plusieurs fleurs. Doux et élégant.
+fleurs blanches|Jasmin, tubéreuse, fleur d'oranger… Un bouquet riche et très féminin.
+foin|L'herbe séchée au soleil. Douce et chaude, comme la campagne en été.
+fraise|Le fruit. Sucré, frais et joyeux.
+framboise|Le fruit. Sucré, avec une pointe acide.
+frangipanier,tiaré|Une fleur des îles. Crémeuse et ensoleillée, comme le monoï.
+freesia|Une fleur fraîche et légère, un peu fruitée.
+fruit de la passion|Un fruit exotique. Très juteux et acidulé.
+fruit du dragon|Un fruit exotique. Doux, frais et léger.
+fruits,notes fruitées|Un mélange de fruits. Juteux, sucré et gai.
+fruits confits|Des fruits cuits dans le sucre. Très sucrés et gourmands.
+fruits rouges|Fraise, framboise, cassis… Sucrés et acidulés.
+fruits secs|Raisins, figues, abricots séchés… Chauds et sucrés.
+gaïac|Un bois d'Amérique du Sud. Doux, avec un côté fumé.
+galbanum|La résine d'une plante. Très verte, comme une tige qu'on casse.
+gardénia|Une fleur blanche. Crémeuse, riche et élégante.
+gâteau|L'odeur d'un gâteau qui sort du four. Sucrée et réconfortante.
+genêt|Une fleur jaune des garrigues. Douce, entre miel et foin.
+genévrier,genièvre|Les baies qui parfument le gin. Fraîches et boisées.
+géranium|Une feuille qui sent la rose, avec un côté frais et mentholé.
+gingembre|Une racine. Fraîche, piquante et un peu citronnée.
+glycine|Une fleur violette en grappes. Douce et printanière.
+graine de carotte|Terreuse et poudrée, un peu comme l'iris.
+grenade|Le fruit. Rouge, frais et acidulé.
+guimauve|Le bonbon tout mou. Doux, sucré et poudré.
+hédione|Un ingrédient de parfumeur. Il rappelle un jasmin très frais et lumineux.
+héliotrope|Une petite fleur violette. Poudrée, entre amande et vanille.
+herbe coupée|La pelouse fraîchement tondue. Verte et naturelle.
+herbes,notes aromatiques|Lavande, romarin, sauge, thym… Frais et naturel.
+hibiscus|Une fleur tropicale. Légère, fraîche et un peu fruitée.
+immortelle|Une fleur jaune du Sud. Chaude, entre miel, foin et épices.
+iris|On utilise sa racine. Poudré, doux et très chic, comme du maquillage de luxe.
+jacinthe|Une fleur de printemps. Verte, fraîche et très parfumée.
+jasmin|Une petite fleur blanche. Douce, riche et sensuelle.
+kaki|Un fruit d'automne. Doux et sucré comme du miel.
+kiwi|Le fruit. Vert, frais et acidulé.
+kulfi|La glace indienne au lait. Crémeuse, avec des épices douces.
+lait d'amande|Doux, crémeux et léger, avec un goût d'amande.
+laurier|La feuille qu'on met en cuisine. Verte, fraîche et épicée.
+laurier-rose|Une fleur du Sud. Florale et douce, un peu amandée.
+lavande|La fleur de Provence. Fraîche, propre et apaisante.
+lentisque,mastic|Un arbuste de Méditerranée et sa résine. Vert, frais et résineux.
+liane de rangoon|Une fleur grimpante d'Asie. Douce et légèrement fruitée.
+liane du tigre|Une note imaginée par les parfumeurs. Verte et exotique, comme la jungle.
+lilas|Une fleur de printemps. Douce, fraîche et poudrée.
+litchi|Un fruit exotique. Juteux et sucré, avec un côté rose.
+litsea,litsée citronnée|Une petite baie d'Asie. Elle sent fort le citron.
+livèche|Une herbe de cuisine. Verte et épicée, proche du céleri.
+lotus,nénuphar|Une fleur qui pousse sur l'eau. Fraîche, légère et calme.
+loukoum|La confiserie orientale. Rose, sucre et poudre.
+lys|Une grande fleur blanche. Riche, élégante et un peu épicée.
+macaron|Le petit gâteau. Amande, sucre et douceur.
+macis|L'enveloppe de la noix de muscade. Épicé et chaud, en plus fin.
+magnolia|Une grande fleur. Fraîche et crémeuse, un peu citronnée.
+mangue|Le fruit. Exotique, juteux et très sucré.
+maninka|Un fruit d'Afrique. Fruité et chaud, entre fruit de la passion et rhum.
+maté|Une plante qu'on boit en Amérique du Sud. Verte, entre thé et foin.
+melon|Le fruit. Frais, sucré et plein d'eau.
+menthe|Très fraîche, comme un chewing-gum ou un thé à la menthe.
+meringue|Le blanc d'œuf et le sucre. Légère et très sucrée.
+miel|Doux, chaud et sucré, avec un côté fleuri.
+mimosa|Une fleur jaune en petites boules. Douce et poudrée.
+mirabelle|Une petite prune jaune. Sucrée et ensoleillée.
+mousse de chêne|Une sorte de mousse qui pousse sur les arbres. Elle sent la forêt humide.
+muguet|La fleur du 1er mai. Fraîche, propre et délicate.
+mûre|Un petit fruit noir des bois. Sucré et doux.
+musc,musc blanc|L'odeur de peau propre et de linge doux. Il fait aussi tenir le parfum.
+muscade|Une épice râpée. Chaude, sèche et un peu piquante.
+myosotis|Une petite fleur bleue. En parfum : légère et délicate.
+myrrhe|Une résine d'Orient. Chaude, avec un côté réglisse et encens.
+myrte|Un arbuste de Corse. Vert, frais et aromatique.
+myrtille|Un petit fruit bleu. Doux et légèrement acide.
+narcisse|Une fleur de printemps. Forte, entre foin et miel.
+néroli|L'huile tirée de la fleur d'oranger. Fraîche, propre et ensoleillée.
+noisette|Douce et grillée, elle fait penser à la pâte à tartiner.
+noix de coco|Crémeuse et sucrée, elle sent les vacances et la crème solaire.
+notes fumées|L'odeur du feu de bois. Chaude et mystérieuse.
+notes marines|L'air de la mer. Frais, salé et iodé.
+notes minérales,silex,pierre à fusil|L'odeur de la pierre chaude ou mouillée. Sèche et nette.
+notes poudrées|Une odeur de poudre de maquillage. Douce et élégante.
+notes solaires|L'odeur de la peau au soleil et de la crème solaire. Chaude et douce.
+notes vertes|Des feuilles et des tiges fraîches. Comme un jardin au printemps.
+œillet|Une fleur au parfum épicé, qui rappelle le clou de girofle.
+opoponax|Une résine douce, proche de la myrrhe. Chaude et sucrée.
+orange|Le fruit. Sucré, juteux et joyeux.
+orange sanguine|Une orange rouge. Plus fruitée, avec une petite acidité.
+orchidée|Une fleur exotique. En parfum : douce, chaude et vanillée.
+origan|L'herbe de la pizza. Chaude, sèche et aromatique.
+osmanthus|Une petite fleur d'Asie. Elle sent l'abricot et le cuir doux.
+oud|Un bois rare et précieux. Très puissant, sombre et chaud.
+palo santo|Un bois sacré d'Amérique du Sud. Doux, frais et un peu fumé.
+pamplemousse|Un agrume. Frais, pétillant et un peu amer.
+panna cotta|Le dessert italien. Crémeux, doux et vanillé.
+papaye|Un fruit exotique. Doux, mûr et sucré.
+papyrus|La plante des bords du Nil. Boisée, sèche et un peu fumée.
+passiflore|La fleur de la passion. Florale, douce et un peu fruitée.
+pastèque|Le fruit de l'été. Très frais, sucré et plein d'eau.
+patchouli|Une feuille d'Asie. Boisé, terreux et profond, avec beaucoup de caractère.
+pavot|Une fleur proche du coquelicot. Douce et un peu poudrée.
+pêche|Le fruit. Doux, juteux et velouté.
+piment|Une épice forte. Elle donne une sensation de chaleur.
+pistache|Douce, un peu grillée, comme la glace.
+pivoine|Une grosse fleur rose. Fraîche, légère et romantique.
+poire|Le fruit. Frais, juteux et sucré.
+pois de senteur|Une fleur légère et poudrée, un peu miel.
+poivre,poivre blanc,poivre noir|L'épice. Sèche, vive et piquante.
+poivre du sichuan|Une baie qui pétille. Piquante, avec un côté citron.
+poivre rose|Une petite baie rose. Piquante, mais douce et fruitée.
+pomme|Le fruit. Frais, croquant et un peu sucré.
+popcorn|Le maïs soufflé. Chaud, beurré et sucré.
+praline,praliné|Des noisettes ou des amandes au caramel. Très gourmand.
+prune|Le fruit. Sombre, sucré et velouté.
+réglisse|La plante des bonbons noirs. Sucrée et anisée.
+résine,résines|Ce qui coule du tronc de certains arbres. Chaud, doux et ambré.
+rhubarbe|Une tige acide, comme dans la tarte. Fraîche et verte.
+riz|Le riz chaud. Doux, lacté et poudré.
+romarin|L'herbe du Sud. Fraîche, aromatique et tonique.
+rose|La reine des fleurs. Douce, élégante et romantique.
+safran|L'épice rouge et précieuse. Chaude, avec un côté cuir.
+santal|Un bois d'Asie. Doux, crémeux et enveloppant.
+santoline|Une plante du Sud. Aromatique et un peu amère.
+sapotille|Un fruit tropical. Il a un goût de sucre roux et de caramel.
+sauge,sauge sclarée|Une herbe du Sud. Fraîche, aromatique et apaisante.
+sclarène|Un ingrédient de parfumeur, boisé et ambré.
+sel|L'air salé du bord de mer. Frais et vivifiant.
+shiso|Une herbe du Japon. Fraîche, entre menthe et basilic.
+souci,tagète|Une fleur orange. Verte, un peu fruitée et amère.
+styrax|La résine d'un arbre. Chaude, douce et un peu cuirée.
+sudachi,yuzu|Un petit agrume du Japon. Très frais, entre citron et mandarine.
+tabac|La feuille séchée, pas la cigarette. Chaude et douce, entre miel et foin.
+thé,thé noir|Les feuilles de thé. Élégant, sec et apaisant.
+thé vert|Léger, frais et relaxant, comme dans un spa.
+thym|L'herbe de Provence. Chaude, sèche et aromatique.
+tonka|Une fève d'Amérique du Sud. Douce, entre vanille, amande et tabac.
+truffe,truffe blanche|Le champignon rare. Terreuse, profonde et originale.
+tubéreuse|Une fleur blanche très parfumée. Crémeuse et sensuelle.
+vanille|La gousse des desserts. Douce, sucrée et réconfortante.
+verveine|La plante des tisanes. Fraîche et citronnée.
+vétiver|La racine d'une grande herbe. Boisé, terreux et frais.
+violette|Une petite fleur. Douce et poudrée, comme les bonbons.
+ylang-ylang|Une fleur jaune des îles. Riche, douce et ensoleillée.
+`.trim().split("\n").forEach(l=>{const[k,t]=l.split("|");k.split(",").forEach(n=>NOTEX[n]=t)});
+const infoBtn=(k,nom)=>`<button type="button" class="inf" data-info="${esc(k)}" aria-label="C'est quoi, ${esc(nom)} ?"><i>!</i></button>`;
 
 // ---- grands flacons en verre, dans l'esprit du flacon 3D ----
 const FL=[ // verre, intérieur, niveau du liquide, haut du col, étiquette (y)
@@ -1373,10 +1644,10 @@ function garde(f,sauf=[]){const m=RAILS.filter(q=>!sauf.includes(q)).map(q=>[q,d
 function render(){
  // sélecteurs
  $("genre").innerHTML=[["","Tous"],["F","Femme"],["H","Homme"],["U","Mixte"],["E","Enfant"]].map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${st.genre===k}">${v}</button>`).join("");
- $("fams").innerHTML=Object.entries(FAM).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${st.fams.has(k)}">${dot(k)}${v}</button>`).join("");
+ $("fams").innerHTML=Object.entries(FAM).map(([k,v])=>`<span class="ch"><button type="button" data-f="${k}" aria-pressed="${st.fams.has(k)}">${dot(k)}${v}</button>${infoBtn("f:"+k,v)}</span>`).join("");
  const q=norm(st.nq);
  const shown=NOTES.filter(n=>st.notes.has(n)||(q?norm(n).includes(q):NOTES.indexOf(n)<24));
- $("notes").innerHTML=shown.map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${st.notes.has(n)}">${noteIco(n)}${esc(n)}</button>`).join("")||`<span class="hint">Aucune note trouvée.</span>`;
+ $("notes").innerHTML=shown.map(n=>`<span class="ch"><button type="button" data-n="${esc(n)}" aria-pressed="${st.notes.has(n)}">${noteIco(n)}${esc(n)}</button>${NOTEX[n]?infoBtn("n:"+n,n):""}</span>`).join("")||`<span class="hint">Aucune note trouvée.</span>`;
  $("refbox").innerHTML=st.ref?`<div class="ref"><span><b>${esc(st.ref.i)}</b> · ${esc(st.ref.m)}<br>${st.ref.t.map(esc).join(", ")}</span><button type="button" id="unref">Retirer</button></div>`:"";
 
  // résultats
@@ -1749,14 +2020,34 @@ function suggest(){
 
 // genre réglé tout seul selon le parfum cité (un mixte montre tout)
 const refGenre=p=>p&&p.g!=="U"?p.g:"";
+// bulle d'explication : s'ouvre près du « ! », se ferme en touchant ailleurs
+let bulleK="",bulleB=null,bulleX=0;
+function bulle(b){
+ const o=$("bulle"),k=b?.dataset.info||"";
+ if(!k||k===bulleK){if(bulleK){bulleK="";o.hidden=true;bulleB?.setAttribute("aria-expanded","false");bulleB=null}return}
+ bulleB?.setAttribute("aria-expanded","false");bulleK=k;bulleB=b;bulleX=b.closest(".chips").scrollLeft;b.setAttribute("aria-expanded","true");
+ const f=k[0]==="f",n=k.slice(2);
+ o.innerHTML=`${f?ico(n):noteIco(n)}<div><b>${esc(f?FAM[n]:n.charAt(0).toUpperCase()+n.slice(1))}</b><p>${esc(f?FAMX[n]:NOTEX[n])}</p></div>`;
+ o.hidden=false;
+ const r=b.getBoundingClientRect(),w=o.offsetWidth,h=o.offsetHeight,vw=document.documentElement.clientWidth,haut=(document.querySelector("nav").getBoundingClientRect().bottom||0)+8;
+ const x=Math.max(12,Math.min(vw-w-12,r.left+r.width/2-w/2)),dessus=r.top-h-8>=haut;
+ o.style.left=x+scrollX+"px";o.style.top=(dessus?r.top-h-8:r.bottom+8)+scrollY+"px";
+ o.style.setProperty("--fx",Math.max(16,Math.min(w-16,r.left+r.width/2-x))+"px");o.classList.toggle("bas",!dessus);
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bulleK){const b=bulleB;bulle(null);b?.focus()}});
+["fams","notes"].forEach(i=>$(i).addEventListener("scroll",e=>{if(bulleB&&e.target.contains(bulleB)&&Math.abs(e.target.scrollLeft-bulleX)>24)bulle(null)},{passive:true}));
+addEventListener("resize",()=>bulle(null));
 $("f").addEventListener("submit",e=>e.preventDefault());
 $("perf").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=$("sugg").querySelector("button");if(b)b.click()}});
 $("perf").addEventListener("input",suggest);
-$("nq").addEventListener("input",e=>{st.nq=e.target.value;render()});
+$("nq").addEventListener("input",e=>{bulle(null);st.nq=e.target.value;render()});
 $("cq").addEventListener("input",renderCat);
 document.addEventListener("click",e=>{
  const ql=e.target.closest("a[data-qmode]");if(ql){qz={mode:ql.dataset.qmode,i:0,a:[]};renderQuiz()}
- const b=e.target.closest("button");if(!b)return;
+ const b=e.target.closest("button");
+ if(b?.dataset.info){bulle(b);return}
+ bulle(null);
+ if(!b)return;
  const d=b.dataset;
  if("g" in d)st.genre=d.g;
  else if(d.f){st.fams.has(d.f)?st.fams.delete(d.f):st.fams.add(d.f)}
