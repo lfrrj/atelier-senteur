@@ -55,6 +55,18 @@ header p{font-size:18px;max-width:30em;color:#ecd0d8;margin:20px 0 28px}
 .figs b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600;color:#fff;line-height:1}
 header svg{width:100%;height:auto;display:block}
 @media(max-width:760px){header .in{grid-template-columns:1fr}header svg{max-height:280px;margin-inline:auto}header .txt{order:2}}
+/* flacon 3D */
+header{position:relative}
+header .in{position:relative;z-index:1;pointer-events:none}
+header .txt{pointer-events:auto}
+#flacon3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#flacon3d:active{cursor:grabbing}
+.fl{margin:0}
+.fl figcaption{text-align:center;font-size:14px;color:#ecd0d8;margin-top:10px}
+#flacon{display:none;height:clamp(360px,40vw,500px)}
+.flacon-ok #flacon{display:block}
+.flacon-ok .fl svg{display:none}
+@media(max-width:760px){#flacon{height:330px}}
 /* conseiller */
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 h2{font-size:clamp(32px,4.2vw,48px)}
@@ -279,6 +291,7 @@ html.standalone .inst{display:none!important}
    <a class="go" href="#conseil">Trouver mon parfum</a> <a class="go" href="#quiz" data-qmode="gift" style="background:none;color:#fbeef1;border:1.5px solid rgba(255,255,255,.4);margin-left:6px">Trouver un cadeau</a>
    <div class="figs"><div><b>11,90 €</b>à partir de</div></div>
   </div>
+  <figure class="fl"><div id="flacon"></div>
   <svg viewBox="0 0 560 440" role="img" aria-label="Nature morte : trois flacons de parfum, une rose, une tranche d'agrume et une gousse de vanille">
    <defs>
     <radialGradient id="glow" cx=".55" cy=".45" r=".5"><stop offset="0" stop-color="#f1cfa6" stop-opacity=".45"/><stop offset="1" stop-color="#f1cfa6" stop-opacity="0"/></radialGradient>
@@ -345,6 +358,7 @@ html.standalone .inst{display:none!important}
    <path d="M420 60c4-8 16-8 18 2-6 4-12 4-18-2z" fill="#f1cfa6" opacity=".7"/>
    <circle cx="110" cy="200" r="3" fill="#f1cfa6"/><circle cx="500" cy="200" r="4" fill="#f1cfa6" opacity=".7"/><circle cx="290" cy="40" r="3" fill="#fff" opacity=".6"/>
   </svg>
+  <figcaption>Image d'illustration : ce flacon ne représente pas le vrai produit.</figcaption></figure>
  </div>
 </header>
 
@@ -1591,5 +1605,6 @@ if(!st.ref&&!st.fams.size&&!st.notes.size&&!(store&&store.getItem("conseil"))){s
 render();
 }
 </script>
+<script>if(!document.documentElement.classList.contains("locked"))import("./flacon.js").catch(function(){})</script>
 </body>
 </html>
