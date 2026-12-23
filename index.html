@@ -235,6 +235,124 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#3
 #instDlg ol{margin:0 0 16px;padding-left:20px}
 #instDlg button{border:0;background:#3b0d1f;color:#fff;border-radius:999px;padding:10px 22px;font:600 .95rem Jost,system-ui,sans-serif;cursor:pointer}
 html.standalone .inst{display:none!important}
+
+/* ---- fiches parfum, illustrations, version téléphone ---- */
+.ic{width:20px;height:20px;flex:none;display:block}
+.card{position:relative;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.card .stage{position:relative;display:grid;place-items:end center;padding:20px 16px 14px;background:radial-gradient(90% 75% at 50% 72%,color-mix(in srgb,var(--c1) 48%,var(--paper)) 0%,color-mix(in srgb,var(--c2) 20%,var(--paper)) 70%,color-mix(in srgb,var(--c2) 12%,var(--paper)) 100%)}
+.card .bt{width:auto;height:178px;max-width:100%;display:block}
+@media(prefers-reduced-motion:no-preference){.card .bt{transition:transform .45s cubic-bezier(.2,.8,.3,1)}.card:hover .bt{transform:translateY(-5px) scale(1.04)}}
+.card .cb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card>.fav{position:absolute;top:10px;right:10px;z-index:1;background:color-mix(in srgb,var(--paper) 82%,transparent)}
+.card>.fav[aria-pressed=true]{background:var(--on)}
+.card .ring{position:absolute;top:10px;left:10px;width:56px;height:56px}
+.card .ring span{width:46px;height:46px;font-size:14px}
+.card .lab{display:inline-block;margin:0 0 0 4px;padding:1px 9px;border-radius:99px;background:var(--rose);color:var(--on);font-size:12.5px}
+.card .fams{gap:4px 12px}.fams .ic{width:19px;height:19px}
+.card .notes{margin-top:9px;font-size:17px;line-height:1.35}
+.card .foot{display:block;margin-top:auto;padding-top:14px;border:0}
+.price{display:flex;gap:0;border-block:1px solid var(--line);padding:9px 0;margin-bottom:12px}
+.price span{flex:1;text-align:center;font-size:13px;line-height:1.35}
+.price span+span{border-left:1px solid var(--line)}
+.price b{display:block;font-size:16px}
+.btns{flex-wrap:nowrap;gap:8px}
+.btns .wa{justify-content:center;padding:6px 12px;white-space:nowrap}
+.btns .wa:first-child{flex:1;background:var(--wine);border-color:var(--wine);color:#fff}
+.btns .wa:first-child:hover{background:#7a1d3f;border-color:#7a1d3f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btns .wa:first-child{background:#8a2a4d;border-color:#8a2a4d}}
+.btns svg{flex:none}
+.card.top{border:1.5px solid var(--gold)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:18px}
+/* fiches en ligne : flacon à gauche */
+@media(min-width:701px){#out .card,.aiout .card{flex-direction:row}#out .card .stage,.aiout .card .stage{width:168px;flex:none;place-items:center;padding-top:26px}#out .card .bt,.aiout .card .bt{height:158px}#out .insp,.aiout .insp,#out .num{padding-right:44px}}
+/* réponse du conseiller : fiches deux par deux sous la demande */
+@media(min-width:881px){.ai:has(.picks){grid-template-columns:1fr}.aiout .picks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.aiout .card{margin:0}}
+/* choix illustrés */
+#fams{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#fams button{flex-direction:column;justify-content:center;gap:5px;padding:11px 4px 9px;border-radius:18px;font-size:13.5px;line-height:1.15;text-align:center}
+#fams .ic{width:40px;height:40px}
+#notes button,#cf button{padding-left:10px}
+#notes .ic,#cf .ic{width:26px;height:26px}
+.opts button{position:relative}
+.opts button:has(.ic){padding-left:78px;justify-content:center}
+.opts .ic{position:absolute;left:16px;top:50%;width:48px;height:48px;transform:translateY(-50%)}
+.opts .ic.s{width:30px;height:30px;left:25px}.opts .ic.m{width:40px;height:40px;left:20px}.opts .ic.l{width:54px;height:54px;left:13px}
+.opts.qmode button{min-height:190px;padding:24px 170px 24px 26px;border:0;overflow:hidden;color:#fff;background:linear-gradient(130deg,#7a1d3f,#3b0d1f)}
+.opts.qmode button+button{background:linear-gradient(130deg,#d9a46e,#a8683a);color:#2f0a18}
+.opts.qmode b{font-size:32px!important;line-height:1.05}
+.opts.qmode span{font-size:15px;color:inherit;opacity:.88}
+.opts.qmode .ic{left:auto;top:auto;transform:none}
+.opts.qmode .a{width:128px;height:128px;right:22px;bottom:22px}
+.opts.qmode .b{width:62px;height:62px;right:118px;bottom:12px;transform:rotate(-14deg)}
+.opts.qmode .c{width:46px;height:46px;right:14px;top:14px;transform:rotate(16deg)}
+@media(prefers-reduced-motion:no-preference){.opts.qmode .ic{transition:translate .4s}.opts.qmode button:hover .a{translate:0 -6px}.opts.qmode button:hover .b{translate:-5px 3px}}
+/* ambiance de chaque fête */
+.gift-intro{position:relative;overflow:hidden;min-height:150px;padding:24px 28px;border-radius:24px;color:var(--fg,#fff);background:linear-gradient(120deg,var(--a),var(--b))}
+.gift-intro h3{font-size:clamp(32px,4vw,44px)}
+.gift-intro p{color:inherit;opacity:.9;max-width:30em}
+.gift-intro .when{grid-column:1;justify-self:start;color:inherit;text-align:left;font-size:20px;padding:3px 16px;border-radius:99px;background:rgba(255,255,255,.2)}
+.gift-intro .when:empty{display:none}
+.gift-intro .art{position:absolute;inset:0 0 0 auto;width:44%;pointer-events:none}
+.gift-intro .art .ic{position:absolute}
+.gift-intro .art .ic:nth-child(1){width:122px;height:122px;right:26px;bottom:12px}
+.gift-intro .art .ic:nth-child(2){width:66px;height:66px;right:154px;bottom:20px;rotate:-12deg}
+.gift-intro .art .ic:nth-child(3){width:38px;height:38px;right:160px;top:18px;rotate:10deg}
+.gift-intro .art .ic:nth-child(4){width:24px;height:24px;right:236px;top:54px;opacity:.75}
+.gift-intro .art .ic:nth-child(5){width:20px;height:20px;right:16px;top:16px;opacity:.75}
+.f-noel{--a:#4a0f22;--b:#b87b3c}.f-valentin{--a:#a81f4c;--b:#f0a0b6}.f-meres{--a:#f8d9df;--b:#e9a9bb;--fg:#4a1026}.f-peres{--a:#1d3247;--b:#5c7f97}.f-anniv{--a:#6b2350;--b:#e09a6a}.f-enfant{--a:#dcebf5;--b:#f6dfe6;--fg:#33304f}.f-budget{--a:#f3e2cb;--b:#d9a46e;--fg:#3b0d1f}
+@media(prefers-reduced-motion:no-preference){.gift-intro .art .ic:nth-child(n+3){animation:scint 3.2s ease-in-out infinite}.gift-intro .art .ic:nth-child(4){animation-delay:-1.1s}.gift-intro .art .ic:nth-child(5){animation-delay:-2.1s}@keyframes scint{50%{opacity:.35;scale:.8}}}
+/* apparition en douceur */
+.rv{opacity:0;transform:translateY(26px)}
+.rv.in-v{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.25,1);transition-delay:var(--rd,0s)}
+/* menu du bas, comme une appli */
+.tabs{display:none}
+@media(max-width:700px){
+ .fab{display:none}
+ nav div{display:none}nav{align-items:center}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -18px rgba(59,13,31,.5)}
+ .tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:14px;font-size:12px;text-decoration:none;color:var(--soft)}
+ .tabs svg{width:23px;height:23px}
+ .tabs a.on{color:var(--on);font-weight:600;background:var(--rose)}
+ .tabs a.w{color:#1f8f4e;font-weight:600}
+ .tabs #tfav:not(:empty){position:absolute;top:2px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--on);color:var(--paper);font-size:11px;line-height:18px;text-align:center;font-weight:600}
+ /* listes qui glissent sur le côté */
+ .seg,.chips,#fams,#qps,#out,#gbody .grid,#qz .grid,#favgrid,.aiout .picks{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1*var(--bord,0px));padding-inline:var(--bord,0px);scroll-padding-inline:var(--bord,0px)}
+ .seg::-webkit-scrollbar,.chips::-webkit-scrollbar,.ai .row::-webkit-scrollbar,#out::-webkit-scrollbar,.grid::-webkit-scrollbar,.picks::-webkit-scrollbar{display:none}
+ .in{--bord:max(5vw,16px)}form,.ai,.quiz{--bord:20px}
+ .seg button,.chips button,.ai .qp{flex:none}
+ #fams button{width:88px}
+ #notes{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start}
+ #out,#gbody .grid,#qz .grid,#favgrid,.aiout .picks{gap:12px;scroll-snap-type:x mandatory;padding-block:4px 16px}
+ #out .card,#gbody .grid .card,#qz .grid .card,#favgrid .card,.aiout .card{flex:0 0 min(80%,300px);margin:0;scroll-snap-align:start}
+ #out .empty,#favgrid .empty{flex:1;white-space:normal}
+ .card .bt{height:160px}
+ /* catalogue : flacon à gauche, texte à droite */
+ #grid .card{flex-direction:row}
+ #grid .stage{width:112px;flex:none;place-items:center;padding:12px 6px}
+ #grid .bt{height:136px}
+ #grid .cb{padding:13px 13px 14px}
+ #grid .insp,#grid .num{padding-right:42px}
+ #grid .insp{font-size:23px}
+ #grid .notes{font-size:16px}
+ #grid .share,.aiout .share{width:44px;padding:0;flex:none;font-size:0;gap:0}
+ #grid .price b{font-size:15px}
+ .opts:not(.qmode){grid-template-columns:1fr;gap:9px}.opts:not(.qmode) button{min-height:70px;padding-block:10px}
+ .opts.qmode button{min-height:158px;padding:20px 128px 20px 20px}
+ .opts.qmode .a{width:98px;height:98px;right:12px;bottom:16px}.opts.qmode .b{width:46px;height:46px;right:86px;bottom:8px}.opts.qmode .c{width:36px;height:36px;right:10px;top:10px}
+ .opts.qmode b{font-size:28px!important}
+ .gift-intro{padding:20px 20px 112px}
+ .gift-intro .art{width:100%}
+ .gift-intro .art .ic:nth-child(1){width:92px;height:92px;right:16px;bottom:10px}
+ .gift-intro .art .ic:nth-child(2){width:54px;height:54px;right:112px;bottom:14px}
+ .gift-intro .art .ic:nth-child(3){right:182px;bottom:44px;top:auto;width:30px;height:30px}
+ .gift-intro .art .ic:nth-child(4){right:226px;top:auto;bottom:20px}
+ .gift-intro .art .ic:nth-child(5){right:270px;top:auto;bottom:52px}
+ .band{padding-block:48px}
+ .why-grid div{padding:18px 20px}
+}
+@media(max-width:700px){html{scroll-padding-top:12px}}
+@media(max-width:365px){#grid .stage{width:88px}#grid .bt{height:112px}#grid .btns .wa:first-child svg{display:none}#grid .price b{font-size:13.5px}.tabs a{font-size:11px}}
 </style>
 </head>
 <body>
@@ -281,7 +399,7 @@ html.standalone .inst{display:none!important}
 })();
 </script>
 <nav><b>L'Atelier <i>Senteurs</i></b><div><a href="#conseil">Conseil</a><a href="#quiz">Quiz &amp; cadeaux</a><a href="#infos">Infos</a><a href="#catalogue">Catalogue</a><a href="#favoris">Favoris <span id="nfav"></span></a><a href="https://wa.me/33630657043" class="cta" id="navwa">Commander</a></div></nav>
-<a class="fab" id="fab" href="https://wa.me/33630657043" aria-label="Commander sur WhatsApp">Commander</a>
+<div class="tabs" role="navigation" aria-label="Menu"><a href="#conseil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v4h-4zM8 9h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM5 14h14"/></svg>Conseil</a><a href="#quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C7 7 7 3 9 3s3 2 3 4c0-2 1-4 3-4s2 4-3 4"/></svg>Cadeaux</a><a href="#catalogue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Catalogue</a><a href="#favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-8.600-9.200C2.700 7.600 4.600 5 7.300 5 9.600 5 11 6.300 12 8c1-1.700 2.400-3 4.700-3 2.700 0 4.600 2.600 3.900 5.800C19.500 15.400 12 20 12 20z"/></svg>Favoris<span id="tfav"></span></a><a class="w" id="twa" href="https://wa.me/33630657043"></a></div>
 
 <header class="band">
  <div class="in">
@@ -497,18 +615,120 @@ html.standalone .inst{display:none!important}
 const FAM={floral:"Floral",fruite:"Fruité",boise:"Boisé",ambre:"Ambré / oriental",frais:"Frais / agrumes",aquatique:"Aquatique",aromatique:"Aromatique",epice:"Épicé",gourmand:"Gourmand",musque:"Musqué",poudre:"Poudré",cuir:"Cuiré"};
 const G={F:"Femme",H:"Homme",U:"Mixte",E:"Enfant"};
 const COL={floral:"#e48aa6",fruite:"#f08a5d",boise:"#8a5a3c",ambre:"#c8742c",frais:"#e8c547",aquatique:"#4fa3c7",aromatique:"#6f9e6a",epice:"#b8432f",gourmand:"#e0b07a",musque:"#c9b8d9",poudre:"#f0c9d3",cuir:"#4a2c22"};
-const dot=k=>`<i class="dot" style="background:${COL[k]}"></i>`;
-const SHAPES=[
- 'M14 26h36l6 12v52q0 8-8 8H16q-8 0-8-8V38z',
- 'M8 34q0-8 8-8h32q8 0 8 8v56q0 8-8 8H16q-8 0-8-8z',
- 'M32 26c16 0 26 16 26 36s-10 36-26 36S6 82 6 62s10-36 26-36z'];
+// ---- illustrations : dessins des familles, des notes et des fêtes (symboles réutilisés partout) ----
+const ART=(()=>{
+ const rot=(n,s,o=0)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${o+i*360/n} 24 24)">${s}</g>`).join("");
+ const el=(x,y,a,b,f,r="")=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${r?` transform="rotate(${r})"`:""}/>`;
+ const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+ const pa=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`;
+ const li=(d,c,w=2,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+ const feuille=(x,y,r,k,c="#6f9e6a",v="#4d7a4c")=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M0 0C-9-8-8-22 0-30 8-22 9-8 0 0z",c)}${li("M0 0V-25M0-8l-4-5M0-8l4-5M0-15l-3-4M0-15l3-4",v,1.3)}</g>`;
+ const fleur=(a,b,c,n=5,w=6.5)=>rot(n,el(24,12.5,w,10.5,a)+li("M24 20V11",b,1.4))+ci(24,24,5,c)+ci(22.6,22.6,1.8,"#fff8");
+ const rose=(a,b,c)=>feuille(13,34,-125,.5)+feuille(35,34,125,.5)+rot(5,ci(24,13.5,9.5,a))+rot(5,ci(24,16.5,8,b),36)+ci(24,23,8.5,a)+li("M19 24c0-6 9-7 10-1 0 5-7 6-7 1 0-3 4-3 4-1",c,1.8);
+ const agrume=(e,f)=>feuille(35,14,55,.42)+ci(23,26,18,e)+ci(23,26,15.6,"#fffaf0")+Array.from({length:8},(_,i)=>`<path transform="rotate(${i*45} 23 26)" d="M23 24.4L18.2 14.4Q23 11 27.8 14.4z" fill="${f}"/>`).join("");
+ const fruit=(a,b)=>feuille(25,12,60,.5)+li("M24 14q0-5 2-8","#7a5236",2.2)+ci(24,28,15.5,a)+pa("M24 12.5c-7 9-7 22 0 31a15.5 15.5 0 0 0 0-31z",b)+el(16,23,2.6,5,"#fff7","25 16 23");
+ const baies=(a,b)=>li("M16 28C18 16 24 10 32 6M33 30C33 20 32 12 32 6","#6a7f4a",1.8)+feuille(31,8,75,.45)+ci(15.5,32,9.5,a)+ci(33,34,9.5,b)+ci(12.5,28.5,2.4,"#fff8")+ci(30,30.5,2.4,"#fff8");
+ const grappe=c=>feuille(24,13,-60,.42)+feuille(24,13,60,.42)+[[17,18],[24,17],[31,18],[14,25],[21,25],[28,25],[35,25],[17.5,32],[24.5,32],[31,32],[21,38.5],[28,38.5]].map(([x,y])=>ci(x,y,4.4,c)+ci(x-1.3,y-1.4,1.2,"#fff7")).join("");
+ const poire=(a,b)=>feuille(25,11,60,.45)+li("M24 13q0-5 2-8","#7a5236",2.2)+pa("M24 11c5 0 6 5 7 10 1 4 7 7 7 14 0 7-6 10-14 10S10 42 10 35c0-7 6-10 7-14 1-5 2-10 7-10z",a)+pa("M24 11c5 0 6 5 7 10 1 4 7 7 7 14 0 7-6 10-14 10 9-6 8-22 0-34z",b)+el(16.5,33,2.4,5,"#fff7","15 16 33");
+ const bois=(a,b,c)=>`<g transform="rotate(-18 24 24)">${pa("M8 16h24v18H8z",a)}${el(8,25,5,9,a)}${li("M12 21h14M14 27h12M11 31h12",b,1.3)}${el(33,25,8,10.5,b)}${el(33,25,6.3,8.6,c)}${`<ellipse cx="33" cy="25" rx="4" ry="5.6" fill="none" stroke="${b}" stroke-width="1.2"/><ellipse cx="33" cy="25" rx="1.7" ry="2.4" fill="${b}"/>`}</g>`+feuille(14,17,-25,.4);
+ const brin=(c,d)=>li("M24 45C24 32 24 20 24 6","#5f8a5c",1.8)+feuille(24,43,-45,.4)+feuille(24,43,45,.4)+[8,14,20,26].map((y,i)=>el(20,y+1,3.4,4.8,i%2?c:d,`-28 20 ${y}`)+el(28,y+1,3.4,4.8,i%2?d:c,`28 28 ${y}`)).join("")+el(24,6,3,4.6,c);
+ const goutte=(a,b,x="")=>pa("M24 4C33 16 38 23 38 30a14 14 0 0 1-28 0C10 23 15 16 24 4z",a)+pa("M24 4C33 16 38 23 38 30a14 14 0 0 1-14 14C32 36 31 18 24 4z",b)+li("M16 29q0 7 6 9","#fffb",2.4)+x;
+ const feve=(a,b)=>`<g transform="rotate(-32 17 26)">${el(17,26,9,14.5,a)}${li("M17 13c-5 8 5 17 0 26",b,2)}</g><g transform="rotate(28 32 25)">${el(32,25,8.5,13.5,a)}${li("M32 13c-5 7 5 16 0 24",b,2)}</g>`;
+ const S={
+ floral:rose("#e48aa6","#f3b6c8","#b84c70"),rose:rose("#d65a7c","#ee97ae","#9d2a4c"),
+ fruite:fruit("#f4a26b","#ee7f6a"),boise:bois("#8a5a3c","#6d4229","#e2bd90"),
+ ambre:goutte("#e79a3c","#c86f1f",ci(27,30,2,"#7a3b0c")+ci(22,24,1.3,"#7a3b0c")),
+ frais:agrume("#eebc2c","#f8d95a"),
+ aquatique:li("M5 32q5-6 9.500 0t9.500 0 9.500 0 9.500 0","#4fa3c7",3.4)+li("M5 40q5-6 9.500 0t9.500 0 9.500 0 9.500 0","#8cc8df",3.4)+`<g transform="translate(9.600 1) scale(.6)">${goutte("#8cc8df","#4fa3c7")}</g>`,
+ aromatique:brin("#8f7fc0","#b0a2da"),
+ epice:rot(8,pa("M24 23C19 16 20 8 24 3c4 5 5 13 0 20z","#9c4a26")+el(24,13,1.7,3.6,"#e6ae74"))+ci(24,24,3.4,"#6e2f16"),
+ gourmand:pa("M7 24C7 14 14 9 24 9s17 5 17 15z","#dfa878")+pa("M7 31h34c0 6-5 9-17 9S7 37 7 31z","#d1925f")+pa("M6 24h36q2 3.500 0 7H6q-2-3.500 0-7z","#fff1dc")+el(15,16,5,2.200,"#fff6","-30 15 16"),
+ musque:ci(16,28,10,"#c9b8d9")+ci(32,28,10,"#bba7d0")+ci(24,20,11,"#ded2ea")+el(24,33,14,7.500,"#cfc0de")+li("M18 19q3-5 8-4","#fff",2.200),
+ poudre:pa("M8 30h32v5q0 6-6 6H14q-6 0-6-6z","#d9a46e")+el(24,30,16,5,"#f1cfa6")+ci(24,20,12,"#f6d6de")+[[16,26],[21,28],[27,28],[32,26]].map(([x,y])=>ci(x,y,4.500,"#f0c0cd")).join("")+el(24,10,6,2.600,"#b84c70")+li("M18 18q2-4 6-4","#fff",2),
+ cuir:`<g transform="rotate(12 24 24)">${pa("M12 12q0-4 4-4h16q4 0 4 4v22q0 6-12 8-12-2-12-8z","#6b4030")}<path d="M15.500 13.500q0-2 2-2h13q2 0 2 2V33q0 4-8.500 5.500Q15.500 37 15.500 33z" fill="none" stroke="#e2b98f" stroke-width="1.400" stroke-dasharray="2.600 2.200"/>${ci(24,17,3,"#e6b77e")+ci(24,17,1.300,"#4a2c22")}</g>`,
+ vanille:li("M12 44C14 30 20 22 30 16","#4a2a1c",4)+li("M19 45C22 33 27 26 36 21","#6b3f28",3.600)+`<g transform="translate(9 -5) scale(.72)">${fleur("#fff0c9","#e6c987","#e9ae3c",5,6)}</g>`,
+ citron:agrume("#ecc52f","#fbe26d"),orange:agrume("#ee8a2c","#f9ab55"),pamplemousse:agrume("#f0a04b","#ee7a6c"),bergamote:agrume("#9fb93f","#dbe37a"),
+ jasmin:ci(24,24,22,"#a9c79b")+feuille(14,40,-60,.5,"#6f9e6a")+feuille(34,40,60,.5,"#6f9e6a")+fleur("#fffdf6","#e4dcc8","#e9bf4e",5,6),
+ blanche:ci(24,24,22,"#b9cfa6")+fleur("#fff3ec","#edc9bd","#e6a54a",6,5.500),
+ pivoine:rose("#ee9ab8","#f9cbda","#c8577f"),violette:fleur("#8f74c4","#6a4ea6","#f1cd55",5,7),
+ iris:li("M24 46V28","#5f8a5c",2.600)+rot(3,pa("M24 25C14 21 15 7 24 4c9 3 10 17 0 21z","#a996dc"),60)+rot(3,pa("M24 25C15 20 16 8 24 5c8 3 9 15 0 20z","#7a63bd")+li("M24 20v-8","#f3cf5a",2)),
+ lavande:brin("#8a76c8","#ab9ae0"),muguet:li("M12 44C12 26 18 12 36 8","#5f8a5c",2)+feuille(12,45,20,1)+[[21,17],[28,14],[35,13]].map(([x,y])=>pa(`M${x} ${y-4}c6 0 6 7 6 9q-3-2-6 0-3-2-6 0c0-2 0-9 6-9z`,"#fffdf4",'stroke="#d8d3bd" stroke-width=".8"')).join(""),
+ feuille:feuille(24,45,-34,1.050,"#7fae72","#4d7a4c")+feuille(24,45,30,1.150,"#5f9160","#3f6b42"),
+ menthe:feuille(24,45,-38,1.050,"#7fd0a0","#3f9a6c")+feuille(24,45,34,1.050,"#7fd0a0","#3f9a6c")+feuille(24,43,0,1.200,"#5dbb88","#2f8259"),
+ tabac:feuille(24,45,-34,1.050,"#b98a4d","#7f5828")+feuille(24,45,28,1.150,"#9c6d35","#6a451c"),
+ racine:li("M24 5C18 16 30 22 23 32S26 42 22 45M23 24C14 28 14 36 9 40M25 25c8 3 7 11 14 14M24 15c-5 3-8 3-11 7","#a77c4c",3)+feuille(24,9,-45,.35)+feuille(24,9,45,.35),
+ cedre:bois("#a5633f","#83452a","#eab88a"),santal:bois("#bd8a5a","#97663b","#f3d9b2"),
+ peche:fruit("#f8b486","#f08a78"),pomme:fruit("#c5493f","#a5302f"),poire:poire("#c9cf5e","#aab646"),
+ cassis:grappe("#4b2f63"),framboise:grappe("#d4426a"),cerise:baies("#c62f45","#a81f3a"),prune:baies("#7c4a8c","#63356f"),
+ cannelle:`<g transform="rotate(32 24 24)">${pa("M15 5h9v38h-9z","#a4602f")}${li("M19.500 6v36","#7b4119",1.600)}</g><g transform="rotate(-28 24 24)">${pa("M22 5h10v38H22z","#bd763c")}${li("M27 6v36","#8a4c1f",1.600)}</g>`+li("M11 26q13-5 26 0","#d8b27a",2.400),
+ cafe:feve("#6b3f28","#3b2013"),tonka:feve("#4b2c22","#8c6249"),amande:feve("#cf9558","#9a6331"),
+ cacao:`<g transform="rotate(-12 24 24)">${pa("M9 11h30v27H9z","#4a2a1c")}${[[11,13],[21,13],[31,13],[11,22],[21,22],[31,22],[11,31],[21,31],[31,31]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="6" rx="1" fill="#74452c"/>`).join("")}</g>`,
+ caramel:pa("M4 17l9 5v5l-9 5zM44 17l-9 5v5l9 5z","#f1cfa6")+`<rect x="12" y="14" width="24" height="21" rx="7" fill="#cf8436"/>`+li("M18 15q-3 9 0 19M25 15q-3 9 0 19","#eeb36d",2.400),
+ miel:pa("M24 5l16 9v19l-16 10L8 33V14z","#eeb033")+pa("M24 11l11 6v13l-11 7-11-7V17z","#f9d06c")+li("M17 21v7","#fff",2.400),
+ encens:li("M12 44L30 24","#7a5236",2.600)+ci(31,23,2.400,"#e8683a")+li("M32 19c-6-5 5-7 0-12M37 22c-3-5 5-6 3-11","#b9a7ae",2.400),
+ poivre:[[14,17],[29,13],[21,28],[35,27],[13,36],[29,39]].map(([x,y])=>ci(x,y,5.600,"#5b4744")+li(`M${x-3} ${y-1}q3-3 5 0`,"#93797a",1.300)).join(""),
+ poivrerose:li("M8 42C16 34 26 26 40 8","#7d8f58",1.800)+[[14,29],[23,35],[22,20],[32,26],[30,12],[39,19]].map(([x,y])=>ci(x,y,5.400,"#df6680")+ci(x-1.500,y-1.600,1.500,"#fff8")).join(""),
+ cardamome:[[15,28,-24],[32,24,22]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})">${pa(`M${x} ${y-17}c10 9 10 23 0 33-10-10-10-24 0-33z`,"#a3b566")}${li(`M${x} ${y-14}v27M${x-4} ${y-8}q-3 8 1 16M${x+4} ${y-8}q3 8-1 16`,"#71843d",1.300)}</g>`).join(""),
+ gingembre:pa("M8 29c0-6 6-8 10-6 0-6 3-12 8-11 5 0 5 6 3 10 5-2 12-2 12 4 0 5-6 6-10 5 1 6-2 11-7 10-4 0-5-5-5-8-5 3-11 1-11-4z","#dcb06b")+li("M13 27q3 2 5 1M25 17q-2 3 0 6M31 27q3-1 5 0M22 35q2 2 4 0","#a97c3c",1.500),
+ safran:rot(6,pa("M24 25C17 19 18 8 24 4c6 4 7 15 0 21z","#9a7fd0"))+li("M24 25l-7-9M24 25V12M24 25l7-9","#d9421f",2.400),
+ coco:ci(24,25,18,"#6b4530")+ci(24,25,15,"#fffaf2")+ci(24,25,9.500,"#eee2d2"),
+ mousse:ci(14,31,8,"#6f8f4e")+ci(25,26,10,"#87a75e")+ci(35,32,7.500,"#5f7f45")+`<path d="M6 36h37q-4 7-18 7T6 36z" fill="#7a5236"/>`+[[22,23],[28,28],[13,30],[34,31]].map(([x,y])=>ci(x,y,1.300,"#cfe09a")).join(""),
+ sel:pa("M24 6l13 9v17l-13 10-13-10V15z","#cfe6ee")+pa("M24 6l13 9-13 8-13-8z","#eef8fb")+li("M24 23v18","#a5cbd8",1.500),
+ coeur:pa("M24 42S6 31 6 18c0-6 4-10 9-10 4 0 7 2 9 6 2-4 5-6 9-6 5 0 9 4 9 10 0 13-18 24-18 24z","#d6456b")+li("M12 18q0-5 4-5","#fffa",2.600),
+ cadeau:`<rect x="7" y="20" width="34" height="23" rx="3" fill="#7a1d3f"/><rect x="5" y="14" width="38" height="8" rx="2.500" fill="#96305a"/><path d="M21 14h6v29h-6z" fill="#e3b178"/>`+li("M24 14C14 14 13 4 19 5c4 1 5 6 5 9 0-3 1-8 5-9 6-1 5 9-5 9z","#e3b178",2.800),
+ sapin:pa("M21 39h6v6h-6z","#7a5236")+pa("M24 4l10 13h-5l8 11h-5l8 12H8l8-12h-5l8-11h-5z","#4d8061")+[[24,16,"#f1cfa6"],[19,26,"#d6456b"],[29,28,"#f1cfa6"],[16,36,"#f1cfa6"],[25,36,"#d6456b"],[33,37,"#f1cfa6"]].map(([x,y,c])=>ci(x,y,1.900,c)).join("")+pa("M24 0l1.500 3.200 3.500.4-2.600 2.300.8 3.500L24 7.600 20.800 9.400l.8-3.500L19 3.600l3.500-.4z","#f0b84f"),
+ etoile:pa("M24 3c2 13 8 19 21 21-13 2-19 8-21 21C22 32 16 26 3 24 16 22 22 16 24 3z","#f0c069"),
+ gateau:`<rect x="7" y="26" width="34" height="16" rx="3" fill="#f6d6de"/>`+pa("M7 29q0-5 5-5h24q5 0 5 5c0 5-5 5-6 1-1 5-6 5-7 0-1 5-7 5-8 0-1 5-6 5-7 0-1 4-6 4-6-1z","#b84c70")+li("M16 24v-9M24 24v-9M32 24v-9","#d9a46e",2.600)+[16,24,32].map(x=>pa(`M${x} 6q4 5 0 8-4-3 0-8z`,"#f0a63c")).join(""),
+ noeud:pa("M24 24L7 13q-3 11 0 22zM24 24l17-11q3 11 0 22z","#2f4a63")+li("M10 20l9 4-9 4M38 20l-9 4 9 4","#4f7191",1.600)+`<rect x="19.500" y="18.500" width="9" height="11" rx="3" fill="#d9a46e"/>`,
+ lune:pa("M31 6a18 18 0 1 0 11 24A15 15 0 0 1 31 6z","#f2cf86")+`<g transform="translate(22 6) scale(.42)">${pa("M24 3c2 13 8 19 21 21-13 2-19 8-21 21C22 32 16 26 3 24 16 22 22 16 24 3z","#a9c8e0")}</g>`,
+ flacon:`<rect x="17" y="4" width="14" height="9" rx="2" fill="#d9a46e"/><rect x="20" y="12" width="8" height="5" fill="#b88550"/><rect x="8" y="16" width="32" height="28" rx="7" fill="#f6e3e6"/><path d="M11 25h26v11q0 5-5 5H16q-5 0-5-5z" fill="#d8607c"/><rect x="17" y="28" width="14" height="8" rx="1" fill="#fff8f3"/>`,
+ soleil:rot(8,pa("M22 10l2-7 2 7z","#eeb033"))+ci(24,24,11,"#f7cf60"),
+ flocon:rot(6,li("M24 24V5M24 11l-4-4M24 11l4-4M24 17l-4-4M24 17l4-4","#9cc6dc",2))+ci(24,24,2,"#9cc6dc")};
+ // éléments partagés par tous les flacons
+ const or=`<linearGradient id="gOr"><stop offset="0" stop-color="#8a5526"/><stop offset=".14" stop-color="#f8dfb2"/><stop offset=".32" stop-color="#d9a05f"/><stop offset=".55" stop-color="#a86f38"/><stop offset=".78" stop-color="#f3d09a"/><stop offset="1" stop-color="#8f5a2a"/></linearGradient>`;
+ const box=document.createElement("div");box.setAttribute("aria-hidden","true");box.style.cssText="position:absolute;width:0;height:0;overflow:hidden";
+ box.innerHTML=`<svg width="0" height="0"><defs>${or}<linearGradient id="gVe"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".16" stop-color="#fff" stop-opacity=".18"/><stop offset=".8" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient><radialGradient id="gOm"><stop offset="0" stop-color="#2a0a15" stop-opacity=".42"/><stop offset="1" stop-color="#2a0a15" stop-opacity="0"/></radialGradient></defs>${Object.entries(S).map(([k,v])=>`<symbol id="i-${k}" viewBox="0 0 48 48">${v}</symbol>`).join("")}</svg>`;
+ document.body.prepend(box);
+ return S;
+})();
+const ico=(k,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+const dot=k=>ico(k);
+// note -> dessin
+const NI={};
+Object.entries({citron:"citron,citron vert,verveine",orange:"orange,mandarine,orange sanguine,bigarade,agrumes,petit-grain",pamplemousse:"pamplemousse",bergamote:"bergamote",vanille:"vanille,panna cotta,crème",
+ rose:"rose,géranium",jasmin:"jasmin,fleur d'oranger,néroli,tubéreuse,fleurs blanches,fleur d'olivier,aubépine,datura",blanche:"gardénia,magnolia,lys,ylang-ylang,frangipanier,narcisse,osmanthus,nénuphar,lotus,orchidée,amaryllis,freesia,chèvrefeuille,fleurs,mimosa,cyclamen",
+ pivoine:"pivoine,œillet",violette:"violette,héliotrope,passiflore,ambrette",iris:"iris",lavande:"lavande,lilas,jacinthe,glycine,sauge,romarin,thym",muguet:"muguet",
+ cedre:"cèdre,bois,gaïac,cyprès,bouleau,pin,sapin,genévrier,bois de rose",santal:"santal,bois de cachemire",feuille:"patchouli,basilic,thé,notes vertes,galbanum,maté,laurier,myrte,bambou,herbes,estragon,shiso,coriandre,figue,foin",menthe:"menthe",tabac:"tabac",racine:"vétiver,papyrus,carvi",
+ peche:"pêche,abricot,melon,papaye,ananas,fruits,fruit de la passion,fruits confits,litchi",pomme:"pomme",poire:"poire",cassis:"cassis,mûre",framboise:"framboise,fraise,fruits rouges,groseille",cerise:"cerise,liqueur",prune:"prune",
+ cannelle:"cannelle",cafe:"café",tonka:"tonka,coumarine,réglisse",amande:"amande,pistache,fruits secs",cacao:"cacao,chocolat",caramel:"caramel,praliné,cassonade",miel:"miel,cire d'abeille",encens:"encens,myrrhe,oud,opoponax",
+ poivre:"poivre,poivre du sichuan,épices",poivrerose:"poivre rose,piment",cardamome:"cardamome",gingembre:"gingembre",safran:"safran",epice:"anis,anis étoilé,muscade,badiane",coco:"noix de coco,lait,riz",mousse:"mousse de chêne,truffe",sel:"sel,aldéhydes,pierre à fusil",
+ ambre:"ambre,ambre gris,benjoin,ciste,baume de tolu,baume du pérou,résines,élémi,styrax,rhum,cognac,davana",musque:"musc",cuir:"cuir,daim",aquatique:"notes marines,algues"}).forEach(([k,v])=>v.split(",").forEach(n=>NI[n]=k));
+const noteIco=n=>NI[n]?ico(NI[n]):"";
+
+// ---- grands flacons en verre, dans l'esprit du flacon 3D ----
+const FL=[ // verre, intérieur, niveau du liquide, haut du col, étiquette (y)
+ {o:"M34 58h52q18 0 18 18v62q0 18-18 18H34q-18 0-18-18V76q0-18 18-18z",n:"M35 65h50q12 0 12 12v56q0 12-12 12H35q-12 0-12-12V77q0-12 12-12z",l:84,y:58,e:100},
+ {o:"M42 50h36q14 0 14 14v78q0 14-14 14H42q-14 0-14-14V64q0-14 14-14z",n:"M43 57h34q8 0 8 8v72q0 8-8 8H43q-8 0-8-8V65q0-8 8-8z",l:78,y:50,e:97},
+ {o:"M60 56c30 0 47 22 47 50s-17 50-47 50-47-22-47-50 17-50 47-50z",n:"M60 63c26 0 40 19 40 42s-14 40-40 40-40-17-40-40 14-42 40-42z",l:85,y:57,e:97},
+ {o:"M44 56h32l24 20q4 4 4 9v56q0 15-15 15H31q-15 0-15-15V85q0-5 4-9z",n:"M46 63h28l20 17q3 3 3 7v47q0 11-11 11H34q-11 0-11-11V87q0-4 3-7z",l:87,y:56,e:100},
+ {o:"M60 156C24 130 10 112 10 88c0-20 13-34 30-34 9 0 15 4 20 11 5-7 11-11 20-11 17 0 30 14 30 34 0 24-14 42-50 68z",n:"M60 146C29 124 17 108 17 89c0-16 10-28 24-28 9 0 14 5 19 13 5-8 10-13 19-13 14 0 24 12 24 28 0 19-12 35-43 57z",l:82,y:63,e:92}];
+const CAPS=[
+ y=>`<rect x="41" y="${y-44}" width="38" height="33" rx="4" fill="url(#gOr)"/><path d="M46 ${y-39}v23M51 ${y-39}v23M56 ${y-39}v23M61 ${y-39}v23M66 ${y-39}v23M71 ${y-39}v23M75 ${y-39}v23" stroke="#6e4018" stroke-opacity=".38" stroke-width="1.300"/><rect x="40" y="${y-45}" width="40" height="6" rx="3" fill="url(#gOr)"/><rect x="40" y="${y-16}" width="40" height="6" rx="3" fill="url(#gOr)"/>`,
+ y=>`<circle cx="60" cy="${y-27}" r="17" fill="url(#gOr)"/><ellipse cx="54" cy="${y-34}" rx="5" ry="3.500" fill="#fff" opacity=".6"/>`,
+ y=>`<rect x="37" y="${y-39}" width="46" height="28" rx="6" fill="url(#gOr)"/><rect x="37" y="${y-39}" width="46" height="4" rx="2" fill="#fff" opacity=".45"/>`];
 let BID=0;
 function bottle(p){
- const c1=COL[p.f[0]]||"#d9a46e",c2=COL[p.f[1]]||c1,id="b"+(++BID);
- const sh=SHAPES[(parseInt(p.n,10)||p.i.length)%3];
- return `<svg viewBox="0 0 64 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect x="22" y="4" width="20" height="16" rx="3" fill="#d9a46e"/><rect x="26" y="18" width="12" height="8" fill="#b88550"/><path d="${sh}" fill="url(#${id})"/><rect x="13" y="40" width="5" height="44" rx="2.5" fill="#fff" opacity=".35"/><rect x="16" y="54" width="32" height="18" rx="2" fill="#fffaf6" opacity=".92"/><text x="32" y="67" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="10" fill="#3b0d1f">${esc(/^\d/.test(p.n)?p.n:p.n.slice(0,4))}</text></svg>`;
+ const c1=COL[p.f[0]]||"#d9a46e",c2=COL[p.f[1]]||c1,id="b"+(++BID),num=parseInt(p.n,10)||p.i.length;
+ const love=/^LOVE/.test(p.n),s=FL[love?4:p.g==="E"?2:num%4],cap=CAPS[love?1:p.g==="E"?1:num%7%3](s.y);
+ const t=esc(/^\d/.test(p.n)?p.n:p.n.slice(0,4));
+ return `<svg class="bt" viewBox="0 0 120 166" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient><clipPath id="${id}c"><path d="${s.n}"/></clipPath></defs><ellipse cx="60" cy="157" rx="54" ry="7" fill="url(#gOm)"/><path d="${s.o}" fill="#fff" fill-opacity=".45"/><g clip-path="url(#${id}c)"><rect x="0" y="${s.l}" width="120" height="80" fill="url(#${id})"/><rect x="0" y="${s.l}" width="120" height="3" fill="#fff" opacity=".55"/><path d="M59 50h2v88h-2z" fill="#fff" opacity=".35"/><rect x="78" y="${s.l}" width="14" height="70" fill="#fff" opacity=".12"/></g><path d="${s.o}" fill="url(#gVe)" stroke="#fff" stroke-opacity=".9" stroke-width="1.400"/><path d="${s.o}" fill="none" stroke="${c1}" stroke-opacity=".45" stroke-width=".8"/><rect x="50" y="${s.y-6}" width="20" height="8" fill="#fff" opacity=".5"/><rect x="46" y="${s.y-11}" width="28" height="7" rx="3" fill="url(#gOr)"/>${cap}<rect x="39" y="${s.e}" width="42" height="27" rx="2" fill="#fffaf5" opacity=".94"/><rect x="41" y="${s.e+2}" width="38" height="23" rx="1" fill="none" stroke="#c98f55" stroke-width=".7"/><text x="60" y="${s.e+18.500}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="600" font-size="15" fill="#3b0d1f">${t}</text></svg>`;
 }
-const notesHTML=p=>p.t.length?`<p class="notes">${p.t.slice(0,7).map(esc).join(" · ")}${p.t.length>7?` <em>+${p.t.length-7}</em>`:""}</p>`:"";
+// fiche parfum : la même partout (conseil, quiz, cadeaux, catalogue, favoris)
+const SHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function fiche(p,o={}){
+ return `<div class="card${o.top?" top":""}" style="--c1:${COL[p.f[0]]||"#d9a46e"};--c2:${COL[p.f[1]]||COL[p.f[0]]||"#d9a46e"}"><div class="stage">${o.pc?`<div class="ring" style="--p:${o.pc}"><span>${o.pc}%</span></div>`:""}${bottle(p)}</div>${favBtn(p)}<div class="cb"><div class="num">${esc(num(p.n))} · ${G[p.g]}${o.lab?` <span class="lab">${o.lab}</span>`:""}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}${famHTML(p)}${o.txt??notesHTML(p)}<div class="foot">${o.prix??priceHTML(p)}<div class="btns">${o.wa||waBtn(p)}${shareBtn(p)}</div></div></div></div>`;
+}
+const notesHTML=p=>p.t.length?`<p class="notes">${p.t.slice(0,5).map(esc).join(" · ")}${p.t.length>5?` <em>+${p.t.length-5}</em>`:""}${p.v?` <em class="vf" title="Notes vérifiées">✓ vérifiées</em>`:""}</p>`:"";
 const priceHTML=p=>`<div class="price">${Object.entries(p.p).map(([k,v])=>`<span>${k} ml <b>${eur(v)}</b></span>`).join("")}</div>`;
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 const key=p=>p.n+"|"+p.g;
@@ -521,7 +741,7 @@ const waHref=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const waOne=p=>waHref(`Bonjour ! Je voudrais commander le parfum ${num(p.n)} (${p.m==="Chogan"?p.i:"inspiré de "+p.i}, ${G[p.g]}). Quel format me conseilles-tu ?`);
 const SITE="https://lfrrj.github.io/atelier-senteur/?acces=ami";
 const shareTxt=p=>`J'ai trouvé ce parfum qui pourrait te plaire : ${num(p.n)}, ${p.m==="Chogan"?p.i:"inspiré de "+p.i+" ("+p.m+")"}. Notes : ${(p.t||[]).slice(0,5).join(", ")}. Découvre-le ici : ${SITE}`;
-const shareBtn=p=>`<a class="wa share" target="_blank" rel="noopener" href="${esc("https://wa.me/?text="+encodeURIComponent(shareTxt(p)))}" aria-label="Partager ce parfum sur WhatsApp">${WAI}Partager</a>`;
+const shareBtn=p=>`<a class="wa share" target="_blank" rel="noopener" href="${esc("https://wa.me/?text="+encodeURIComponent(shareTxt(p)))}" aria-label="Partager ce parfum sur WhatsApp">${SHI}Partager</a>`;
 const inspH=p=>p.m==="Chogan"?esc(p.i):`<span class="il">Inspiré de</span> ${esc(p.i)}`;
 const waBtn=p=>`<a class="wa" href="${esc(waOne(p))}">${WAI}Commander</a>`;
 const famHTML=p=>p.f.length?`<div class="fams">${p.f.map(x=>`<span>${dot(x)}${FAM[x]}</span>`).join("")}</div>`:"";
@@ -1139,7 +1359,7 @@ const REF=[
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9°]+/g," ").trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-{const h=waHref("Bonjour ! J'ai vu ton site de parfums et j'aimerais passer commande.");$("fab").href=h;$("fab").innerHTML=WAI+"Commander";$("navwa").href=h}
+{const h=waHref("Bonjour ! J'ai vu ton site de parfums et j'aimerais passer commande.");$("twa").href=h;$("twa").innerHTML=WAI+"Commander";$("navwa").href=h}
 
 const ALL=[...CAT.map(p=>({...p,cat:1})),...REF];
 const cnt={};ALL.forEach(p=>p.t.forEach(x=>cnt[x]=(cnt[x]||0)+1));
@@ -1188,16 +1408,18 @@ function cardHTML(r,k){
  const lab=r.exact?"Même inspiration":pc>=75?"Très proche":pc>=55?"Proche":"À découvrir";
  const why=r.exact?"C'est la version inspirée du parfum que tu as cité.":
   (r.sf.length||r.sn.length)?"En commun : "+[...r.sf.map(x=>FAM[x].toLowerCase()),...r.sn].map(x=>"<b>"+esc(x)+"</b>").join(", "):"";
- return `<div class="card${k?"":" top"}">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p></div><div class="side"><div class="ring" style="--p:${pc}"><span>${pc}%</span></div><div class="lab">${lab}</div>${favBtn(p)}</div></div>${famHTML(p)}<p class="why">${why}</p>${p.v?'<div class="ok">Notes vérifiées</div>':""}<div class="foot">${priceHTML(p)}<div class="btns">${waBtn(p)}${shareBtn(p)}</div></div></div></div>`;
+ return fiche(p,{top:!k,pc,lab,txt:`<p class="why">${why}</p>`});
 }
 
+const RAILS=["#genre","#fams","#notes","#out","#gtabs","#gbody .grid","#qz .grid","#cg","#cf","#favgrid",".aiout .picks"];
+function garde(f,sauf=[]){const m=RAILS.filter(q=>!sauf.includes(q)).map(q=>[q,document.querySelector(q)?.scrollLeft||0]);f();m.forEach(([q,x])=>{if(x){const e=document.querySelector(q);if(e)e.scrollLeft=x}})}
 function render(){
  // sélecteurs
  $("genre").innerHTML=[["","Tous"],["F","Femme"],["H","Homme"],["U","Mixte"],["E","Enfant"]].map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${st.genre===k}">${v}</button>`).join("");
  $("fams").innerHTML=Object.entries(FAM).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${st.fams.has(k)}">${dot(k)}${v}</button>`).join("");
  const q=norm(st.nq);
  const shown=NOTES.filter(n=>st.notes.has(n)||(q?norm(n).includes(q):NOTES.indexOf(n)<24));
- $("notes").innerHTML=shown.map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${st.notes.has(n)}">${esc(n)}</button>`).join("")||`<span class="hint">Aucune note trouvée.</span>`;
+ $("notes").innerHTML=shown.map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${st.notes.has(n)}">${noteIco(n)}${esc(n)}</button>`).join("")||`<span class="hint">Aucune note trouvée.</span>`;
  $("refbox").innerHTML=st.ref?`<div class="ref"><span><b>${esc(st.ref.i)}</b> · ${esc(st.ref.m)}<br>${st.ref.t.map(esc).join(", ")}</span><button type="button" id="unref">Retirer</button></div>`:"";
 
  // résultats
@@ -1213,7 +1435,7 @@ function render(){
 
 function renderFavs(){
  const list=CAT.filter(p=>FAVS.has(key(p)));
- $("nfav").textContent=list.length?"("+list.length+")":"";
+ $("nfav").textContent=list.length?"("+list.length+")":"";$("tfav").textContent=list.length||"";
  $("favgrid").innerHTML=list.length?list.map(catCard).join(""):`<p class="empty">Aucun favori pour l'instant. Touche le cœur d'un parfum, dans tes suggestions ou dans le catalogue.</p>`;
  $("copyfav").hidden=!list.length;$("favwa").hidden=!list.length;
  $("favwa").href=waHref("Bonjour ! Je voudrais commander ces parfums :\n"+list.map(p=>`- ${num(p.n)} ${p.i} (${G[p.g]})`).join("\n")+"\nQuels formats me conseilles-tu ?");
@@ -1302,6 +1524,10 @@ const QG=[
 ];
 const SAFE=new Set([...GIFTS_SAFE()]);
 function GIFTS_SAFE(){return["122|F","42|F","118|U","94|H","38|H","131|F","117|U","55|F","1|H","30|H","51|F","7|F"]}
+const OI={"L'été":"soleil","Le printemps":"pivoine","L'automne":"tabac","L'hiver":"flocon","Plutôt féminin":"rose","Plutôt masculin":"boise","Peu importe":"etoile","Vanille et caramel":"vanille","Café et chocolat":"cafe","Fruits":"framboise","Pas de sucré":"feuille",
+ "Ma chérie, ma compagne":"coeur","Mon chéri, mon compagnon":"coeur","Ma mère ou une femme de la famille":"pivoine","Mon père ou un homme de la famille":"noeud","Une amie":"rose","Un ami":"etoile","Un enfant":"lune","Je ne sais pas trop":"cadeau",
+ "Noël":"sapin","La Saint-Valentin":"coeur","Fête des mères ou des pères":"rose","Un anniversaire":"gateau","Sans occasion":"cadeau","Je ne sais pas":"etoile","Petit plaisir":"flacon","Joli cadeau":"flacon","Grand cadeau":"flacon"};
+const optIco=o=>{const k=OI[o[0]]||(o[2].f||[])[0];return k?ico(k,o[2].fmt||""):""};
 let qz={mode:"",i:0,a:[]};
 const QS=()=>qz.mode==="gift"?QG:QZ;
 function pickFmt(p,f){const k=Object.keys(p.p).map(Number).sort((a,b)=>a-b);if(!k.length)return null;
@@ -1317,18 +1543,18 @@ function whyHTML(r,ctx){
 function giftCard(r,ctx){
  const p=r.p,f=pickFmt(p,ctx.fmt);
  const msg=`Bonjour ! Je voudrais offrir le parfum ${num(p.n)} (${p.m==="Chogan"?p.i:"inspiré de "+p.i}, ${G[p.g]})${f?" en "+f[0]+" ml":""}${ctx.occT?" pour "+ctx.occT:""}. C'est pour un cadeau !`;
- return `<div class="card">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}</div>${favBtn(p)}</div>${famHTML(p)}${notesHTML(p)}${whyHTML(r,ctx)}<div class="foot">${f?`<p class="fmt">Format conseillé : <b>${f[0]} ml · ${eur(f[1])}</b></p>`:""}<a class="wa" href="${esc(waHref(msg))}">${WAI}Commander</a></div></div></div>`;
+ return fiche(p,{txt:notesHTML(p)+whyHTML(r,ctx),prix:f?`<p class="fmt">Format conseillé : <b>${f[0]} ml · ${eur(f[1])}</b></p>`:"",wa:`<a class="wa" href="${esc(waHref(msg))}">${WAI}Commander</a>`});
 }
 function renderQuiz(){
  const el=$("qz");
  if(!qz.mode){
-  el.innerHTML=`<p class="qq">C'est pour qui ?</p><div class="opts qmode"><button type="button" data-qmode="me"><b>Pour moi</b><span>5 questions sur tes goûts</span></button><button type="button" data-qmode="gift"><b>Pour offrir</b><span>Tu ne sais pas quoi offrir ? Décris la personne, je trouve le parfum.</span></button></div>`;
+  el.innerHTML=`<p class="qq">C'est pour qui ?</p><div class="opts qmode"><button type="button" data-qmode="me">${ico("flacon","a")}${ico("rose","b")}${ico("etoile","c")}<b>Pour moi</b><span>5 questions sur tes goûts</span></button><button type="button" data-qmode="gift">${ico("cadeau","a")}${ico("coeur","b")}${ico("etoile","c")}<b>Pour offrir</b><span>Tu ne sais pas quoi offrir ? Décris la personne, je trouve le parfum.</span></button></div>`;
   return;
  }
  const L=QS();
  if(qz.i<L.length){
   const Q=L[qz.i];
-  el.innerHTML=`<div class="qprog">${L.map((_,k)=>`<i class="${k<=qz.i?"on":""}"></i>`).join("")}</div><p class="hint">${qz.mode==="gift"?"Idée cadeau · ":""}Question ${qz.i+1} sur ${L.length}</p><p class="qq">${Q.q}</p><div class="opts">${Q.o.map((o,k)=>`<button type="button" data-qa="${k}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join("")}</div><div class="qnav"><button type="button" class="reset" id="qback">${qz.i?"Question précédente":"Changer de quiz"}</button></div>`;
+  el.innerHTML=`<div class="qprog">${L.map((_,k)=>`<i class="${k<=qz.i?"on":""}"></i>`).join("")}</div><p class="hint">${qz.mode==="gift"?"Idée cadeau · ":""}Question ${qz.i+1} sur ${L.length}</p><p class="qq">${Q.q}</p><div class="opts">${Q.o.map((o,k)=>`<button type="button" data-qa="${k}">${optIco(o)}<b>${o[0]}</b><span>${o[1]}</span></button>`).join("")}</div><div class="qnav"><button type="button" class="reset" id="qback">${qz.i?"Question précédente":"Changer de quiz"}</button></div>`;
   return;
  }
  const P={ref:null,fams:[],notes:[]};let g="",safe=0,mix=0,occ="",fete="",who="",fmt="m";
@@ -1365,6 +1591,7 @@ const FETE={
  peres(y){const d=new Date(y,5,1);d.setDate(1+(7-d.getDay())%7+14);return d}
 };
 const mo=new Date().getMonth()+1;
+const DECO={noel:["sapin","cadeau","etoile","etoile","etoile"],valentin:["rose","coeur","coeur","coeur","coeur"],meres:["pivoine","jasmin","coeur","violette","coeur"],peres:["noeud","boise","etoile","etoile","etoile"],anniv:["gateau","cadeau","etoile","coeur","etoile"],enfant:["lune","musque","etoile","coeur","etoile"],budget:["flacon","cadeau","etoile","coeur","etoile"]};
 let gk=(GIFTS.find(x=>x.m.includes(mo))||GIFTS[0]).k;
 function renderGifts(){
  $("gtabs").innerHTML=GIFTS.map(x=>`<button type="button" data-gift="${x.k}" aria-pressed="${gk===x.k}">${x.t}</button>`).join("");
@@ -1372,7 +1599,7 @@ function renderGifts(){
  let when="";
  if(x.date){const now=new Date();const at=y=>typeof x.date==="function"?x.date(y):new Date(y,x.date[0]-1,x.date[1]);let d=at(now.getFullYear());if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=at(now.getFullYear()+1);const j=Math.round((d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);when=j===0?"C'est aujourd'hui !":`Dans ${j} jour${j>1?"s":""}`}
  const list=x.n.map(k=>CAT.find(p=>key(p)===k)).filter(Boolean);
- $("gbody").innerHTML=`<div class="gift-intro"><div><h3>${x.t}</h3><p>${x.d}</p></div><div class="when">${when}</div></div><div class="grid">${list.map(catCard).join("")}</div>`;
+ $("gbody").innerHTML=`<div class="gift-intro f-${x.k}"><div class="art">${DECO[x.k].map(k=>ico(k)).join("")}</div><div><h3>${x.t}</h3><p>${x.d}</p></div><div class="when">${when}</div></div><div class="grid">${list.map(catCard).join("")}</div>`;
 }
 
 
@@ -1493,7 +1720,7 @@ function renderAI(){
  if(aiState.busy){o.innerHTML=`<p class="say wait">${esc(aiState.say||"Je regarde dans le catalogue…")}</p>`;return}
  if(aiState.err){o.innerHTML=`<p class="say">${esc(aiState.err)}</p>`;return}
  if(!aiState.picks.length&&!aiState.say){o.innerHTML=`<p class="say">Écris ta demande ou touche un exemple. Je te propose jusqu'à 4 parfums du catalogue, avec la raison de chaque choix.</p>`;return}
- o.innerHTML=`<p class="say">${esc(aiState.say)}</p>`+aiState.picks.map(({p,why})=>`<div class="card">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}</div>${favBtn(p)}</div>${famHTML(p)}<p class="why">${esc(why)}</p><div class="foot">${priceHTML(p)}<div class="btns">${waBtn(p)}${shareBtn(p)}</div></div></div></div>`).join("");
+ o.innerHTML=`<p class="say">${esc(aiState.say)}</p>`+`<div class="picks">${aiState.picks.map(({p,why})=>fiche(p,{txt:`<p class="why">${esc(why)}</p>`})).join("")}</div>`;
 }
 async function ask(q){
  q=(q||"").trim();if(!q||aiState.busy)return;
@@ -1535,15 +1762,15 @@ function renderCat(){
 }
 let catOpen=false;
 function fold(){
- const g=$("grid"),items=[...g.children],cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length);
- items.forEach((c,i)=>c.style.display=!catOpen&&i>=cols?"none":"");
- const rest=items.length-cols;
+ const g=$("grid"),items=[...g.children],cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length),vus=cols===1?3:cols;
+ items.forEach((c,i)=>c.style.display=!catOpen&&i>=vus?"none":"");
+ const rest=items.length-vus;
  $("more").hidden=rest<=0;
  $("more").textContent=catOpen?"Voir moins":`Voir plus (${rest} autre${rest>1?"s":""} parfum${rest>1?"s":""})`;
 }
 const foldObs=new ResizeObserver(()=>fold());foldObs.observe($("grid"));
 function catCard(p){
- return `<div class="card">${bottle(p)}<div><div class="ct"><div><div class="num">${esc(num(p.n))} · ${G[p.g]}</div><p class="insp">${inspH(p)}</p>${p.m==="Chogan"?'<div class="meta">Création</div>':""}</div>${favBtn(p)}</div>${famHTML(p)}${notesHTML(p)}${p.v?'<div class="ok">Notes vérifiées</div>':""}<div class="foot">${priceHTML(p)}<div class="btns">${waBtn(p)}${shareBtn(p)}</div></div></div></div>`;
+ return fiche(p);
 }
 
 const NSTOP=new Set(["de","du","des","la","le","les","l","d","by","pour","parfum","eau","the","et","edp","edt"]);
@@ -1580,14 +1807,14 @@ document.addEventListener("click",e=>{
  else if(d.r){st.ref=ALL[+d.r];st.genre=refGenre(st.ref);$("perf").value="";$("sugg").innerHTML=""}
  else if(b.id==="unref"){if(st.genre===refGenre(st.ref))st.genre="";st.ref=null}
  else if(b.id==="reset"){st.ref=null;st.genre="";st.fams.clear();st.notes.clear();st.nq="";$("nq").value="";$("perf").value="";$("sugg").innerHTML=""}
- else if("c" in d){cfam=d.c;renderCat();return}
- else if("cg" in d){cg=d.cg;renderCat();return}
+ else if("c" in d){cfam=d.c;garde(renderCat);return}
+ else if("cg" in d){cg=d.cg;garde(renderCat);return}
  else if(d.fav){toggleFav(d.fav)}
  else if(d.qa){qz.a[qz.i]=+d.qa;qz.i++;renderQuiz();const t=$("qz").getBoundingClientRect().top;if(t<80)window.scrollBy({top:t-90,behavior:"instant"});return}
  else if(b.id==="qback"){if(qz.i)qz.i--;else qz={mode:"",i:0,a:[]};renderQuiz();return}
  else if(b.id==="qagain"){qz={mode:"",i:0,a:[]};renderQuiz();return}
  else if(d.qmode){qz={mode:d.qmode,i:0,a:[]};renderQuiz();return}
- else if(d.gift){gk=d.gift;renderGifts();return}
+ else if(d.gift){gk=d.gift;garde(renderGifts,["#gbody .grid"]);return}
  else if(b.id==="more"){catOpen=!catOpen;fold();if(!catOpen)$("catalogue").scrollIntoView({block:"start"});return}
  else if(d.q){$("aq").value=d.q;ask(d.q);return}
  else if(b.id==="ask"){ask($("aq").value);return}
@@ -1595,7 +1822,7 @@ document.addEventListener("click",e=>{
   const t="Bonjour, voici mes parfums préférés :\n"+CAT.filter(p=>FAVS.has(key(p))).map(p=>`- ${num(p.n)} ${p.i} (${G[p.g]})`).join("\n");
   (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>$("copied").textContent="Liste copiée : colle-la dans ton message.",()=>$("copied").textContent="Copie impossible ici : note les numéros ci-dessous.");return}
  else return;
- render();
+ garde(render,d.fav?[]:["#out"]);
 });
 
 // démarre avec un exemple pour montrer le principe
@@ -1603,6 +1830,16 @@ if(!st.ref&&!st.fams.size&&!st.notes.size&&!(store&&store.getItem("conseil"))){s
 
 
 render();
+
+// onglet actif du menu du bas
+{const T=[...document.querySelectorAll(".tabs a[href^='#']")];
+ const maj=()=>{let k="";T.forEach(a=>{if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)k=a.hash});T.forEach(a=>a.classList.toggle("on",a.hash===k))};
+ let t=0;addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(()=>{t=0;maj()})},{passive:true});maj()}
+// les blocs apparaissent en douceur quand on descend
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ const io=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top>0)return;const b=e.target;io.unobserve(b);b.classList.add("in-v");setTimeout(()=>b.classList.remove("rv","in-v"),1300)}),{rootMargin:"0px 0px -7% 0px"});
+ document.querySelectorAll(".sec-h,.ai,#f,.res,.quiz,.gsel-h,#gbody,.why-grid>div,.filters,#grid,.favbar,footer .in>div").forEach(b=>{if(b.getBoundingClientRect().top<innerHeight)return;if(b.parentElement.matches(".why-grid,footer .in"))b.style.setProperty("--rd",[...b.parentElement.children].indexOf(b)*.12+"s");b.classList.add("rv");io.observe(b)});
+}
 }
 </script>
 <script>if(!document.documentElement.classList.contains("locked"))import("./flacon.js").catch(function(){})</script>
