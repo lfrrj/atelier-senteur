@@ -1,13 +1,13 @@
 /* Flacon 3D de la page d'accueil (image d'illustration, forme originale).
-   Si la 3D n'est pas disponible, le dessin d'origine reste affiché. */
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+   Si la 3D n'est pas disponible, l'image flacon-repli.webp reste affichée. */
+import * as T from './three-0.170.0.min.js';
 
 /* ---- À personnaliser : nom sur l'étiquette et couleurs ---- */
 const NOM=['Atelier','Senteurs'],SOUS='EXTRAIT DE PARFUM';
 const TEINTE={a:'#f98a62',b:'#b5143f'}; // haut et bas du liquide
 
 const hero=document.querySelector('header'),zone=document.getElementById('flacon'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<700;
-const R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){R=new T.WebGLRenderer({antialias:false,alpha:true,powerPreference:'low-power'})}
 R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
 hero.prepend(R.domElement);const cv=R.domElement;cv.id='flacon3d';cv.setAttribute('aria-label','Flacon de parfum en 3D, image d\'illustration');cv.setAttribute('role','img');
 const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);
@@ -148,8 +148,11 @@ cv.addEventListener('pointerdown',e=>{drag=e.clientX;moved=0;vel=0;cv.setPointer
 cv.addEventListener('pointermove',e=>{my=e.clientY/innerHeight*2-1;if(drag===null)return;const d=(e.clientX-drag)*.009;moved+=Math.abs(d);yaw+=d;vel=d*.6;drag=e.clientX;if(calm)frame(0)});
 const end=()=>{if(drag!==null&&moved<.04)spray();drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',()=>drag=null);
 
-document.documentElement.classList.add('flacon-ok');size();const ro=new ResizeObserver(size);ro.observe(hero);ro.observe(zone);
+size();frame(0);document.documentElement.classList.add('flacon-ok');const ro=new ResizeObserver(size);ro.observe(hero);ro.observe(zone);
 /* L'animation s'arrête quand elle n'est plus à l'écran */
-let seen=true,last=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
-if(calm)frame(0);else if(!window.__test)requestAnimationFrame(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(seen)frame(dt);requestAnimationFrame(loop)});
+let seen=true,last=0,fini=false;
+/* Le téléphone peut couper la 3D (mémoire, mise en veille) : l'image revient, puis on relance */
+cv.addEventListener('webglcontextlost',()=>{fini=true;ro.disconnect();cv.remove();document.documentElement.classList.remove('flacon-ok');window.__flacon?.('3D coupée par le téléphone')});
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
+if(calm)frame(0);else if(!window.__test)requestAnimationFrame(function loop(n){if(fini)return;const dt=Math.min(.05,(n-last)/1000);last=n;if(seen)frame(dt);requestAnimationFrame(loop)});
 if(window.__test)window.__frame=frame;

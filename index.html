@@ -3,12 +3,12 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Conseiller parfums</title>
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icone-v2-apple.png">
 <link rel="icon" type="image/png" href="icone-v2-192.png">
-<meta name="theme-color" content="#3b0d1f">
+<meta name="theme-color" content="#4a1d2f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Atelier Senteurs">
@@ -63,9 +63,10 @@ header .txt{pointer-events:auto}
 #flacon3d:active{cursor:grabbing}
 .fl{margin:0}
 .fl figcaption{text-align:center;font-size:14px;color:#ecd0d8;margin-top:10px}
-#flacon{display:none;height:clamp(360px,40vw,500px)}
-.flacon-ok #flacon{display:block}
-.flacon-ok .fl svg{display:none}
+#flacon{position:relative;height:clamp(360px,40vw,500px)}
+#flacon img{position:absolute;left:50%;top:0;height:108%;width:auto;max-width:none;transform:translateX(-50%)}
+.flacon-ok #flacon img{visibility:hidden}
+.fl figcaption{pointer-events:auto}
 @media(max-width:760px){#flacon{height:330px}}
 /* conseiller */
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
@@ -360,6 +361,12 @@ html.standalone .inst{display:none!important}
 }
 @media(max-width:700px){html{scroll-padding-top:12px}}
 @media(max-width:365px){#grid .stage{width:88px}#grid .bt{height:112px}#grid .btns .wa:first-child svg{display:none}#grid .price b{font-size:13.5px}.tabs a{font-size:11px}}
+/* iPhone : barre d'état et zones arrondies de l'écran */
+html{background:#4a1d2f}
+.gos{display:flex;flex-wrap:wrap;gap:12px}
+nav,.band{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+@media(max-width:700px){html{scroll-padding-top:calc(66px + env(safe-area-inset-top))}nav{position:sticky;top:0;background:#4a1d2f;backdrop-filter:none;padding-top:calc(8px + env(safe-area-inset-top))}
+.gos .go{flex:1 1 230px;justify-content:center}}
 </style>
 </head>
 <body>
@@ -422,76 +429,10 @@ html.standalone .inst{display:none!important}
   <div class="txt">
    <h1>Le parfum qui te ressemble, <em>sans hésiter</em></h1>
    <p>Cite un parfum que tu adores, ou dis-moi les notes que tu aimes. Je te montre les créations de mon catalogue qui s'en rapprochent le plus.</p>
-   <a class="go" href="#conseil">Trouver mon parfum</a> <a class="go" href="#quiz" data-qmode="gift" style="background:none;color:#fbeef1;border:1.5px solid rgba(255,255,255,.4);margin-left:6px">Trouver un cadeau</a>
+   <div class="gos"><a class="go" href="#conseil">Trouver mon parfum</a><a class="go" href="#quiz" data-qmode="gift" style="background:none;color:#fbeef1;border:1.5px solid rgba(255,255,255,.4)">Trouver un cadeau</a></div>
    <div class="figs"><div><b>11,90 €</b>à partir de</div></div>
   </div>
-  <figure class="fl"><div id="flacon"></div>
-  <svg viewBox="0 0 560 440" role="img" aria-label="Nature morte : trois flacons de parfum, une rose, une tranche d'agrume et une gousse de vanille">
-   <defs>
-    <radialGradient id="glow" cx=".55" cy=".45" r=".5"><stop offset="0" stop-color="#f1cfa6" stop-opacity=".45"/><stop offset="1" stop-color="#f1cfa6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#f6c8d4"/><stop offset=".55" stop-color="#d77c98"/><stop offset="1" stop-color="#9c3a5c"/></linearGradient>
-    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f7dcb6"/><stop offset=".6" stop-color="#d9a46e"/><stop offset="1" stop-color="#9a6334"/></linearGradient>
-    <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#5d1a33"/><stop offset=".5" stop-color="#3b0d1f"/><stop offset="1" stop-color="#1e050f"/></linearGradient>
-    <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#fbe3bf"/><stop offset=".5" stop-color="#d9a46e"/><stop offset="1" stop-color="#8a5629"/></linearGradient>
-    <linearGradient id="ledge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e2dd"/><stop offset="1" stop-color="#d8bdb6"/></linearGradient>
-   </defs>
-   <circle cx="300" cy="215" r="195" fill="url(#glow)"/>
-   <!-- tablette de marbre -->
-   <path d="M20 360h520v80H20z" fill="url(#ledge)"/>
-   <path d="M20 360h520v8H20z" fill="#fff" opacity=".6"/>
-   <path d="M60 400c60-10 120 12 190 0s150-14 240 4" stroke="#c9a9a2" stroke-width="2" fill="none" opacity=".6"/>
-   <!-- ombres -->
-   <ellipse cx="200" cy="362" rx="80" ry="9" fill="#3b0d1f" opacity=".35"/>
-   <ellipse cx="340" cy="362" rx="70" ry="8" fill="#3b0d1f" opacity=".35"/>
-   <ellipse cx="455" cy="362" rx="48" ry="6" fill="#3b0d1f" opacity=".3"/>
-   <!-- grand flacon facetté rose -->
-   <rect x="180" y="60" width="40" height="52" rx="6" fill="url(#cap)"/>
-   <rect x="186" y="64" width="8" height="44" rx="3" fill="#fff" opacity=".45"/>
-   <rect x="188" y="110" width="24" height="16" fill="#b88550"/>
-   <path d="M140 126h120l18 40v170q0 24-24 24H146q-24 0-24-24V166z" fill="url(#g1)"/>
-   <path d="M140 126h40v234h-34q-24 0-24-24V166z" fill="#fff" opacity=".22"/>
-   <path d="M122 166h156" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
-   <path d="M122 250h156v86q0 24-24 24H146q-24 0-24-24z" fill="#7a2443" opacity=".35"/>
-   <rect x="160" y="200" width="80" height="54" rx="3" fill="#fff8f6"/>
-   <text x="200" y="224" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="18" fill="#3b0d1f">N° 42</text>
-   <text x="200" y="242" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" letter-spacing="1" fill="#7a2443">EAU DE PARFUM</text>
-   <!-- flacon rond doré -->
-   <rect x="322" y="170" width="36" height="34" rx="17" fill="url(#g3)"/>
-   <rect x="330" y="202" width="20" height="12" fill="#b88550"/>
-   <circle cx="340" cy="290" r="76" fill="url(#g2)"/>
-   <path d="M282 252a76 76 0 0 1 60-38" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".5"/>
-   <path d="M264 300a76 76 0 0 0 152 0z" fill="#9a6334" opacity=".3"/>
-   <ellipse cx="340" cy="292" rx="30" ry="18" fill="#fffaf2" opacity=".9"/>
-   <text x="340" y="297" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="15" fill="#3b0d1f">N° 118</text>
-   <!-- petit flacon carré sombre -->
-   <rect x="440" y="238" width="30" height="26" rx="4" fill="url(#cap)"/>
-   <path d="M420 262h70q8 0 8 8v82q0 8-8 8h-70q-8 0-8-8v-82q0-8 8-8z" fill="url(#g3)"/>
-   <path d="M420 262h18v98h-18q-8 0-8-8v-82q0-8 8-8z" fill="#fff" opacity=".18"/>
-   <rect x="428" y="296" width="54" height="28" rx="2" fill="#d9a46e"/>
-   <text x="455" y="315" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="13" fill="#3b0d1f">N° 127</text>
-   <!-- rose -->
-   <g transform="translate(78 330)">
-    <path d="M0 30c-4-20 8-40 30-46" stroke="#5f7d4e" stroke-width="4" fill="none"/>
-    <path d="M10 6c-14-4-22 4-24 14 12 2 20-4 24-14z" fill="#6f9e6a"/>
-    <circle cx="0" cy="0" r="26" fill="#b8325a"/>
-    <path d="M-20-6a22 22 0 0 1 40 0c-8-8-30-8-40 0z" fill="#e0607f"/>
-    <path d="M-12 4c6-14 26-14 26 0-8-6-18-6-26 0z" fill="#8f1f43"/>
-    <circle cx="0" cy="-2" r="7" fill="#e0607f"/>
-   </g>
-   <!-- tranche d'agrume -->
-   <g transform="translate(520 380)">
-    <circle r="26" fill="#f1c84a"/><circle r="21" fill="#fbe48a"/>
-    <path d="M0 0L0-21M0 0L18-10M0 0L18 10M0 0L0 21M0 0L-18 10M0 0L-18-10" stroke="#f1c84a" stroke-width="3"/>
-   </g>
-   <!-- gousse de vanille -->
-   <path d="M250 392c40-6 90-4 130 6" stroke="#3a1f12" stroke-width="6" stroke-linecap="round" fill="none"/>
-   <path d="M258 390c30-4 70-3 100 3" stroke="#6b4429" stroke-width="2" fill="none"/>
-   <!-- pétales qui flottent -->
-   <path d="M90 90c10-14 30-12 30 4-12 6-22 6-30-4z" fill="#f6c8d4" opacity=".8"/>
-   <path d="M470 120c6-12 24-12 26 2-10 6-18 6-26-2z" fill="#f6c8d4" opacity=".6"/>
-   <path d="M420 60c4-8 16-8 18 2-6 4-12 4-18-2z" fill="#f1cfa6" opacity=".7"/>
-   <circle cx="110" cy="200" r="3" fill="#f1cfa6"/><circle cx="500" cy="200" r="4" fill="#f1cfa6" opacity=".7"/><circle cx="290" cy="40" r="3" fill="#fff" opacity=".6"/>
-  </svg>
+  <figure class="fl"><div id="flacon"><img src="flacon-repli.webp" alt="Flacon de parfum en verre avec un bouchon doré" fetchpriority="high"></div>
   <figcaption>Image d'illustration : ce flacon ne représente pas le vrai produit.</figcaption></figure>
  </div>
 </header>
@@ -1858,6 +1799,13 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce
 }
 }
 </script>
-<script>if(!document.documentElement.classList.contains("locked"))import("./flacon.js").catch(function(){})</script>
+<script>if(!document.documentElement.classList.contains("locked"))(function(){
+ // flacon 3D : nouvel essai si le chargement échoue ; toucher 3 fois la légende affiche l'état
+ var n=0,etat="chargement",cap=document.querySelector(".fl figcaption"),t=0;
+ var l=document.createElement("link");l.rel="modulepreload";l.href="three-0.170.0.min.js";document.head.appendChild(l);
+ function go(){import("./flacon.js?v=3"+(n?"&essai="+n:"")).then(function(){etat="affichée"},function(e){var c=document.getElementById("flacon3d");if(c)c.remove();window.__flacon(String(e&&e.message||e))})}
+ window.__flacon=function(m){etat=m;if(++n<4)setTimeout(go,1500*n)};
+ cap.addEventListener("click",function(){if(++t===3)cap.textContent="3D : "+etat+" (essais : "+Math.min(n+1,4)+")"});
+ go()})()</script>
 </body>
 </html>
