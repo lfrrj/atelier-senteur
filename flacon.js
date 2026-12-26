@@ -4,7 +4,7 @@ import * as T from './three-0.170.0.min.js';
 
 /* ---- À personnaliser : nom sur l'étiquette et couleurs ---- */
 const NOM=['Atelier','Senteurs'],SOUS='EXTRAIT DE PARFUM';
-const TEINTE={a:'#f98a62',b:'#b5143f'}; // haut et bas du liquide
+const TEINTE={a:'#ff9a66',b:'#d11a4a'}; // haut et bas du liquide
 
 const hero=document.querySelector('header'),zone=document.getElementById('flacon'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<700;
 let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){R=new T.WebGLRenderer({antialias:false,alpha:true,powerPreference:'low-power'})}
@@ -12,12 +12,14 @@ R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
 hero.prepend(R.domElement);const cv=R.domElement;cv.id='flacon3d';cv.setAttribute('aria-label','Flacon de parfum en 3D, image d\'illustration');cv.setAttribute('role','img');
 const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);
 
+const STUDIO=new T.WebGLCubeRenderTarget(small?256:512,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
 /* Éclairage de studio : panneaux lumineux qui se reflètent dans le verre et l'or */
 {const E=new T.Scene();E.background=new T.Color('#160709');
  const p=(w,h,x,y,z,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
  p(.9,8,-5,1,3.5,'#fff3ee',2.6);p(.35,8,-3.2,1,5,'#fff1e6',8);p(2,7,5.5,1,2,'#ffd2bd',5);p(6,1.6,0,7,1.5,'#fff',7);
  p(.5,7,3.4,0,-6,'#ffcfa8',2);p(.5,7,-3.4,0,-6,'#ffcfa8',2);p(10,1.2,0,-5,2,'#8a2e46',2.5);p(3,3,0,2,-7,'#ff9a86',1.5);p(7,5,0,1.5,8,'#ffd9bf',.8);p(7,2.5,0,6,-3,'#ffe6d0',4);p(2.5,1.2,-1.5,3.5,6,'#fff',4);
- const g=new T.PMREMGenerator(R);S.environment=g.fromScene(E,.012).texture;g.dispose()}
+ const g=new T.PMREMGenerator(R);S.environment=g.fromScene(E,.012).texture;g.dispose();
+ const cc=new T.CubeCamera(.1,30,STUDIO);cc.update(R,E)}
 const key=new T.DirectionalLight('#fff3ea',1.4);key.position.set(-3,5,4);S.add(key);
 const rim=new T.DirectionalLight('#ffc4a0',1.2);rim.position.set(4,2,-3);S.add(rim);
 
@@ -40,27 +42,79 @@ const LUM={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFac
 /* Flacon */
 const F=new T.Group();S.add(F);
 const add=(g,m,y=0,p=F,o=0)=>{const x=new T.Mesh(g,m);x.position.y=y;x.renderOrder=o;p.add(x);return x};
-const gold=new T.MeshPhysicalMaterial({color:'#efc08a',metalness:1,roughness:.16,clearcoat:.7,clearcoatRoughness:.08,envMapIntensity:1.35,emissive:'#7a4216',emissiveIntensity:.18});
-/* Verre : reflets ajoutés à la lumière (il reste transparent sur le fond du site) + légère teinte */
-const refl=(side,i)=>new T.MeshPhysicalMaterial({color:'#000',roughness:.03,metalness:0,ior:1.5,specularIntensity:1,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:i,side,transparent:true,depthWrite:false,...LUM});
-const tint=new T.MeshPhysicalMaterial({color:'#ffe9ef',roughness:.2,transparent:true,opacity:.05,depthWrite:false});
+const gold=new T.MeshPhysicalMaterial({color:'#f2c891',metalness:1,roughness:.13,clearcoat:.7,clearcoatRoughness:.08,envMapIntensity:1.35,emissive:'#7a4216',emissiveIntensity:.18});
 const BW=1.86,BH=1.84,BD=1.1,BB=.17,BY=-1.05;
-const body=pave(BW,BH,BD,.34,BB,12);
-add(body,refl(T.BackSide,.8),BY,F,2);add(body,tint,BY,F,3);add(body,refl(T.FrontSide,.85),BY,F,6);
-/* Base épaisse : bloc de verre sous le liquide */
-add(pave(BW-.2,.3,BD-.2,.24,.08,6),new T.MeshPhysicalMaterial({color:'#ffdfe7',roughness:.08,transparent:true,opacity:.22,depthWrite:false}),BY+.05,F,1);
-/* Liquide */
-const LB=BY+.3,LT=.4,juG=pave(BW-.13,LT-LB+.6,BD-.13,.3,.13,8);
-/* surface du liquide bien plate, jusqu'aux parois */
-{const P=juG.attributes.position,h=LT-LB;for(let i=0;i<P.count;i++)if(P.getY(i)>h)P.setY(i,h);lisse(juG,h-1e-5)}
-juG.setAttribute('color',new T.BufferAttribute(new Float32Array(juG.attributes.position.count*3),3));
-const juM=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.06,envMapIntensity:.45,clearcoat:1,transparent:true,opacity:.86,emissive:'#fff',emissiveIntensity:.34});
-juM.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance*=vColor*(.5+1.*pow(clamp(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),0.,1.),1.4));')};
-add(juG,juM,LB,F,1);
+const LV=1.42; // hauteur du parfum dans le flacon
+/* Verre et parfum : chaque rayon de lumière est suivi à travers le flacon (réfraction, reflets internes, couleur selon l'épaisseur) */
+const V={cam:{value:new T.Vector3()},mo:{value:new T.Matrix4()},vp:{value:new T.Matrix4()},env:{value:STUDIO.texture},pente:{value:new T.Vector2()},ech:{value:small?2:4},
+ h1:{value:new T.Color('#7a2443')},h2:{value:new T.Color('#3b0d1f')},h3:{value:new T.Color('#250612')},ca:{value:new T.Color(TEINTE.a)},cb:{value:new T.Color(TEINTE.b)}};
+const verre=new T.ShaderMaterial({uniforms:V,toneMapped:false,vertexShader:`varying vec3 q;void main(){q=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`
+ precision highp float;varying vec3 q;uniform vec3 cam,h1,h2,h3,ca,cb;uniform mat4 mo,vp;uniform samplerCube env;uniform vec2 pente;uniform int ech;
+ const float W=${BW/2},H=${BH/2},D=${BD/2},B=.17,NV=1.5,NL=1.37;
+ float rr(vec2 p,vec2 h,float r){vec2 k=abs(p)-h+r;return length(max(k,0.))+min(max(k.x,k.y),0.)-r;}
+ float ex(vec3 p,vec2 h,float r,float z,float b){vec2 w=vec2(rr(p.xy,h,r),abs(p.z)-z);return length(max(w,0.))+min(max(w.x,w.y),0.)-b;}
+ float so(vec3 p){return ex(p-vec3(0.,H,0.),vec2(W-B,H-B),.34,D-B,B);}
+ float sc(vec3 p){return ex(p-vec3(0.,H+.08,0.),vec2(.65,.56),.2,.27,.14);}
+ vec3 no(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*so(p+e.xyy)+e.yyx*so(p+e.yyx)+e.yxy*so(p+e.yxy)+e.xxx*so(p+e.xxx));}
+ vec3 nc(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*sc(p+e.xyy)+e.yyx*sc(p+e.yyx)+e.yxy*sc(p+e.yxy)+e.xxx*sc(p+e.xxx));}
+ vec3 studio(vec3 d,float l){return min(textureCube(env,mat3(mo)*d,l).rgb,vec3(9.));}
+ float haut(vec3 p){return p.y-${LV}-dot(p.xz,pente);}
+ // ce que voit un rayon qui sort du flacon : bague dorée, sol, fond de la page, panneaux du studio
+ vec3 dehors(vec3 p,vec3 d){
+  if(p.y>2.*H-.03&&length(p.xz)<.36)return vec3(.95,.6,.3)*(.12+.75*pow(max(0.,1.-length(p.xz)/.36),.5)*.5+studio(reflect(d,vec3(0.,1.,0.)),2.)*.45);
+  vec3 a=(mo*vec4(p,1.)).xyz,w=mat3(mo)*d;
+  vec3 st=vec3(studio(d+.018*d.zxy,1.).r,studio(d,1.).g,studio(d-.018*d.zxy,1.).b);
+  vec4 c=vp*vec4(a+w*2.2,1.);vec2 u=clamp(c.xy/c.w*.5+.5,-.3,1.3);u.y=1.-u.y;
+  float g=length((u-vec2(.75,.4))/vec2(1.2,.9));vec3 f=g<.55?mix(h1,h2,g/.55):mix(h2,h3,min(1.,(g-.55)/.45));
+  // grand voile lumineux placé derrière le flacon, comme en photo de produit
+  vec2 v=a.xy+w.xy/max(.25,-w.z)*1.4-vec2(.1,.1);float vo=exp(-dot(v,v)*.62)*smoothstep(.0,.5,-w.z);
+  f+=vec3(1.,.8,.68)*vo*(p.y<${LV}&&p.y>.3?1.05:.16);
+  if(w.y<-.05){vec3 s=a+w*((-1.34-a.y)/w.y);f=mix(f,cb*.35*exp(-dot(s.xz,s.xz)*.35),smoothstep(-.05,-.4,w.y));}
+  return f+max(st-.22,0.)*.5+st*.06;}
+ vec3 teinte(float y){return mix(cb,ca,smoothstep(.1,1.5,y));}
+ vec3 rayon(vec3 q){
+  vec3 v=normalize(q-cam),n=no(q),p=q,d=refract(v,n,1./NV),T=vec3(1.),L=vec3(0.);
+  float F=.04+.96*pow(1.-clamp(dot(-v,n),0.,1.),5.);int m=0;bool fini=false; // m : 0 verre, 1 parfum, 2 air
+  for(int i=0;i<8;i++){
+   float t=.006;
+   if(m==0){bool c=false;
+    for(int j=0;j<20;j++){vec3 x=p+d*t;float a=sc(x),b=-so(x);if(a<.0015){c=true;break;}if(b<.0008&&t>.02)break;t+=max(.0015,min(a,max(b,.004)));}
+    p+=d*t;T*=exp(-vec3(.05,.12,.09)*t);
+    if(c){vec3 k=nc(p);float s=haut(p);
+     L+=T*vec3(1.,.72,.5)*.35*smoothstep(.022,.0,abs(s));
+     if(s<0.){d=refract(d,k,NV/NL);p-=k*.004;m=1;}
+     else{vec3 e=refract(d,k,NV);if(dot(e,e)<.1){d=reflect(d,k);p+=k*.004;}else{d=e;p-=k*.004;m=2;}}
+    }else{vec3 k=no(p),e=refract(d,-k,NV);
+     if(dot(e,e)<.1){d=reflect(d,-k);p-=k*.004;T*=.94;}
+     else{L+=T*dehors(p,e);fini=true;break;}}
+   }else{
+    for(int j=0;j<16;j++){float a=-sc(p+d*t);if(a<.0015)break;t+=max(.002,a);}
+    // surface du parfum
+    float s=haut(p),vs=d.y-dot(d.xz,pente),ts=-s/vs;bool surf=ts>.001&&ts<t;if(surf)t=ts;
+    // tube plongeur
+    float A=dot(d.xz,d.xz),Bb=dot(p.xz,d.xz),C=dot(p.xz,p.xz)-.00068,De=Bb*Bb-A*C;
+    if(De>0.&&A>1e-5){float tt=(-Bb-sqrt(De))/A;if(tt>0.&&tt<t&&(p+d*tt).y>.36){vec3 x=p+d*tt,k=normalize(vec3(x.x,0.,x.z));float lu=.25+.75*pow(abs(dot(k,d)),.6);
+      if(m==1){vec3 z=exp(-(1.03-teinte(x.y)/max(teinte(x.y).r,.01))*tt*2.);T*=z;}
+      L+=T*vec3(1.,.9,.84)*(m==1?.13:.26)*lu;T*=m==1?.72:.55;}}
+    if(m==1){vec3 c=teinte(p.y+d.y*t*.5),z=exp(-(1.03-c/max(c.r,.01))*t*mix(2.7,2.5,smoothstep(.1,1.5,p.y)));L+=T*(1.-exp(-t*1.6))*c*mix(.44,.26,smoothstep(.2,1.4,p.y));T*=z;}
+    p+=d*t;
+    if(surf){vec3 k=normalize(vec3(-pente.x,1.,-pente.y));
+     if(m==1){vec3 e=refract(d,-k,NL);if(dot(e,e)<.1){d=reflect(d,-k);p-=k*.004;}else{d=e;p+=k*.004;m=2;}}
+     else{float f=.03+.97*pow(1.-clamp(-dot(d,k),0.,1.),5.);L+=T*f*studio(reflect(d,k),1.)*.6+T*teinte(1.4)*.1;T*=1.-f;d=refract(d,k,1./NL);p-=k*.004;m=1;}
+    }else{vec3 k=nc(p);vec3 e=refract(d,-k,m==1?NL/NV:1./NV);d=dot(e,e)<.1?reflect(d,-k):e;p+=k*.004;m=0;}
+   }}
+  if(!fini)L+=T*dehors(p,d)*.6;
+  vec3 c=L*(1.-F)+studio(reflect(v,n),.5)*F*1.9;
+  c=mix(c,1.-exp(-(c-.55)/.45)*.45,step(.55,c)); // hautes lumières adoucies
+  return pow(clamp(c,0.,1.),vec3(1./2.2));}
+ // plusieurs rayons par pixel : contours lisses
+ void main(){vec3 a=dFdx(q),b=dFdy(q),c=rayon(q+a*.125+b*.375);
+  if(ech>1){c+=rayon(q-a*.125-b*.375);if(ech>2){c+=rayon(q+a*.375-b*.125)+rayon(q-a*.375+b*.125);c*=.25;}else c*=.5;}
+  gl_FragColor=vec4(c,1.);}`});
+const body=pave(BW,BH,BD,.34,BB,12),corps=add(body,verre,BY,F,1);
 /* Col, tube plongeur, bague et pompe */
 const TOP=BY+BH;
-add(new T.CylinderGeometry(.2,.22,.16,40),refl(T.FrontSide,2),TOP+.06,F,6);
-add(new T.CylinderGeometry(.016,.016,TOP-LB,10),new T.MeshStandardMaterial({color:'#fff3ec',roughness:.3,transparent:true,opacity:.6}),(TOP+LB)/2,F,2);
+add(new T.CylinderGeometry(.2,.22,.1,40),gold,TOP+.02);
 const lathe=a=>new T.LatheGeometry(a.map(p=>new T.Vector2(...p)),72);
 add(lathe([[0,0],[.3,0],[.33,.015],[.34,.05],[.34,.1],[.32,.13],[.13,.14],[.13,.18],[0,.18]]),gold,TOP+.04);
 const pump=new T.Group();pump.position.y=TOP+.22;F.add(pump);
@@ -85,7 +139,8 @@ drawLab();Promise.all(['italic 600 150px "Cormorant Garamond"','500 46px Jost'].
 /* Halo derrière le flacon et lueur au sol */
 const soft=canv(128,128,(x)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffffff80');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,128,128)});
 const flat=(w,h,m,y)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:soft,transparent:true,depthWrite:false,...m}));o.rotation.x=-Math.PI/2;o.position.y=y;S.add(o);return o};
-const glow=flat(6.5,3.6,{blending:T.AdditiveBlending,opacity:.5},-1.34),shade=flat(2.9,1.6,{color:'#000',opacity:.65},-1.33);
+const caus=canv(256,256,x=>{x.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const a=i*2.4,k=30+i%7*9;x.strokeStyle=`rgba(255,255,255,${.05+.05*(i%3)})`;x.lineWidth=2+i%4*2;x.filter='blur(2px)';x.beginPath();x.ellipse(128+Math.cos(a)*22,128+Math.sin(a*1.7)*16,k,k*(.35+.1*(i%4)),a*.25,.3+i%5*.4,2.3+i%6*.35);x.stroke()}x.filter='none';x.globalCompositeOperation='destination-in';const g=x.createRadialGradient(128,128,10,128,128,122);g.addColorStop(0,'#fff');g.addColorStop(.6,'#ffffffb0');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,256,256)});
+const glow=flat(6.5,3.6,{blending:T.AdditiveBlending,opacity:.5},-1.34),shade=flat(2.9,1.6,{color:'#000',opacity:.65},-1.33),lueur=flat(4.4,2.6,{map:caus,color:TEINTE.a,blending:T.AdditiveBlending,opacity:.55},-1.325);lueur.position.x=.55;lueur.position.z=.35;
 const halo=new T.Mesh(new T.PlaneGeometry(5,5),new T.MeshBasicMaterial({map:soft,transparent:true,depthWrite:false,...LUM,opacity:.16}));halo.position.set(0,.2,-2.2);S.add(halo);
 
 /* Brume : chaque goutte est calculée par la carte graphique */
@@ -112,20 +167,23 @@ const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute
 const dust=new T.Points(dg,new T.PointsMaterial({map:soft,color:'#ffd39a',size:.075,transparent:true,opacity:.6,depthWrite:false,blending:T.AdditiveBlending}));dust.frustumCulled=false;S.add(dust);
 
 /* Couleurs */
-{const a=new T.Color(TEINTE.a),b=new T.Color(TEINTE.b),k=new T.Color(),P=juG.attributes.position,C=juG.attributes.color,h=LT-LB;
- for(let j=0;j<P.count;j++){k.copy(b).lerp(a,Math.pow(Math.min(1,Math.max(0,P.getY(j)/h)),1));C.setXYZ(j,k.r,k.g,k.b)}
- glow.material.color.set(TEINTE.b);halo.material.color.set(TEINTE.a);U.col.value.set(TEINTE.a)}
+{glow.material.color.set(TEINTE.b);halo.material.color.set(TEINTE.a);U.col.value.set(TEINTE.a)}
 
 /* Mise en page */
 /* Le canevas couvre tout l'en-tête ; le flacon est centré sur la zone #flacon */
+let finesse=1;
 function size(){const h=hero.getBoundingClientRect(),z=zone.getBoundingClientRect(),W=Math.round(h.width),H=Math.round(h.height);if(!W||!H||!z.height)return;
  const t=2*Math.tan(cam.fov*Math.PI/360),d=3.75*H/z.height/t;
- R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));R.setSize(W,H,false);cam.aspect=W/H;
+ R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2)*finesse);R.setSize(W,H,false);cam.aspect=W/H;
  cam.position.set(0,.5+d*.05,d);cam.lookAt(0,.5,0);
  cam.setViewOffset(W,H,-(z.left+z.width/2-h.left-W/2),-(z.top+z.height/2-h.top-H/2),W,H);
  U.px.value=H*R.getPixelRatio()/t;if(calm)frame(0)}
 
+/* Couleurs du fond de la page (elles changent avec la saison), vues à travers le verre */
+{const c=getComputedStyle(hero);for(const k of['h1','h2','h3']){const v=c.getPropertyValue('--'+k).trim();if(v)V[k].value.set(v)}}
+
 /* Scénario : bouchon levé, deux pressions, bouchon reposé */
+const PX=new T.Matrix4(),onde={x:0,z:0,vx:0,vz:0,y:0};
 let T0=0,start=1.2,fired=false,yaw=.42,vel=0,drag=null,tiltX=0,my=0;
 const ez=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},bump=(c,x)=>Math.exp(-(((x-c)/.13)**2));
 function spray(){const s=T0-start;if(s>=0&&s<4.6){if(s>1.9){start=T0-.95;fired=false}}else{start=T0;fired=false}if(calm)frame(0)}
@@ -138,8 +196,12 @@ function frame(dt){T0+=dt;let s=T0-start;if(s>9){start=T0;fired=false;s=0}
  tiltX+=(my*.1-tiltX)*Math.min(1,dt*3);F.rotation.set(tiltX,yaw,0);F.position.y=-.25+Math.sin(T0*.9)*.035;
  if(!fired&&s>=1.02){fired=true;mist.position.set(-.2,TOP+.41,0).applyEuler(F.rotation).add(F.position);mist.rotation.y=yaw;U.t.value=0}
  else U.t.value+=dt;
- mist.visible=U.t.value<7;glow.material.opacity=.42+.1*Math.sin(T0*.9);
+ mist.visible=U.t.value<7;glow.material.opacity=.42+.1*Math.sin(T0*.9);lueur.rotation.z=yaw*.35+Math.sin(T0*.5)*.06;lueur.material.opacity=.5+.12*Math.sin(T0*1.3);
  for(let i=0;i<D;i++){const d=ds[i];dp[i*3]=d[0]+Math.sin(T0*.2+d[3])*.35;dp[i*3+1]=((d[1]+2+T0*.05)%5)-2;dp[i*3+2]=d[2]}dg.attributes.position.needsUpdate=true;
+ // le parfum penche et se balance quand on tourne le flacon
+ if(dt>0){const w=Math.max(-6,Math.min(6,(yaw-onde.y)/dt));onde.y=yaw;const n=Math.ceil(dt/.012),h=dt/n;for(let i=0;i<n;i++){onde.vx+=(-70*onde.x-2.6*onde.vx+w*1.5)*h;onde.vz+=(-55*onde.z-2.2*onde.vz+Math.abs(w)*.5)*h;onde.x+=onde.vx*h;onde.z+=onde.vz*h}}
+ V.pente.value.set(Math.max(-.22,Math.min(.22,onde.x+Math.sin(T0*1.7)*.006)),Math.max(-.2,Math.min(.2,onde.z+Math.cos(T0*1.3)*.006)));
+ S.updateMatrixWorld();cam.updateMatrixWorld();V.mo.value.copy(corps.matrixWorld);V.cam.value.copy(cam.position).applyMatrix4(PX.copy(corps.matrixWorld).invert());V.vp.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
  R.render(S,cam)}
 
 /* Souris et doigt */
@@ -148,11 +210,15 @@ cv.addEventListener('pointerdown',e=>{drag=e.clientX;moved=0;vel=0;cv.setPointer
 cv.addEventListener('pointermove',e=>{my=e.clientY/innerHeight*2-1;if(drag===null)return;const d=(e.clientX-drag)*.009;moved+=Math.abs(d);yaw+=d;vel=d*.6;drag=e.clientX;if(calm)frame(0)});
 const end=()=>{if(drag!==null&&moved<.04)spray();drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',()=>drag=null);
 
-size();frame(0);document.documentElement.classList.add('flacon-ok');const ro=new ResizeObserver(size);ro.observe(hero);ro.observe(zone);
+let refus='';R.debug.onShaderError=(g,p,v,f)=>{refus='verre refusé : '+(g.getShaderInfoLog(f)||g.getProgramInfoLog(p)||'').slice(0,80)};
+size();frame(0);if(refus){cv.remove();R.dispose();throw Error(refus)}
+document.documentElement.classList.add('flacon-ok');const ro=new ResizeObserver(size);ro.observe(hero);ro.observe(zone);
 /* L'animation s'arrête quand elle n'est plus à l'écran */
 let seen=true,last=0,fini=false;
 /* Le téléphone peut couper la 3D (mémoire, mise en veille) : l'image revient, puis on relance */
 cv.addEventListener('webglcontextlost',()=>{fini=true;ro.disconnect();cv.remove();document.documentElement.classList.remove('flacon-ok');window.__flacon?.('3D coupée par le téléphone')});
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
-if(calm)frame(0);else if(!window.__test)requestAnimationFrame(function loop(n){if(fini)return;const dt=Math.min(.05,(n-last)/1000);last=n;if(seen)frame(dt);requestAnimationFrame(loop)});
+if(calm)frame(0);
+let nb=-30,duree=0;
+if(!calm&&!window.__test)requestAnimationFrame(function loop(n){if(fini)return;if(seen&&!document.hidden&&n-last<400&&++nb>0){duree+=n-last;if(nb>=50){if(duree/nb>40){if(V.ech.value>1)V.ech.value/=2;else if(finesse>.6){finesse-=.2;size()}}nb=-10;duree=0}}const dt=Math.min(.05,(n-last)/1000);last=n;if(seen)frame(dt);requestAnimationFrame(loop)});
 if(window.__test)window.__frame=frame;
